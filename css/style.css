@@ -27,3 +27,13 @@ img{max-width:100%}
 .table-marble{background-color:#efedea;background-image:var(--noise),linear-gradient(115deg,transparent 38%,rgba(150,145,140,.16) 39%,transparent 41%),linear-gradient(64deg,transparent 60%,rgba(150,145,140,.13) 61%,transparent 62.5%),linear-gradient(160deg,transparent 72%,rgba(150,145,140,.1) 73%,transparent 74%),radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.8),transparent 50%),linear-gradient(135deg,#f5f3f0,#e4e1dc)}
 .table-gingham{background-color:#fbf8f1;background-image:repeating-linear-gradient(0deg,rgba(143,163,124,.2) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(143,163,124,.2) 0 22px,transparent 22px 44px)}
 .table-blush{background-color:#eedad3;background-image:var(--noise),repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(150,90,80,.06) 0 1px,transparent 1px 3px)}
+
+/* ---------- papers (classes set variables; .paper / .page draw them) ---------- */
+.paper-cream{--pc:#f8f1e2}
+.paper-ruled{--pc:#fbf6ea;--lines:linear-gradient(90deg,transparent 40px,rgba(214,120,120,.32) 40px 42px,transparent 42px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,150,190,.24) 33px 34px)}
+.paper-grid{--pc:#f8f5ec;--lines:repeating-linear-gradient(0deg,rgba(110,145,170,.17) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(110,145,170,.17) 0 1px,transparent 1px 22px)}
+.paper-dotted{--pc:#f9f4e8;--lines:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1.4' fill='%236e5a46' fill-opacity='.3'/%3E%3C/svg%3E")}
+.paper-kraft{--pc:#dcc39f;--ink:#3f2f22}
+.paper-blush{--pc:#f9e9e4}
+.paper-sage{--pc:#eef0e2}
+.paper-aged{--pc:#f1e0be;--lines:radial-gradient(circle at 28% 66%,rgba(160,110,50,.15),transparent 22%),radial-gradient(circle at 76% 32%,rgba(160,110,50,.12),transparent 16%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(140,95,40,.22))}
