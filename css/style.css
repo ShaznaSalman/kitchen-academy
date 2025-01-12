@@ -46,3 +46,16 @@ img{max-width:100%}
 .t-dots{background:radial-gradient(circle,rgba(255,255,255,.92) 2.2px,transparent 2.8px) 0 0/12px 12px,color-mix(in srgb,#d08b8e 62%,#fff)}
 .t-stripes{background:repeating-linear-gradient(45deg,color-mix(in srgb,#7f9fb8 58%,#fff) 0 6px,rgba(255,255,255,.8) 6px 12px)}
 .t-floral{background:radial-gradient(circle at 30% 30%,#fff 2px,transparent 2.6px) 0 0/14px 14px,radial-gradient(circle at 72% 70%,#e39aa0 2.6px,transparent 3.2px) 0 0/14px 14px,radial-gradient(circle at 72% 70%,#fbe4e4 5px,transparent 5.5px) 0 0/14px 14px,#f6dcd6}
+.t-kraft{background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 3px,transparent 3px 7px),#cdb187}
+.t-plain{background:color-mix(in srgb,var(--acc,#d1a23c) 42%,#fff)}
+
+/* ---------- buttons & inputs ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;font:700 1.22rem/1.1 var(--hand),cursive;padding:7px 15px;background:#fffaf0;color:var(--ink);border:1.5px solid rgba(91,70,54,.32);border-radius:12px 15px 12px 16px;box-shadow:0 2px 0 rgba(91,70,54,.22);cursor:pointer;text-decoration:none;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px) rotate(-.6deg);background:#fff}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.primary{background:var(--acc);color:#fff;border-color:color-mix(in srgb,var(--acc) 70%,#000)}
+.btn.primary:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.btn.on{background:var(--acc2);border-color:var(--acc)}
+.btn.danger{color:#b2453a;border-color:rgba(178,69,58,.4)}
+.btn.sm{font-size:1.08rem;padding:4px 11px}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
