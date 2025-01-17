@@ -101,3 +101,13 @@ main{max-width:1260px;margin:0 auto;padding:26px 26px 60px}
 .lvlmenu[hidden]{display:none}
 .lvlmenu>.tape{left:50%;top:-11px;width:70px;height:20px;margin-left:-35px;--tr:3deg}
 .lvlmenu button{display:flex;align-items:center;gap:10px;font:700 1.35rem var(--hand);color:var(--ink);background:none;border:0;border-radius:8px;padding:4px 12px;cursor:pointer;text-align:left}
+.lvlmenu button b{font-size:.8rem;letter-spacing:1px;color:var(--acc);min-width:34px}
+.lvlmenu button:hover,.lvlmenu button:focus-visible{background:var(--acc2);outline:0}
+.lvlmenu button.on{text-decoration:underline wavy var(--acc);text-underline-offset:5px}
+.hand-select{font:700 1.25rem var(--hand);background:rgba(255,255,255,.65);border:1.5px solid rgba(91,70,54,.3);border-radius:10px;padding:3px 8px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:40px 32px;padding:46px 12px 20px}
+.empty{grid-column:1/-1;text-align:center;font-size:1.6rem;color:var(--ink2);background:rgba(255,250,240,.75);padding:16px;border-radius:10px}
+
+/* polaroids */
+.polaroid{position:relative;display:flex;flex-direction:column;background:#fbfaf5 linear-gradient(165deg,rgba(255,255,255,.85),rgba(238,234,222,.6));padding:0 0 14px;border-radius:2px;
+  box-shadow:0 1px 1px rgba(0,0,0,.14),0 3px 6px rgba(60,40,20,.12),0 18px 14px -14px rgba(0,0,0,.38),0 16px 32px rgba(70,50,30,.14);transform:rotate(var(--rot,0deg));color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
