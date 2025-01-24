@@ -132,3 +132,17 @@ a.polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 2
 .polaroid .heart{position:absolute;top:9%;right:9%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:#c96a72;font-size:1.25rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .15s}
 .polaroid .heart:hover{transform:scale(1.15)}
 .madestamp{position:absolute;z-index:1;left:10px;bottom:10px;font:700 1.1rem var(--hand);color:#b8463b;border:2px solid #b8463b;border-radius:6px;padding:0 8px;background:rgba(255,253,248,.8);transform:rotate(-8deg)}
+.polaroid.missing .ph::after{content:'photo missing';position:absolute;inset:0;display:grid;place-items:center;font:1.2rem var(--hand);color:var(--muted)}
+.addcard .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,250,240,.6);border:2.5px dashed rgba(91,70,54,.32)}
+.addcard .ph::after{display:none}
+.addcard .plus{font-size:3.4rem;line-height:1;color:var(--acc)}
+.addcard .ph .hand{font-size:1.45rem;color:var(--ink2)}
+.board.mini{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 18px;padding:16px 4px 4px}
+.polaroid.small{padding:0 0 10px}.polaroid.small .cap{font-size:1.2rem;margin-top:6px}
+
+/* ---------- recipe: the open book ---------- */
+.rtools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 0}
+.back{font-size:1.5rem;text-decoration:none;color:var(--ink);background:rgba(255,250,240,.75);padding:2px 12px;border-radius:10px}
+.back:hover{text-decoration:underline}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:26px auto 0}
