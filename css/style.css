@@ -164,3 +164,15 @@ a.polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 2
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .hero{display:flex;justify-content:center;align-items:center;min-height:180px}
 .heroart{width:100%;max-width:290px;height:auto}
+.hero .polaroid.big{width:96%;--rot:3deg;cursor:zoom-in}
+.desc{font:italic 500 1.12rem/1.45 var(--serif);color:var(--ink2);margin-top:10px;max-width:90%}
+.label{display:inline-block;margin:22px 0 10px -6px;background:var(--acc2);color:var(--ink);font:700 1.75rem/1.2 var(--hand);padding:2px 32px 2px 28px;transform:rotate(-1.3deg);
+  clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,4% 50%)}
+.scaler{display:flex;align-items:center;gap:8px;font:1.3rem var(--hand);color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.scaler b{font-size:1.5rem;color:var(--ink);min-width:20px;text-align:center}
+.scaler button{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(91,70,54,.4);background:rgba(255,255,255,.55);font:700 1.2rem var(--hand);cursor:pointer;line-height:1}
+.scaler .reset{width:auto;border-radius:10px;padding:0 10px;font-size:1.05rem}
+.ing{list-style:none;max-width:68%;font:1.42rem/1.32 var(--hand);margin-bottom:16px;position:relative;z-index:1}
+.ing li{position:relative;padding:3px 0 3px 26px;cursor:pointer;transition:opacity .2s}
+.ing li::before{content:'♥';position:absolute;left:2px;top:5px;color:var(--acc);font-size:.9em}
+.ing li.got{text-decoration:line-through 2px var(--acc);opacity:.5}
