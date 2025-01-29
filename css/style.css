@@ -176,3 +176,16 @@ a.polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 2
 .ing li{position:relative;padding:3px 0 3px 26px;cursor:pointer;transition:opacity .2s}
 .ing li::before{content:'♥';position:absolute;left:2px;top:5px;color:var(--acc);font-size:.9em}
 .ing li.got{text-decoration:line-through 2px var(--acc);opacity:.5}
+.ing li.got::before{content:'✓'}
+.ing .q{font-weight:700}
+.ing .ihead{font-weight:700;padding:10px 0 2px;cursor:default;text-decoration:underline wavy color-mix(in srgb,var(--acc) 70%,transparent);text-underline-offset:5px}
+.ing .ihead::before,.ing .hint::before{display:none}
+.steps{list-style:none;position:relative;z-index:1}
+.steps li{display:flex;gap:14px;margin-bottom:16px;font:1.4rem/1.32 var(--hand)}
+.steps .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:700 1.3rem var(--hand);transform:rotate(-5deg);box-shadow:0 2px 0 rgba(0,0,0,.12);margin-top:1px}
+.chip{display:inline-block;margin-top:4px;font:700 1.05rem var(--hand);border:1.6px dashed var(--acc);background:rgba(255,255,255,.55);border-radius:20px;padding:1px 12px;cursor:pointer;color:var(--ink)}
+.chip:hover{background:var(--acc2)}
+.why{font:italic 500 1rem/1.4 var(--serif);color:var(--ink2);margin-top:3px}
+body.notips .why{display:none}
+.polaroid.side{float:right;width:44%;margin:-6px -8px 16px 18px;--rot:4deg;cursor:zoom-in;z-index:1}
+.notes{clear:both;margin-top:22px;padding:12px 18px 14px;background:rgba(255,255,255,.45);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;font:1.32rem/1.35 var(--hand);position:relative;z-index:1}
