@@ -203,3 +203,16 @@ body.notips .why{display:none}
 .stk-ghost{position:fixed;z-index:300;width:96px;pointer-events:none;transform:translate(-50%,-50%) rotate(-6deg) scale(1.05);filter:drop-shadow(0 8px 10px rgba(60,40,20,.3));line-height:0;color:var(--acc,#c96a72)}
 .stk-ghost .art,.stk-ghost img{width:100%;height:auto}
 body.dragging-stk,body.dragging-stk *{cursor:grabbing!important}
+.editor>.stk{width:calc(var(--s) * 7.5%);pointer-events:auto;cursor:grab;z-index:3;border-radius:6px;outline:1.5px dashed transparent;outline-offset:4px}
+.editor>.stk:hover{outline-color:rgba(91,70,54,.35)}
+.editor>.stk.sel{outline:2px dashed var(--acc);z-index:6}
+.edpal .stkgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.edpal .chips2 button{font-size:1rem;padding:1px 9px}
+.stk.cut .art,.stk.cut img{filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 2px 2.5px rgba(60,40,20,.3))}
+.wtxt text{font-family:var(--hand);font-weight:700}
+body.decorating .stk{pointer-events:auto;cursor:grab;outline:1.5px dashed transparent;outline-offset:4px;border-radius:6px}
+body.decorating .stk:hover{outline-color:rgba(91,70,54,.4)}
+body.decorating .stk.sel{outline:2px dashed var(--acc);z-index:6}
+body.decorating{padding-bottom:46vh}
+body.decorating .book{box-shadow:0 0 0 4px rgba(255,255,255,.4);border-radius:16px}
+.stkbar{position:absolute;left:50%;top:100%;display:flex;gap:2px;padding:4px;background:#fffaf0;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translate(-50%,10px) rotate(calc(var(--r) * -1));line-height:1;z-index:7;white-space:nowrap}
