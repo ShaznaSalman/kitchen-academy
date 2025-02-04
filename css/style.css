@@ -216,3 +216,15 @@ body.decorating .stk.sel{outline:2px dashed var(--acc);z-index:6}
 body.decorating{padding-bottom:46vh}
 body.decorating .book{box-shadow:0 0 0 4px rgba(255,255,255,.4);border-radius:16px}
 .stkbar{position:absolute;left:50%;top:100%;display:flex;gap:2px;padding:4px;background:#fffaf0;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translate(-50%,10px) rotate(calc(var(--r) * -1));line-height:1;z-index:7;white-space:nowrap}
+.stkbar button{width:32px;height:32px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:1.1rem}
+.stkbar button:hover{background:var(--acc2)}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:55;max-height:44vh;overflow:auto;padding:12px 24px 20px;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(60,40,20,.25)}
+.tray-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;position:sticky;top:-12px;padding:8px 0;background:inherit;z-index:2}
+.tray-head .hint{flex:1}
+.tabs2{display:flex;gap:4px}
+.tabs2 button{font:700 1.3rem var(--hand);border:0;background:transparent;padding:4px 14px;border-radius:10px;cursor:pointer;color:var(--ink2)}
+.tabs2 button.on{background:var(--acc2);color:var(--ink)}
+.stkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.stkgrid>*{aspect-ratio:1;display:grid;place-items:center;padding:6px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,255,255,.6);cursor:pointer;transition:transform .12s}
+.stkgrid>*:hover{border-color:var(--acc);transform:scale(1.06) rotate(-2deg)}
+.stkgrid .art,.stkgrid img{width:100%;height:100%;object-fit:contain}
