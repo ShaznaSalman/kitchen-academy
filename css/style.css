@@ -253,3 +253,17 @@ body.decorating .book{box-shadow:0 0 0 4px rgba(255,255,255,.4);border-radius:16
 .sw .tp{width:72px;height:36px;border:0;background:transparent;border-radius:8px;padding:4px}
 .sw .tp .tape{position:static;display:block;width:100%;height:100%;--tr:-3deg}
 .sw .fnt{min-width:60px;height:46px;font-size:1.55rem;background:#fffaf0;border:1.5px solid rgba(91,70,54,.25);border-radius:10px;padding:0 8px}
+.sw .fnt.wide{font-size:1.3rem}
+.sw .txt{font:700 1.2rem var(--hand);background:#fffaf0;border:1.5px solid rgba(91,70,54,.25);border-radius:10px;padding:4px 12px}
+.sw .tbl{width:96px;height:58px;border:0;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;padding:3px;font:600 .78rem var(--serif);background-attachment:scroll;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sw .tbl span,.sw .pap span{background:rgba(255,255,255,.8);border-radius:4px;padding:0 4px}
+
+/* ---------- editor ---------- */
+.editor{position:relative;margin-top:24px;padding:42px 48px 50px;border-radius:10px}
+.editor>.tape{width:120px}
+.ed-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.ed-head h1{font-size:3.2rem}
+.ed-grid{display:grid;grid-template-columns:minmax(290px,.82fr) 1.4fr;gap:44px}
+.lbl{font:700 1.55rem var(--hand);margin:16px 0 8px}
+.lbl small{font:italic 500 .95rem var(--serif);color:var(--muted)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 16px;border:2.5px dashed rgba(91,70,54,.35);border-radius:14px;background:rgba(255,255,255,.45);cursor:pointer;text-align:center;transition:.15s}
