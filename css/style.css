@@ -267,3 +267,16 @@ body.decorating .book{box-shadow:0 0 0 4px rgba(255,255,255,.4);border-radius:16
 .lbl{font:700 1.55rem var(--hand);margin:16px 0 8px}
 .lbl small{font:italic 500 .95rem var(--serif);color:var(--muted)}
 .drop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 16px;border:2.5px dashed rgba(91,70,54,.35);border-radius:14px;background:rgba(255,255,255,.45);cursor:pointer;text-align:center;transition:.15s}
+.drop:hover,.drop.over{background:var(--acc2);border-color:var(--acc)}
+.drop b{font:700 1.6rem var(--hand)}
+.drop small{font:italic 500 .95rem var(--serif);color:var(--muted)}
+.thumbs{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.thumb{width:112px;padding:0 0 26px}
+.thumb .rm{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;border:0;background:#b8463b;color:#fff;cursor:pointer;font-size:.8rem}
+.thumb .cv{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:700 1rem var(--hand);color:var(--acc)}
+.thumb [data-cv]{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);border:0;background:none;cursor:pointer;font-size:1rem;color:var(--muted)}
+.thumb [data-cv]:hover{color:#d1a23c}
+.urlrow{display:flex;gap:8px;margin-top:12px}
+.urlrow input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1.5px solid rgba(91,70,54,.35);font:1.2rem var(--hand);padding:3px 2px;outline:0}
+.artpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;max-height:270px;overflow:auto;padding:4px}
+.artpick button{aspect-ratio:1.1;border-radius:10px;border:1.5px solid transparent;background:rgba(255,255,255,.5);cursor:pointer;padding:3px}
