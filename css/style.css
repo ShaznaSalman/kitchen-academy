@@ -293,3 +293,12 @@ body.decorating .book{box-shadow:0 0 0 4px rgba(255,255,255,.4);border-radius:16
 .field.big input{font:700 2.5rem var(--script),cursive}
 .field.need input{border-bottom-color:#c0453b}
 textarea.ruled{border:0!important;line-height:34px!important;resize:vertical;padding:0 4px!important;background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,150,190,.35) 33px 34px)!important;background-attachment:local!important}
+.row4{display:grid;grid-template-columns:1.4fr 1fr .8fr .8fr;gap:16px}
+
+/* ---------- page heads, notes, index cards ---------- */
+.pagehead{width:max-content;max-width:100%;margin:12px auto 34px;padding:18px 48px 16px;text-align:center;background-color:#f8f1e2;background-image:var(--stains),var(--noise);box-shadow:var(--shadow);transform:rotate(-1deg);position:relative}
+.pagehead::before{content:'';position:absolute;top:-12px;left:50%;margin-left:-50px;width:100px;height:26px;background:color-mix(in srgb,var(--acc) 45%,#fff);opacity:.85;transform:rotate(3deg)}
+.pagehead h1{font-size:clamp(2.6rem,5vw,3.8rem);line-height:1.05}
+.pagehead .sub{font-size:1.45rem;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:34px 30px}
+.indexcard{position:relative;display:flex;flex-direction:column;padding:22px 24px 22px;background-color:#fffdf7;background-image:linear-gradient(180deg,transparent 0 64px,rgba(214,120,120,.45) 64px 66px,transparent 66px),repeating-linear-gradient(180deg,transparent 0 29px,rgba(120,150,190,.28) 29px 30px);background-position:0 0,0 6px;box-shadow:var(--shadow);transform:rotate(var(--rot));font:1.3rem/30px var(--hand)}
