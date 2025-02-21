@@ -327,3 +327,15 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
 .notepad{max-width:660px;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(70,50,30,.22))}
 .np-top{height:38px;border-radius:12px 12px 0 0;background-color:var(--acc);background-image:radial-gradient(circle,rgba(40,30,20,.55) 4px,transparent 4.6px),linear-gradient(rgba(255,255,255,.15),transparent);background-size:34px 38px,100% 100%;background-position:center}
 .np-body{padding:22px 30px 28px 62px;background-color:var(--pc);background-image:var(--lines),var(--noise);clip-path:polygon(0 0,100% 0,100% 98%,96% 100%,92% 98.6%,88% 100%,84% 98.4%,80% 100%,76% 98.6%,72% 100%,68% 98.4%,64% 100%,60% 98.6%,56% 100%,52% 98.4%,48% 100%,44% 98.6%,40% 100%,36% 98.4%,32% 100%,28% 98.6%,24% 100%,20% 98.4%,16% 100%,12% 98.6%,8% 100%,4% 98.4%,0 100%)}
+.addrow{display:flex;gap:10px;align-items:center}
+.addrow input{flex:1;background:transparent;border:0;border-bottom:2px dashed rgba(91,70,54,.4);font:1.5rem var(--hand);outline:0;padding:2px}
+.slist{list-style:none;font:1.5rem/34px var(--hand);margin:14px 0 6px}
+.slist li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.slist label{display:flex;align-items:center;gap:12px;cursor:pointer}
+.slist input{position:absolute;opacity:0;pointer-events:none}
+.slist .bx{width:22px;height:22px;flex:none;border:2px solid var(--ink2);border-radius:5px 7px 5px 6px;display:grid;place-items:center;transition:.15s}
+.slist input:checked+.bx{background:var(--acc);border-color:var(--acc)}
+.slist input:checked+.bx::after{content:'✓';color:#fff;font:700 1rem var(--serif)}
+.slist input:focus-visible+.bx{outline:2px dashed var(--acc);outline-offset:2px}
+.slist .got .t{text-decoration:line-through 2px var(--acc);opacity:.55}
+.slist small{font:italic 500 .9rem var(--serif);color:var(--muted);text-align:right}
