@@ -339,3 +339,18 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
 .slist input:focus-visible+.bx{outline:2px dashed var(--acc);outline-offset:2px}
 .slist .got .t{text-decoration:line-through 2px var(--acc);opacity:.55}
 .slist small{font:italic 500 .9rem var(--serif);color:var(--muted);text-align:right}
+
+/* my kitchen */
+.mekit{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:34px 30px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin-top:8px}
+.kpis b{display:block;font:700 2.6rem/1 var(--hand);color:var(--acc)}
+.kpis small{font:600 .9rem var(--serif);color:var(--ink2)}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.bstamp{aspect-ratio:1;border-radius:50%;border:2.5px dashed rgba(91,70,54,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;opacity:.42;filter:grayscale(1)}
+.bstamp span{font-size:1.6rem;line-height:1}
+.bstamp b{font:700 1.12rem/1.05 var(--hand);margin-top:3px}
+.bstamp small{font:600 .68rem/1.15 var(--serif);color:var(--ink2)}
+.bstamp.got{opacity:1;filter:none;border:3px double var(--acc);background:rgba(255,255,255,.4);transform:rotate(-7deg)}
+.bstamp.got:nth-child(even){transform:rotate(6deg)}
+.check{display:flex;align-items:center;gap:10px;font:1.3rem var(--hand);grid-column:1/-1;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
