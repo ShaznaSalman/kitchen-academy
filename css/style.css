@@ -429,3 +429,20 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
   .editor{padding:34px 20px 30px}.row4{grid-template-columns:1fr 1fr}
   .dock{bottom:84px;left:10px}
   .cook{padding:10px}.cook-page{padding:40px 24px 24px}
+  .mekit{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}
+  .pagehead{padding:14px 24px}
+  .tray{max-height:52vh;padding:10px 14px 16px}
+}
+@media screen and (max-width:520px){.stats{display:none}.acts .btn{font-size:1.05rem;padding:5px 10px}.ing{max-width:100%}.polaroid.side{width:52%}.page{padding:40px 20px 56px}}
+
+/* ---------- printing a recipe ----------
+   Each notebook page prints on its own A4 sheet exactly as it looks on screen: same paper, colours, corners, washi,
+   stickers, drawings and photos. Before printing, JS measures every page and stores its width (--pw) and a zoom (--pz)
+   that fits it to the sheet, so nothing reflows. */
+@page{size:A4 portrait;margin:0}
+@media print{
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  body>*:not(main),.top,#tabs,.rtools,.dock,.tray,.toast,.rings,.stkbar,.modal,.lightbox,#toList,.scaler button,.stk-ghost{display:none!important}
+  main,#app{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+  .book{display:block!important;margin:0!important;gap:0}
