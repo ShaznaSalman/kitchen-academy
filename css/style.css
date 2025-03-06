@@ -446,3 +446,20 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
   body>*:not(main),.top,#tabs,.rtools,.dock,.tray,.toast,.rings,.stkbar,.modal,.lightbox,#toList,.scaler button,.stk-ghost{display:none!important}
   main,#app{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
   .book{display:block!important;margin:0!important;gap:0}
+  .page{box-sizing:border-box;width:var(--pw,auto);zoom:var(--pz,1);min-height:var(--ph,0);height:var(--ph,auto);margin:0 auto!important;break-inside:avoid;break-after:page;overflow:hidden}
+  .page:last-of-type{break-after:auto}
+  .stk.sel{outline:none!important}
+  .stk.sel>*{outline:none!important}
+  .polaroid img,.stk img{break-inside:avoid}
+}
+
+/* ---------- two-tone inks ---------- */
+.duorow{margin-top:10px;padding:8px 10px 10px;border:1.5px dashed rgba(91,70,54,.25);border-radius:12px;background:rgba(255,250,240,.6)}
+.duorow h5{margin:0 0 6px;font:700 1.15rem var(--hand);color:var(--ink)}
+.duorow h5 small{font-weight:400;color:var(--ink2);margin-left:6px}
+.duorow .sw{align-items:center}
+.duo{display:inline-flex;width:46px;height:30px;padding:3px;border-radius:9px;border:1.5px solid rgba(91,70,54,.25);background:#fffaf0;cursor:pointer;gap:2px}
+.duo i{flex:1;border-radius:5px}
+.duo.on{border-color:var(--acc,#b77);box-shadow:0 0 0 2px var(--acc,#b77)}
+.duopick{display:inline-flex;align-items:center;gap:4px;font:1.05rem var(--hand);color:var(--ink2);cursor:pointer;margin-left:6px}
+.duopick input{width:34px;height:30px;padding:0;border:1.5px solid rgba(91,70,54,.3);border-radius:8px;background:none;cursor:pointer}
