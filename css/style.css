@@ -463,3 +463,16 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
 .duo.on{border-color:var(--acc,#b77);box-shadow:0 0 0 2px var(--acc,#b77)}
 .duopick{display:inline-flex;align-items:center;gap:4px;font:1.05rem var(--hand);color:var(--ink2);cursor:pointer;margin-left:6px}
 .duopick input{width:34px;height:30px;padding:0;border:1.5px solid rgba(91,70,54,.3);border-radius:8px;background:none;cursor:pointer}
+
+/* ---------- cuisine filter ---------- */
+.cuis{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;margin-top:12px}
+.cuis .hand{font-size:1.15rem;color:var(--ink2);margin-right:4px}
+.cui{display:inline-flex;align-items:center;gap:5px;font:700 1.05rem var(--hand);color:var(--ink);background:#fffaf0;border:1.5px dashed rgba(91,70,54,.3);border-radius:999px;padding:2px 12px 2px 8px;cursor:pointer;transition:transform .15s,background .15s}
+.cui i{font-style:normal;font-size:1rem}
+.cui:hover{transform:translateY(-1px) rotate(-1deg)}
+.cui.on{background:var(--acc2,#f6e3c6);border-style:solid;border-color:var(--acc,#b77)}
+.phcount{position:absolute;z-index:1;right:8px;top:8px;font:700 .95rem var(--hand);background:rgba(255,253,248,.9);border-radius:999px;padding:1px 9px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* ---------- art style swatches ---------- */
+.stygrid .wide,.setgrid .wide{grid-column:1/-1}
+.artsw{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:92px;padding:6px 4px 4px;background:#fffaf0;border:1.5px solid rgba(91,70,54,.2);border-radius:10px;cursor:pointer;font:700 1rem/1.05 var(--hand);color:var(--ink)}
