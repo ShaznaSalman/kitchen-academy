@@ -493,3 +493,21 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
 .artprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,250,240,.7);border:1.5px dashed rgba(91,70,54,.22)}
 .artprev figure{margin:0;text-align:center}
 .artprev svg.art{width:100%;height:84px}
+.artprev figcaption{font:700 .95rem var(--hand);color:var(--ink2)}
+.artprev.pop figure{animation:artpop .45s var(--d,0ms) both}
+@keyframes artpop{0%{opacity:0;transform:scale(.8) rotate(-4deg)}70%{transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.artprev.pop figure{animation:none}}
+
+.ras-wait{opacity:.45;filter:blur(1.5px)}
+
+/* =========================================================
+   Notebook editor: you write straight onto the pages
+   ========================================================= */
+.edhint{font-size:1.15rem;color:var(--ink2);margin-right:6px}
+.ein{background:transparent;border:0;border-bottom:1.5px dashed transparent;color:inherit;font:inherit;outline:0;padding:1px 2px;border-radius:4px 4px 0 0;transition:border-color .15s,background .15s;max-width:100%}
+.ein::placeholder{color:rgba(91,70,54,.38);font-style:italic}
+.ein:hover{border-bottom-color:rgba(91,70,54,.28)}
+.ein:focus{border-bottom-color:var(--acc);background:rgba(255,255,255,.45)}
+textarea.ein{resize:none;overflow:hidden;display:block;width:100%}
+.edbook .rtitle.ein{width:100%;line-height:1.08}
+.edbook .rtitle.ein.need{border-bottom-color:#c8434b;background:rgba(200,67,75,.08)}
