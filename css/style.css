@@ -511,3 +511,21 @@ input.lined{width:100%;max-width:520px;background:transparent;border:0;border-bo
 textarea.ein{resize:none;overflow:hidden;display:block;width:100%}
 .edbook .rtitle.ein{width:100%;line-height:1.08}
 .edbook .rtitle.ein.need{border-bottom-color:#c8434b;background:rgba(200,67,75,.08)}
+.edbook .tagline.ein{display:block;width:100%}
+.edbook .from .ein{width:calc(100% - 3em)}
+.emeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+.emeta i{font-style:normal;opacity:.6}
+.emeta .num{width:3.2ch;text-align:center;-moz-appearance:textfield}
+.emeta .num::-webkit-inner-spin-button,.emeta .num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.emeta .cat{width:8.5em}
+.lvls{display:inline-flex;gap:3px}
+.lvls button{font:1.05rem var(--hand);color:var(--ink2);background:transparent;border:1.5px dashed rgba(91,70,54,.25);border-radius:999px;padding:0 9px;cursor:pointer}
+.lvls button.on{background:var(--acc2);border-style:solid;border-color:var(--acc);color:var(--ink)}
+.etags{margin-top:8px}.etags .ein{width:100%;font:1.05rem var(--hand);color:var(--ink2)}
+.ehint{font:italic 500 .92rem var(--serif);color:var(--muted);margin:-4px 0 8px}
+.edbook .eing{max-width:100%}
+.edbook .eing li{cursor:text;padding:1px 0 1px 26px}
+.edbook .eing li .ein{width:100%}
+.edbook .eing li.ihead::before{content:none}
+.edbook .eing li.ihead .ein{font-weight:700;color:var(--ink2)}
+.addline{font:1.1rem var(--hand);color:var(--ink2);background:transparent;border:1.5px dashed rgba(91,70,54,.3);border-radius:999px;padding:1px 14px;cursor:pointer;position:relative;z-index:1}
