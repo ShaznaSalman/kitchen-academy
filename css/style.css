@@ -529,3 +529,16 @@ textarea.ein{resize:none;overflow:hidden;display:block;width:100%}
 .edbook .eing li.ihead::before{content:none}
 .edbook .eing li.ihead .ein{font-weight:700;color:var(--ink2)}
 .addline{font:1.1rem var(--hand);color:var(--ink2);background:transparent;border:1.5px dashed rgba(91,70,54,.3);border-radius:999px;padding:1px 14px;cursor:pointer;position:relative;z-index:1}
+.addline:hover{background:var(--acc2);border-style:solid}
+.edbook .esteps li{position:relative}
+.edbook .esteps li>div{flex:1;min-width:0}
+.edbook .esteps .why{width:100%;font:italic 500 1.02rem var(--serif);color:var(--muted);margin-top:2px}
+.edbook .esteps .tmprev{display:inline-block;margin:4px 0 0;font-size:1rem}
+.rmstep{position:absolute;right:-26px;top:4px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;opacity:0;transition:opacity .15s}
+.esteps li:hover .rmstep,.esteps li:focus-within .rmstep{opacity:.8}
+.edbook .notes .ein{font:inherit}
+.ehero{position:relative;cursor:pointer;border-radius:14px;transition:background .15s}
+.ehero:hover,.ehero:focus-visible{background:rgba(255,255,255,.35);outline:2px dashed var(--acc);outline-offset:4px}
+.herochg{position:absolute;right:4px;bottom:2px;font:700 1rem var(--hand);background:#fffaf0;border-radius:999px;padding:0 10px;box-shadow:0 1px 4px rgba(0,0,0,.15);opacity:0;transition:opacity .15s}
+.ehero:hover .herochg,.ehero:focus-visible .herochg{opacity:1}
+.heroempty{display:grid;place-items:center;text-align:center;width:190px;height:170px;border:2.5px dashed rgba(91,70,54,.3);border-radius:14px;font:1.15rem/1.15 var(--hand);color:var(--ink2)}
