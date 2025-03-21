@@ -552,3 +552,20 @@ textarea.ein{resize:none;overflow:hidden;display:block;width:100%}
 .addph b{font-size:2.2rem;color:var(--acc);line-height:1}
 .addph.over,.addph:hover{border-color:var(--acc);background:rgba(255,255,255,.7)!important}
 .edtray .artpick{max-height:none;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.edtray.mini .tray-body{display:none}
+body.editing.traymini{padding-bottom:90px}
+.edbook textarea.rtitle{font-family:var(--tfont),var(--script),cursive;font-weight:700;font-size:clamp(2.5rem,3.9vw,3.7rem);line-height:1.05;margin-top:30px;color:var(--ink);letter-spacing:.005em}
+.edbook input.tagline{font:600 1.5rem/1.15 var(--hand);color:var(--ink2)}
+.edbook .esteps .st{font:1.4rem/1.32 var(--hand)}
+.edbook .notes textarea.ein{font:1.32rem/1.35 var(--hand)}
+
+/* =========================================================
+   More papers, washi tapes, page corners and tables
+   ========================================================= */
+.paper-lemon{--pc:#fbf3d0}
+.paper-sky{--pc:#e9f1f6}
+.paper-lilac{--pc:#efe9f5}
+.paper-mint{--pc:#e6f2ea}
+.paper-index{--pc:#fdfbf4;--lines:linear-gradient(180deg,transparent 0 112px,rgba(214,110,110,.5) 112px 114px,transparent 114px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(110,150,200,.28) 33px 34px)}
+.paper-checked{--pc:#fbf7f0;--lines:repeating-linear-gradient(0deg,rgba(208,139,142,.13) 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,rgba(208,139,142,.13) 0 14px,transparent 14px 28px)}
+.paper-linen{--pc:#f4efe4;--lines:repeating-linear-gradient(0deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px)}
