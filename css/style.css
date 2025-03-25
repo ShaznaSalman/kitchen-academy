@@ -593,3 +593,12 @@ body.editing.traymini{padding-bottom:90px}
 .corner.c-photo{inset:16px;width:auto;height:auto;clip-path:none;border-radius:0;opacity:1;
   background:linear-gradient(135deg,#4a3c33 0 24px,transparent 24px) top left/38px 38px no-repeat,linear-gradient(225deg,#4a3c33 0 24px,transparent 24px) top right/38px 38px no-repeat,
     linear-gradient(45deg,#4a3c33 0 24px,transparent 24px) bottom left/38px 38px no-repeat,linear-gradient(315deg,#4a3c33 0 24px,transparent 24px) bottom right/38px 38px no-repeat}
+.corner.c-ribbon{left:auto;right:58px;top:-6px;width:30px;height:160px;border-radius:0;opacity:.95;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);
+  background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 30%,transparent 70%,rgba(0,0,0,.14)),var(--acc);box-shadow:none}
+.corner.c-doily{width:150px;height:150px;clip-path:none;opacity:.95;
+  background:radial-gradient(circle at 0 0,transparent 0 56px,color-mix(in srgb,var(--acc) 55%,#fff) 56px 59px,transparent 59px),
+    radial-gradient(circle,rgba(255,255,255,0) 2px,transparent 2.5px) 0 0/9px 9px,
+    repeating-conic-gradient(from 90deg at 0 0,rgba(255,255,255,.95) 0 4deg,rgba(255,255,255,.55) 4deg 8deg);
+  -webkit-mask:radial-gradient(circle at 0 0,#000 0 128px,transparent 129px),radial-gradient(circle at 0 0,transparent 0 0);mask:radial-gradient(circle at 0 0,#000 0 128px,transparent 129px)}
+.corner.c-washi{clip-path:none;background:none;width:170px;height:170px;opacity:1}
+.corner.c-washi::before,.corner.c-washi::after{content:'';position:absolute;height:30px;width:170px;left:-26px;top:44px;transform:rotate(-45deg);opacity:.88;
