@@ -584,3 +584,12 @@ body.editing.traymini{padding-bottom:90px}
 .t-denim{background:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,transparent 2px 4px),#5b7396;border-top:2px dashed rgba(255,236,200,.75);border-bottom:2px dashed rgba(255,236,200,.75)}
 .t-confetti{background:radial-gradient(circle,#f08a8a 1.7px,transparent 2.2px) 0 0/14px 11px,radial-gradient(circle,#8fb0e0 1.7px,transparent 2.2px) 5px 6px/13px 12px,radial-gradient(circle,#f5c46b 1.7px,transparent 2.2px) 9px 2px/15px 10px,radial-gradient(circle,#9cc98a 1.5px,transparent 2px) 3px 8px/11px 13px,#fffaf3}
 .t-mintstripe{background:repeating-linear-gradient(90deg,#bfe3d3 0 6px,#ecf8f2 6px 12px)}
+
+.corner{pointer-events:none}
+.page.right .corner:not(.c-photo){display:none}
+.corner.c-stripes{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--acc) 60%,#fff) 0 8px,#fffaf3 8px 16px)}
+.corner.c-floral{background:radial-gradient(circle at 30% 30%,#fff 2px,transparent 2.6px) 0 0/16px 16px,radial-gradient(circle at 72% 70%,var(--acc) 2.6px,transparent 3.2px) 0 0/16px 16px,radial-gradient(circle at 72% 70%,#fff 5px,transparent 5.6px) 0 0/16px 16px,color-mix(in srgb,var(--acc2) 85%,#fff)}
+.corner.c-hearts{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 18 C3 12 4 5 8 5 C10 5 11 7 11 8 C11 7 12 5 14 5 C18 5 19 12 11 18Z' fill='%23e0868f' fill-opacity='.8'/%3E%3C/svg%3E") 0 0/22px 22px,color-mix(in srgb,var(--acc2) 80%,#fff)}
+.corner.c-photo{inset:16px;width:auto;height:auto;clip-path:none;border-radius:0;opacity:1;
+  background:linear-gradient(135deg,#4a3c33 0 24px,transparent 24px) top left/38px 38px no-repeat,linear-gradient(225deg,#4a3c33 0 24px,transparent 24px) top right/38px 38px no-repeat,
+    linear-gradient(45deg,#4a3c33 0 24px,transparent 24px) bottom left/38px 38px no-repeat,linear-gradient(315deg,#4a3c33 0 24px,transparent 24px) bottom right/38px 38px no-repeat}
