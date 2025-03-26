@@ -602,3 +602,11 @@ body.editing.traymini{padding-bottom:90px}
   -webkit-mask:radial-gradient(circle at 0 0,#000 0 128px,transparent 129px),radial-gradient(circle at 0 0,transparent 0 0);mask:radial-gradient(circle at 0 0,#000 0 128px,transparent 129px)}
 .corner.c-washi{clip-path:none;background:none;width:170px;height:170px;opacity:1}
 .corner.c-washi::before,.corner.c-washi::after{content:'';position:absolute;height:30px;width:170px;left:-26px;top:44px;transform:rotate(-45deg);opacity:.88;
+  background-color:rgba(255,255,255,.6);background-image:linear-gradient(90deg,color-mix(in srgb,var(--acc) 48%,transparent) 50%,transparent 50%),linear-gradient(color-mix(in srgb,var(--acc) 48%,transparent) 50%,transparent 50%);background-size:12px 12px}
+.corner.c-washi::after{width:110px;left:60px;top:8px;transform:rotate(38deg);background:radial-gradient(circle,rgba(255,255,255,.92) 2.2px,transparent 2.8px) 0 0/12px 12px,color-mix(in srgb,var(--acc) 55%,#fff)}
+/* corner picker previews */
+.sw .cnr{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:82px;padding:4px;background:#fffaf0;border:1.5px solid rgba(91,70,54,.2);border-radius:10px;cursor:pointer;font:700 .92rem/1.05 var(--hand);color:var(--ink)}
+.sw .cnr.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.cprev{position:relative;display:block;width:70px;height:48px;border-radius:6px;overflow:hidden;background:#f8f1e2;box-shadow:inset 0 0 0 1px rgba(91,70,54,.12)}
+.cprev .corner{transform:scale(.36);transform-origin:0 0}
+.cprev .corner.c-photo{transform:none;inset:4px;background-size:12px 12px;background-image:linear-gradient(135deg,#4a3c33 0 7px,transparent 7px),linear-gradient(225deg,#4a3c33 0 7px,transparent 7px),linear-gradient(45deg,#4a3c33 0 7px,transparent 7px),linear-gradient(315deg,#4a3c33 0 7px,transparent 7px)}
