@@ -628,3 +628,16 @@ body.editing.traymini{padding-bottom:90px}
   background:repeating-linear-gradient(90deg,#b08d63 0 3px,#8f6d47 3px 5px);transform:rotate(-16deg);transform-origin:right center}
 .tagbtn{--tag:#efdcb8;position:relative;font:700 1.38rem var(--hand);color:var(--ink);border:0;cursor:pointer;padding:6px 18px 6px 34px;
   background:radial-gradient(circle at 17px 50%,transparent 4.4px,rgba(91,70,54,.45) 4.8px,transparent 6px),repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),var(--tag);
+  clip-path:polygon(15px 0,100% 0,100% 100%,15px 100%,0 50%);transform:rotate(-2.5deg);transition:transform .15s,background-color .15s}
+.tagbtn::after{content:'';position:absolute;inset:4px 5px 4px 27px;border:1.5px dashed rgba(91,70,54,.32);border-radius:3px;pointer-events:none}
+.favtag{--tag:#f6d3d6;transform:rotate(2.5deg)}
+.tagbtn:hover{transform:rotate(0) scale(1.07)}
+.tagbtn.on{--tag:color-mix(in srgb,var(--acc,#b77) 55%,#fff);transform:rotate(0) scale(1.08)}
+.favtag.on{--tag:#f2a9b2}
+.tagbtn .hrt{color:#c9384f}
+.lvlpick #diffBtn.tagbtn i{font-style:normal;font-size:.8em;opacity:.7}
+@media screen and (max-width:620px){.catsep{display:none}}
+
+/* ---------- masking-tape chips: cuisines, sticker groups and tray tabs ---------- */
+.cui,.chips2 button{position:relative;border:0!important;border-radius:0!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 3px,transparent 3px 7px),rgba(226,208,172,.72);
+  clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%);transform:rotate(-1deg);transition:transform .15s,background .15s;color:var(--ink)}
