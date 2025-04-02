@@ -641,3 +641,17 @@ body.editing.traymini{padding-bottom:90px}
 /* ---------- masking-tape chips: cuisines, sticker groups and tray tabs ---------- */
 .cui,.chips2 button{position:relative;border:0!important;border-radius:0!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 3px,transparent 3px 7px),rgba(226,208,172,.72);
   clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%);transform:rotate(-1deg);transition:transform .15s,background .15s;color:var(--ink)}
+.cui:nth-child(even),.chips2 button:nth-child(even){transform:rotate(1.1deg)}
+.cui:hover,.chips2 button:hover{transform:rotate(0) scale(1.06)}
+.cui.on,.chips2 button.on{background:radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2.2px) 0 0/10px 10px,color-mix(in srgb,var(--acc,#b77) 50%,#fff);transform:rotate(0) scale(1.08)}
+.cui{padding:3px 14px 3px 10px}
+.chips2 button{padding:2px 14px}
+.tabs2 button{clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%);border-radius:0}
+.tabs2 button.on{background:radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2.2px) 0 0/10px 10px,color-mix(in srgb,var(--acc,#b77) 45%,#fff)}
+
+/* ---------- home: a roomier cover and a filter shelf beneath it ---------- */
+.cover{padding-bottom:36px}
+.shelf{position:relative;max-width:1100px;margin:26px auto 0;padding:26px 34px 22px;border-radius:6px;transform:rotate(-.25deg)}
+.shelf>.tape{top:-12px}
+.shrow{display:grid;grid-template-columns:170px 1fr auto;align-items:center;gap:10px 18px;padding:10px 0}
+.shrow+.shrow{border-top:2px dashed rgba(91,70,54,.18);margin-top:6px;padding-top:18px;grid-template-columns:170px 1fr}
