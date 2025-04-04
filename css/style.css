@@ -670,3 +670,14 @@ body.editing.traymini{padding-bottom:90px}
   transform:rotate(-2deg);transition:transform .18s}
 .stamp-c:nth-child(even){transform:rotate(1.8deg)}
 .stamp-c:nth-child(3n){transform:rotate(-.6deg) translateY(3px)}
+.stamp-c>span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),transparent 60%),var(--sc);outline:1.5px solid rgba(91,70,54,.28);outline-offset:-5px}
+.stamp-c i{font-style:normal;font-size:1.9rem;line-height:1}
+.stamp-c em{font:700 1rem/1 var(--hand);font-style:normal;color:var(--ink);text-align:center;padding:0 4px}
+.stamp-c small{position:absolute;top:7px;right:9px;font:700 .78rem var(--hand);color:var(--ink2)}
+.sc0{--sc:#f6d6cf}.sc1{--sc:#dfe8d2}.sc2{--sc:#d7e4ef}.sc3{--sc:#f7e7c1}.sc4{--sc:#e8dcf0}.sc5{--sc:#f5d7e2}
+.stamp-c:hover{transform:rotate(0) translateY(-3px) scale(1.05)}
+.stamp-c.on{transform:rotate(0) translateY(-4px) scale(1.08)}
+.stamp-c.on>span{--sc:color-mix(in srgb,var(--acc,#b77) 45%,#fff)}
+.stamp-c.on>span::after{content:'✓';position:absolute;right:-10px;bottom:-8px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  border:2.5px double color-mix(in srgb,var(--acc,#b77) 80%,#000);color:color-mix(in srgb,var(--acc,#b77) 80%,#000);font:700 1.1rem var(--hand);transform:rotate(-14deg);opacity:.85;
