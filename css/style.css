@@ -681,3 +681,17 @@ body.editing.traymini{padding-bottom:90px}
 .stamp-c.on>span{--sc:color-mix(in srgb,var(--acc,#b77) 45%,#fff)}
 .stamp-c.on>span::after{content:'✓';position:absolute;right:-10px;bottom:-8px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
   border:2.5px double color-mix(in srgb,var(--acc,#b77) 80%,#000);color:color-mix(in srgb,var(--acc,#b77) 80%,#000);font:700 1.1rem var(--hand);transform:rotate(-14deg);opacity:.85;
+  background:repeating-linear-gradient(0deg,transparent 0 5px,color-mix(in srgb,var(--acc,#b77) 25%,transparent) 5px 6px)}
+.stnav{position:absolute;top:50%;z-index:2;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1.5px solid rgba(91,70,54,.3);background:#fffaf0;
+  font:700 1.6rem/1 var(--hand);color:var(--ink);cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.12);transition:opacity .2s}
+.stnav.prev{left:-4px}.stnav.next{right:-4px}
+.stampwrap.atL .prev,.stampwrap.atR .next{opacity:0;pointer-events:none}
+@media screen and (max-width:900px){.shrow,.shrow+.shrow{grid-template-columns:1fr}.tagrack{flex-direction:row;border-left:0;padding-left:0}.shlbl b{display:inline;margin-right:6px}.shelf{padding:22px 16px 16px}}
+.shrow:first-of-type{position:relative;z-index:4}
+.tagrack>.lvlpick{z-index:6}
+.stamp-c.on>span::after{right:auto;bottom:auto;left:-9px;top:-9px;width:30px;height:30px;font-size:.95rem}
+.shrow{grid-template-columns:150px 1fr auto}.shrow+.shrow{grid-template-columns:150px 1fr}
+@media screen and (max-width:900px){.shrow,.shrow+.shrow{grid-template-columns:1fr}}
+
+/* ink doodle pen swatches are round pots of ink */
+.duo.ink{width:32px;height:32px;padding:3px;border-radius:50%}
