@@ -760,3 +760,13 @@ body.editing.traymini{padding-bottom:90px}
 .coltab.edit{background:transparent;box-shadow:none;color:var(--ink2);text-decoration:underline dotted}
 .shrow+.shrow+.shrow{grid-template-columns:150px 1fr}
 .fridgelink{position:absolute;right:26px;bottom:-22px;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 12px;background:#e6f2ec;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,.16);text-decoration:none;color:var(--ink);transform:rotate(1.5deg);transition:transform .15s;z-index:2}
+.fridgelink span{font-size:1.8rem}.fridgelink b{font:700 1.3rem var(--hand)}.fridgelink small{font:1rem var(--hand);color:var(--ink2)}
+.fridgelink:hover{transform:rotate(0) translateY(-2px)}
+.icpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.icpick button{width:42px;height:42px;font-size:1.3rem;border-radius:10px;border:1.5px solid rgba(91,70,54,.2);background:#fffaf0;cursor:pointer}
+.icpick button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.fl{display:flex;flex-direction:column;gap:4px;font:700 1.15rem var(--hand);color:var(--ink2);margin:8px 0}
+.fl input,.fl select,.fl textarea{font:1.3rem var(--hand);color:var(--ink);padding:6px 10px;border:1.5px solid rgba(91,70,54,.25);border-radius:8px;background:rgba(255,255,255,.6);outline:0}
+.fl input:focus,.fl textarea:focus,.fl select:focus{border-color:var(--acc)}
+.colpick{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+.colrow{--tc:#f3e7d3;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--tc);cursor:pointer}
