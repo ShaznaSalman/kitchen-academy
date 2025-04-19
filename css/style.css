@@ -783,3 +783,13 @@ body.editing.traymini{padding-bottom:90px}
 .planpick h3{font-size:1.5rem;margin:0 0 4px}
 .pplist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0 8px;padding:2px 4px 2px 0}
 .ppcard{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;background:#fffdf7;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.14);cursor:grab;text-align:left;border:0;font:inherit;color:var(--ink);width:100%}
+.ppcard:hover{box-shadow:0 3px 8px rgba(0,0,0,.18);transform:translateY(-1px)}
+.ppcard b{display:block;font:700 1.12rem/1.1 var(--hand)}.ppcard small{font:.95rem var(--hand);color:var(--ink2)}
+.pm-art{flex:0 0 44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:6px;background:rgba(255,255,255,.6)}
+.pm-art svg,.pm-art img{width:100%;height:100%;object-fit:cover}
+.planbook .page{min-height:0;padding:34px 34px 30px}
+.planbook .page.left{padding-right:44px}.planbook .page.right{padding-left:44px}
+.pday{padding:8px 10px 10px;margin-bottom:10px;border-radius:10px;border:2px dashed transparent;transition:background .15s,border-color .15s}
+.pday h3{display:flex;align-items:baseline;gap:10px;font:700 1.7rem var(--script),cursive;color:var(--ink);border-bottom:2px solid color-mix(in srgb,var(--acc) 45%,transparent);margin:0 0 6px;padding-bottom:2px}
+.pday h3 em{font:1rem var(--hand);font-style:normal;background:var(--acc);color:#fff;padding:0 8px;border-radius:999px}
+.pday.today{background:rgba(255,255,255,.35)}
