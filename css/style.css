@@ -828,3 +828,18 @@ body.editing.traymini{padding-bottom:90px}
 .cc-art svg,.cc-art img{width:100%;height:100%;object-fit:cover}
 .cc-body{flex:1;min-width:0}.cc-body a{color:var(--ink);text-decoration:none}.cc-body b{font:700 1.35rem/1.1 var(--hand)}
 .cc-body small{display:block;font:.95rem var(--hand);color:var(--ink2);margin-bottom:6px}
+.cc-have{margin:6px 0 4px;font:1.1rem var(--hand)}
+.cc-miss{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.cc-miss span{font:.95rem var(--hand);padding:0 8px;border-radius:999px;background:#fbe3dc;color:#8a3d2e}
+@media screen and (max-width:900px){.fridgewrap{grid-template-columns:1fr}.fridge{position:static}}
+.fridgecard{display:block;text-decoration:none;color:var(--ink)}
+.fridgecard p{font-size:1.25rem}
+
+/* ingredient swaps as little cards */
+.swapsec{grid-column:1/-1;margin-top:10px}
+.swapsec h2{font-size:2.5rem;text-align:center;margin-bottom:6px}
+.swapsec #subQ{display:block;max-width:440px;margin:0 auto 22px}
+.swapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 20px}
+.swapcard{--sc:#fffaf0;position:relative;padding:26px 18px 16px;border-radius:4px;background:linear-gradient(90deg,transparent 22px,rgba(220,120,120,.25) 22px 23px,transparent 23px),var(--sc);box-shadow:var(--shadow);transform:rotate(var(--rot));text-align:center;transition:transform .15s}
+.swapcard:hover{transform:rotate(0) translateY(-3px)}
+.swapcard>.tape{left:50%;top:-10px;width:80px;height:20px;margin-left:-40px}
