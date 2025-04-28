@@ -843,3 +843,17 @@ body.editing.traymini{padding-bottom:90px}
 .swapcard{--sc:#fffaf0;position:relative;padding:26px 18px 16px;border-radius:4px;background:linear-gradient(90deg,transparent 22px,rgba(220,120,120,.25) 22px 23px,transparent 23px),var(--sc);box-shadow:var(--shadow);transform:rotate(var(--rot));text-align:center;transition:transform .15s}
 .swapcard:hover{transform:rotate(0) translateY(-3px)}
 .swapcard>.tape{left:50%;top:-10px;width:80px;height:20px;margin-left:-40px}
+.swapcard.sw1{--sc:#fdf0ee}.swapcard.sw2{--sc:#f1f5ec}.swapcard.sw3{--sc:#eef3f8}.swapcard.sw4{--sc:#fbf5e1}
+.swic{display:block;font-style:normal;font-size:2rem;line-height:1;margin-bottom:4px}
+.swapcard b{display:block;font:700 1.35rem/1.1 var(--hand);color:var(--ink)}
+.swfor{display:inline-block;margin:6px 0 2px;font:.78rem var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.swfor::before,.swfor::after{content:'—';margin:0 6px;opacity:.5}
+.swapcard p{margin:0;font:1.15rem/1.3 var(--hand);color:var(--ink2)}
+
+/* cooking diary on the recipe page */
+.diary{clear:both;margin-top:26px;padding:14px 16px 10px;border-radius:8px;background:rgba(255,255,255,.45);border:2px dashed color-mix(in srgb,var(--acc) 40%,transparent);position:relative;z-index:1}
+.diary h3{font:700 1.6rem var(--tfont,var(--script)),cursive;margin:0 0 6px}
+.diary ul{list-style:none;margin:0;padding:0}
+.diary li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 30px 6px 0;border-top:1px dashed rgba(91,70,54,.18)}
+.diary li:first-child{border-top:0}
+.dd{font:700 1.15rem var(--hand);color:var(--ink)}.ds{color:#e0a526;letter-spacing:1px}.ds i{font-style:normal;color:rgba(91,70,54,.2)}
