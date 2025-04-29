@@ -857,3 +857,20 @@ body.editing.traymini{padding-bottom:90px}
 .diary li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 30px 6px 0;border-top:1px dashed rgba(91,70,54,.18)}
 .diary li:first-child{border-top:0}
 .dd{font:700 1.15rem var(--hand);color:var(--ink)}.ds{color:#e0a526;letter-spacing:1px}.ds i{font-style:normal;color:rgba(91,70,54,.2)}
+.diary li p{flex-basis:100%;margin:0;font:1.15rem var(--hand);color:var(--ink2)}
+.dedit{position:absolute;right:0;top:6px;border:0;background:none;cursor:pointer;color:var(--ink2);font-size:1rem}
+.stars{display:flex;gap:4px;margin:4px 0 6px}
+.stars button{font-size:2.2rem;line-height:1;border:0;background:none;cursor:pointer;color:rgba(91,70,54,.2);transition:transform .1s}
+.stars button.on{color:#e0a526}.stars button:hover{transform:scale(1.15)}
+@media print{.dedit{display:none}}
+
+/* share card */
+.sharecard{width:min(640px,100%)}
+.sharepv{display:grid;place-items:center;min-height:220px;margin:8px 0 14px;background:rgba(0,0,0,.04);border-radius:8px;padding:10px}
+.sharepv img{max-width:100%;max-height:52vh;box-shadow:0 6px 18px rgba(0,0,0,.25);border-radius:4px}
+
+/* recipe page: units + pan */
+.unitpick{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.unitpick select{font:1.05rem var(--hand);color:var(--ink);border:1.5px solid rgba(91,70,54,.3);border-radius:10px;background:rgba(255,255,255,.55);padding:2px 6px}
+.panrow{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.panrow>b{min-width:110px;padding-bottom:14px;font-size:1.2rem}
