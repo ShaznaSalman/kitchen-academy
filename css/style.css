@@ -874,3 +874,18 @@ body.editing.traymini{padding-bottom:90px}
 .unitpick select{font:1.05rem var(--hand);color:var(--ink);border:1.5px solid rgba(91,70,54,.3);border-radius:10px;background:rgba(255,255,255,.55);padding:2px 6px}
 .panrow{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .panrow>b{min-width:110px;padding-bottom:14px;font-size:1.2rem}
+.panrow .fl input{width:90px}
+.pancard .big{font-size:1.5rem;color:var(--acc);margin:10px 0}
+@media print{.unitpick{display:none!important}}
+
+/* hands-free cook mode */
+.cookbar{position:absolute;left:24px;top:16px;display:flex;align-items:center;gap:6px}
+.cbtn{font:700 1.05rem var(--hand);border:1.5px solid rgba(91,70,54,.25);background:#fffaf0;border-radius:999px;padding:2px 12px;cursor:pointer;color:var(--ink)}
+.cbtn.on{background:var(--acc2);border-color:var(--acc)}
+.awake{font:1rem var(--hand);color:var(--ink2);background:#fff6d6;border-radius:999px;padding:2px 10px}
+.cook .ctext{font-size:calc(clamp(1.8rem,3vw,2.75rem) * var(--cz,1));cursor:pointer}
+.cook .cook-ing{font-size:calc(1.35rem * var(--cz,1));line-height:calc(34px * var(--cz,1))}
+.dock{z-index:85}
+/* bookmark button on each polaroid, under the heart */
+.polaroid .bmk{position:absolute;top:calc(9% + 44px);right:9%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,253,248,.92);font-size:1.05rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .15s,opacity .15s;opacity:0;filter:grayscale(1)}
+.polaroid:hover .bmk,.polaroid .bmk:focus-visible,.polaroid .bmk.on{opacity:1}
