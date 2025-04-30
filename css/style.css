@@ -889,3 +889,20 @@ body.editing.traymini{padding-bottom:90px}
 /* bookmark button on each polaroid, under the heart */
 .polaroid .bmk{position:absolute;top:calc(9% + 44px);right:9%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,253,248,.92);font-size:1.05rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .15s,opacity .15s;opacity:0;filter:grayscale(1)}
 .polaroid:hover .bmk,.polaroid .bmk:focus-visible,.polaroid .bmk.on{opacity:1}
+.polaroid .bmk.on{filter:none;box-shadow:0 0 0 2px var(--acc),0 2px 6px rgba(0,0,0,.12)}
+.polaroid .bmk:hover{transform:scale(1.15);filter:none}
+@media (hover:none){.polaroid .bmk{opacity:1}}
+/* cover theme picker */
+.seasons{gap:8px}
+.seasw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:118px;min-height:78px;padding:6px 4px;background:#fffaf0;border:1.5px solid rgba(91,70,54,.2);border-radius:10px;cursor:pointer;color:var(--ink)}
+.seasw i{font-style:normal;font-size:1.5rem;line-height:1.1}
+.seasw b{font:700 1.05rem/1.05 var(--hand)}
+.seasw small{font:.85rem var(--hand);color:var(--ink2)}
+.seasw:hover{transform:translateY(-2px)}
+.seasw.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:var(--acc2)}
+
+/* captions written on the polaroid */
+.polaroid .pcap[contenteditable]{cursor:text;outline:none;border-radius:3px;transition:background .15s}
+.polaroid .pcap[contenteditable]:hover,.polaroid .pcap[contenteditable]:focus{background:rgba(91,70,54,.06)}
+.polaroid .pcap[contenteditable]:empty::before{content:attr(data-ph-text);color:rgba(91,70,54,.32);font-size:.8em;opacity:0;transition:opacity .15s}
+.polaroid:hover .pcap[contenteditable]:empty::before,.polaroid .pcap[contenteditable]:focus:empty::before{opacity:1}
