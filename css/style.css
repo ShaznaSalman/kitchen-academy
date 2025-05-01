@@ -906,3 +906,17 @@ body.editing.traymini{padding-bottom:90px}
 .polaroid .pcap[contenteditable]:hover,.polaroid .pcap[contenteditable]:focus{background:rgba(91,70,54,.06)}
 .polaroid .pcap[contenteditable]:empty::before{content:attr(data-ph-text);color:rgba(91,70,54,.32);font-size:.8em;opacity:0;transition:opacity .15s}
 .polaroid:hover .pcap[contenteditable]:empty::before,.polaroid .pcap[contenteditable]:focus:empty::before{opacity:1}
+@media (hover:none){.polaroid .pcap[contenteditable]:empty::before{opacity:.8}}
+@media print{.polaroid .pcap:empty::before{display:none}}
+.ephotos .thumb{padding-bottom:54px}
+.thcap{position:absolute;left:6px;right:6px;bottom:24px;width:calc(100% - 12px);border:0;background:transparent;font:700 1.05rem var(--hand);color:var(--ink);text-align:center;outline:0;border-bottom:1.5px dashed transparent}
+.thcap:hover,.thcap:focus{border-bottom-color:rgba(91,70,54,.3)}
+.thcap::placeholder{color:rgba(91,70,54,.35)}
+
+/* season theme editor */
+.seasedit{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.seasoncard h4.seh{font:700 1.3rem var(--hand);color:var(--ink2);margin:14px 0 6px}
+.seasoncard h4.seh small{font-weight:400;font-size:1rem;margin-left:6px}
+.secprev{position:relative;height:190px;margin:6px 0 10px;border-radius:8px;background:#f8f1e2;box-shadow:inset 0 0 40px rgba(170,130,80,.18),0 2px 6px rgba(0,0,0,.12);text-align:center;padding-top:44px;overflow:hidden}
+.secprev>.tape{top:6px;width:90px;height:22px}
+.secprev .sp-a{position:absolute;width:86px}.secprev .sp1{left:4%;top:18%}.secprev .sp2{left:13%;bottom:4%;width:60px}.secprev .sp3{right:4%;top:14%;width:120px}
