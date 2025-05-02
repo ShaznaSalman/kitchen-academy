@@ -920,3 +920,15 @@ body.editing.traymini{padding-bottom:90px}
 .secprev{position:relative;height:190px;margin:6px 0 10px;border-radius:8px;background:#f8f1e2;box-shadow:inset 0 0 40px rgba(170,130,80,.18),0 2px 6px rgba(0,0,0,.12);text-align:center;padding-top:44px;overflow:hidden}
 .secprev>.tape{top:6px;width:90px;height:22px}
 .secprev .sp-a{position:absolute;width:86px}.secprev .sp1{left:4%;top:18%}.secprev .sp2{left:13%;bottom:4%;width:60px}.secprev .sp3{right:4%;top:14%;width:120px}
+.secprev .sp-f{position:absolute;width:26px;opacity:.85}
+.secprev .seasonline{font-size:1.1rem}
+.secprev .sp-t{font-size:2.4rem;margin:0;color:var(--ink)}
+.seslots{display:flex;gap:10px}
+.seslot{display:flex;flex-direction:column;align-items:center;width:110px;padding:6px;border-radius:10px;border:1.5px solid rgba(91,70,54,.2);background:#fffaf0;cursor:pointer}
+.seslot svg{width:80px;height:68px}.seslot small{font:.95rem var(--hand);color:var(--ink2)}
+.seslot.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.sefloats{display:flex;flex-wrap:wrap;gap:8px}
+.sefl{position:relative;width:54px;height:54px;padding:6px;border-radius:10px;border:1.5px solid rgba(91,70,54,.2);background:#fffaf0;cursor:pointer;font-size:1.4rem;color:var(--ink2)}
+.sefl svg{width:100%;height:100%}.sefl i{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#b8463b;color:#fff;font:700 .7rem/18px sans-serif;font-style:normal;opacity:0}
+.sefl:hover i{opacity:1}.sefl.add{border-style:dashed}.sefl.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.segal{margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.45);border:1.5px dashed rgba(91,70,54,.2)}
