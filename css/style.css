@@ -932,3 +932,17 @@ body.editing.traymini{padding-bottom:90px}
 .sefl svg{width:100%;height:100%}.sefl i{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#b8463b;color:#fff;font:700 .7rem/18px sans-serif;font-style:normal;opacity:0}
 .sefl:hover i{opacity:1}.sefl.add{border-style:dashed}.sefl.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .segal{margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.45);border:1.5px dashed rgba(91,70,54,.2)}
+.segrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:200px;overflow:auto;margin-top:8px}
+.segrid button{height:58px;padding:5px;border-radius:8px;border:1px solid rgba(91,70,54,.15);background:#fffdf7;cursor:pointer}
+.segrid button svg{width:100%;height:100%}.segrid button:hover{border-color:var(--acc);transform:scale(1.06)}
+.setapes{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- more festivals & your own cover themes ---------- */
+.cover.s-pongal .seasonline,.cover.s-deepavali .seasonline{background:#fbe2c0}.cover.s-cny .seasonline{background:#f8d6d0}
+.cover.s-easter .seasonline,.cover.s-mothers .seasonline{background:#fbe1ea}.cover.s-adha .seasonline{background:#e6e9f5}.cover.s-poson .seasonline{background:#f3efe0}
+.cover[class*=" s-my"] .seasonline{background:#fdebd3}
+h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
+.seasw small{text-align:center;line-height:1.05}
+.seasw.own:not(.on){background:#fff4f4}
+.seasw.add{background:transparent;border:2px dashed rgba(91,70,54,.35);color:var(--ink2)}
+.seasw.add i{font-size:1.4rem;color:var(--acc)}
