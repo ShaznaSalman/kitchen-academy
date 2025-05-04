@@ -8,3 +8,11 @@ const RECIPES=[
   ing:[[200,'g','plain flour'],[2,'tsp','baking powder'],[1,'tbsp','sugar'],[0.5,'tsp','salt'],[300,'ml','milk'],[1,'','egg'],[30,'g','butter, melted']],
   steps:[
    {t:'Whisk the flour, baking powder, sugar and salt together in a large bowl.',w:'Mixing dry ingredients first spreads the baking powder evenly, so every pancake rises the same.'},
+   {t:'In a jug, whisk the milk, egg and melted butter.',w:'Let the butter cool slightly first, or it will scramble the egg.'},
+   {t:'Pour the wet into the dry and fold gently until just combined — a few lumps are fine.',w:'Over-mixing develops gluten, which makes pancakes chewy and flat. Lumps disappear when cooking.'},
+   {t:'Rest the batter for 5 minutes while the pan heats on medium.',timer:300,w:'Resting lets the flour hydrate and the baking powder start making bubbles.'},
+   {t:'Add a little butter and pour ¼ cup of batter per pancake. Cook until bubbles pop on top, about 2 minutes.',timer:120,w:'Popping bubbles that stay open mean the bottom is set and ready to flip.'},
+   {t:'Flip once and cook 1 more minute until golden. Serve warm.',timer:60,w:'Flip only once — pressing or flipping repeatedly knocks out the air.'}]},
+ {id:'pasta',cuisine:'Italian',tagline:'Silky sauce that hugs every strand',art:'pasta',name:'Classic Tomato Pasta',emoji:'🍝',bg:'#fbd3c9',cat:'Mains',diff:'Easy',time:30,serves:4,
+  skills:['Seasoning pasta water','Emulsifying sauce'],desc:'A silky tomato sauce that clings to every strand — thanks to pasta water.',
+  ing:[[400,'g','spaghetti'],[3,'tbsp','olive oil'],[3,'','garlic cloves, sliced'],[800,'g','canned tomatoes'],[1,'tsp','salt'],[0.5,'tsp','chilli flakes'],[1,'handful','fresh basil'],[40,'g','parmesan, grated']],
