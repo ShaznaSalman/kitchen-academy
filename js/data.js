@@ -16,3 +16,10 @@ const RECIPES=[
  {id:'pasta',cuisine:'Italian',tagline:'Silky sauce that hugs every strand',art:'pasta',name:'Classic Tomato Pasta',emoji:'🍝',bg:'#fbd3c9',cat:'Mains',diff:'Easy',time:30,serves:4,
   skills:['Seasoning pasta water','Emulsifying sauce'],desc:'A silky tomato sauce that clings to every strand — thanks to pasta water.',
   ing:[[400,'g','spaghetti'],[3,'tbsp','olive oil'],[3,'','garlic cloves, sliced'],[800,'g','canned tomatoes'],[1,'tsp','salt'],[0.5,'tsp','chilli flakes'],[1,'handful','fresh basil'],[40,'g','parmesan, grated']],
+  steps:[
+   {t:'Bring a large pot of water to the boil and salt it generously.',w:'Pasta water should taste like mild sea water — it is the only chance to season the pasta itself.'},
+   {t:'Warm the olive oil over low heat and gently cook the garlic until pale golden.',timer:120,w:'Low heat infuses the oil. Brown garlic turns bitter in seconds.'},
+   {t:'Add chilli flakes and the tomatoes, crushing them with a spoon. Simmer 15 minutes.',timer:900,w:'Simmering evaporates water and concentrates the flavour.'},
+   {t:'Cook the spaghetti 1 minute less than the packet says. Save a mug of pasta water.',timer:540,w:'The pasta finishes cooking in the sauce and absorbs its flavour.'},
+   {t:'Toss the pasta into the sauce with a splash of pasta water over high heat for 1 minute.',timer:60,w:'Starch in the water binds oil and tomato into a glossy sauce — this is emulsification.'},
+   {t:'Off the heat, stir in basil and parmesan. Taste and adjust salt.',w:'Cheese added off the heat melts smoothly instead of clumping.'}]},
