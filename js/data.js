@@ -23,3 +23,12 @@ const RECIPES=[
    {t:'Cook the spaghetti 1 minute less than the packet says. Save a mug of pasta water.',timer:540,w:'The pasta finishes cooking in the sauce and absorbs its flavour.'},
    {t:'Toss the pasta into the sauce with a splash of pasta water over high heat for 1 minute.',timer:60,w:'Starch in the water binds oil and tomato into a glossy sauce — this is emulsification.'},
    {t:'Off the heat, stir in basil and parmesan. Taste and adjust salt.',w:'Cheese added off the heat melts smoothly instead of clumping.'}]},
+ {id:'stirfry',cuisine:'Chinese',tagline:'Smoky, crunchy & ready in a flash',art:'wok',name:'Chicken & Veg Stir-Fry',emoji:'🥘',bg:'#d6ecd2',cat:'Mains',diff:'Medium',time:25,serves:2,
+  skills:['Knife skills','High-heat cooking'],desc:'Fast, smoky and crunchy — master prep-first cooking.',
+  ing:[[300,'g','chicken breast'],[1,'','red pepper'],[1,'','broccoli head'],[2,'','spring onions'],[1,'tbsp','ginger, grated'],[2,'','garlic cloves'],[3,'tbsp','soy sauce'],[1,'tbsp','honey'],[1,'tsp','cornflour'],[2,'tbsp','vegetable oil']],
+  steps:[
+   {t:'Slice the chicken into thin strips, cutting across the grain.',w:'Cutting across the grain shortens the muscle fibres, making each bite tender.'},
+   {t:'Cut the pepper into strips and broccoli into small florets of the same size.',w:'Same-size pieces cook at the same speed.'},
+   {t:'Mix soy sauce, honey, cornflour and 3 tbsp water in a small bowl.',w:'Cornflour thickens the sauce so it coats instead of pooling.'},
+   {t:'Heat the wok until smoking, add oil and stir-fry the chicken until cooked through.',timer:240,w:'A very hot pan sears instead of steaming. Cook in batches if the pan is crowded.'},
+   {t:'Remove chicken. Stir-fry the vegetables with ginger and garlic.',timer:180,w:'Vegetables should stay bright and crunchy.'},
