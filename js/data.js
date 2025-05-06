@@ -32,3 +32,12 @@ const RECIPES=[
    {t:'Mix soy sauce, honey, cornflour and 3 tbsp water in a small bowl.',w:'Cornflour thickens the sauce so it coats instead of pooling.'},
    {t:'Heat the wok until smoking, add oil and stir-fry the chicken until cooked through.',timer:240,w:'A very hot pan sears instead of steaming. Cook in batches if the pan is crowded.'},
    {t:'Remove chicken. Stir-fry the vegetables with ginger and garlic.',timer:180,w:'Vegetables should stay bright and crunchy.'},
+   {t:'Return the chicken, pour in the sauce and toss until glossy. Top with spring onions.',timer:60,w:'The sauce thickens within a minute once it bubbles.'}]},
+ {id:'omelette',cuisine:'French',tagline:'Pale, creamy and oh-so French',art:'omelette',name:'Perfect French Omelette',emoji:'🍳',bg:'#fff1b8',cat:'Breakfast',diff:'Medium',time:10,serves:1,
+  skills:['Egg cookery','Pan control'],desc:'Soft, pale and creamy — the classic chef test.',
+  ing:[[3,'','eggs'],[1,'pinch','salt'],[15,'g','butter'],[1,'tbsp','chives, chopped']],
+  steps:[
+   {t:'Beat the eggs with the salt until completely smooth, no streaks of white.',w:'Salting early helps proteins stay tender.'},
+   {t:'Melt the butter in a non-stick pan over medium heat until foaming but not brown.',w:'Brown butter = too hot; the omelette should stay pale.'},
+   {t:'Add eggs and stir quickly with a spatula while shaking the pan, for about 30 seconds.',timer:30,w:'Small curds form, giving a creamy texture.'},
+   {t:'When almost set but still glossy, stop stirring and let the bottom set for 10 seconds.',timer:10,w:'The top should look slightly wet — it keeps cooking off the heat.'},
