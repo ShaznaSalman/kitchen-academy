@@ -41,3 +41,13 @@ const RECIPES=[
    {t:'Melt the butter in a non-stick pan over medium heat until foaming but not brown.',w:'Brown butter = too hot; the omelette should stay pale.'},
    {t:'Add eggs and stir quickly with a spatula while shaking the pan, for about 30 seconds.',timer:30,w:'Small curds form, giving a creamy texture.'},
    {t:'When almost set but still glossy, stop stirring and let the bottom set for 10 seconds.',timer:10,w:'The top should look slightly wet — it keeps cooking off the heat.'},
+   {t:'Tilt the pan, roll the omelette into thirds and slide onto a plate. Add chives.',w:'Rub with a little butter for a shine.'}]},
+ {id:'cookies',cuisine:'American',tagline:'Crisp edges, gooey middles',art:'cookies',name:'Chewy Chocolate Chip Cookies',emoji:'🍪',bg:'#ecd8c4',cat:'Baking',diff:'Easy',time:35,serves:16,
+  skills:['Creaming','Measuring by weight'],desc:'Crisp edges, gooey centre — learn how sugar controls texture.',
+  ing:[[115,'g','butter, softened'],[100,'g','brown sugar'],[50,'g','white sugar'],[1,'','egg'],[1,'tsp','vanilla extract'],[180,'g','plain flour'],[0.5,'tsp','baking soda'],[0.5,'tsp','salt'],[150,'g','chocolate chips']],
+  steps:[
+   {t:'Preheat the oven to 180 °C / 350 °F and line two trays.',w:'An oven needs 10–15 minutes to reach temperature evenly.'},
+   {t:'Beat the butter and both sugars until pale and fluffy.',timer:180,w:'Creaming traps air. Brown sugar holds moisture → chewiness.'},
+   {t:'Beat in the egg and vanilla.',w:'Room-temperature eggs mix in smoothly without curdling.'},
+   {t:'Fold in flour, baking soda and salt, then the chocolate chips.',w:'Stop mixing as soon as no flour is visible.'},
+   {t:'Scoop into balls, leaving space between them. Bake 10–11 minutes.',timer:630,w:'Take them out while the centres look underdone — they set as they cool.'},
