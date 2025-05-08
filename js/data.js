@@ -51,3 +51,11 @@ const RECIPES=[
    {t:'Beat in the egg and vanilla.',w:'Room-temperature eggs mix in smoothly without curdling.'},
    {t:'Fold in flour, baking soda and salt, then the chocolate chips.',w:'Stop mixing as soon as no flour is visible.'},
    {t:'Scoop into balls, leaving space between them. Bake 10–11 minutes.',timer:630,w:'Take them out while the centres look underdone — they set as they cool.'},
+   {t:'Cool on the tray for 5 minutes before moving.',timer:300,w:'Hot cookies are fragile; resting firms them up.'}]},
+ {id:'curry',cuisine:'Indian',tagline:'A warm hug in a bowl',art:'curry',name:'Chickpea & Spinach Curry',emoji:'🍛',bg:'#fcdca0',cat:'Mains',diff:'Medium',time:40,serves:4,
+  skills:['Blooming spices','Building flavour'],desc:'Rich, warming and vegan — learn to build layers of flavour.',
+  ing:[[2,'tbsp','oil'],[1,'','onion, diced'],[3,'','garlic cloves'],[1,'tbsp','ginger, grated'],[2,'tsp','curry powder'],[1,'tsp','cumin'],[1,'tsp','turmeric'],[400,'g','canned tomatoes'],[400,'ml','coconut milk'],[800,'g','chickpeas, drained'],[100,'g','spinach'],[1,'','lime']],
+  steps:[
+   {t:'Cook the onion in oil over medium heat until soft and golden.',timer:480,w:'Slowly cooked onions release sugars — the sweet base of the curry.'},
+   {t:'Add garlic and ginger for 1 minute.',timer:60,w:'They burn faster than onions, so they go in later.'},
+   {t:'Add all the spices and stir for 30 seconds until fragrant.',timer:30,w:'"Blooming" spices in oil releases flavours that water cannot.'},
