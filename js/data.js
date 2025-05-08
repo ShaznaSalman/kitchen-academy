@@ -59,3 +59,13 @@ const RECIPES=[
    {t:'Cook the onion in oil over medium heat until soft and golden.',timer:480,w:'Slowly cooked onions release sugars — the sweet base of the curry.'},
    {t:'Add garlic and ginger for 1 minute.',timer:60,w:'They burn faster than onions, so they go in later.'},
    {t:'Add all the spices and stir for 30 seconds until fragrant.',timer:30,w:'"Blooming" spices in oil releases flavours that water cannot.'},
+   {t:'Add tomatoes, coconut milk and chickpeas. Simmer 15 minutes.',timer:900,w:'Simmering lets the chickpeas absorb the sauce.'},
+   {t:'Stir in spinach until wilted, then squeeze in lime juice and taste for salt.',w:'Acid at the end brightens all the flavours.'}]},
+ {id:'guac',cuisine:'Mexican',tagline:'Chunky, zesty & made for sharing',art:'guac',name:'Fresh Guacamole',emoji:'🥑',bg:'#d4eebc',cat:'Snacks',diff:'Easy',time:10,serves:4,
+  skills:['Balancing acid & salt','Knife skills'],desc:'Chunky, zesty, ready in 10 minutes.',
+  ing:[[3,'','ripe avocados'],[1,'','lime'],[0.5,'','red onion, finely diced'],[1,'','tomato, diced'],[1,'handful','coriander'],[0.5,'tsp','salt'],[1,'','chilli (optional)']],
+  steps:[
+   {t:'Halve the avocados, remove the stones and scoop into a bowl.',w:'A ripe avocado yields slightly when pressed gently.'},
+   {t:'Mash with a fork, leaving some chunks.',w:'Texture makes guacamole more interesting than a smooth purée.'},
+   {t:'Stir in lime juice and salt, then taste.',w:'Lime stops browning and salt makes flavours pop. Adjust both until it tastes bright.'},
+   {t:'Fold in onion, tomato, chilli and coriander. Serve right away.',w:'Press cling film directly onto the surface if storing.'}]},
