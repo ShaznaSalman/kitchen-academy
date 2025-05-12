@@ -69,3 +69,12 @@ const RECIPES=[
    {t:'Mash with a fork, leaving some chunks.',w:'Texture makes guacamole more interesting than a smooth purée.'},
    {t:'Stir in lime juice and salt, then taste.',w:'Lime stops browning and salt makes flavours pop. Adjust both until it tastes bright.'},
    {t:'Fold in onion, tomato, chilli and coriander. Serve right away.',w:'Press cling film directly onto the surface if storing.'}]},
+ {id:'bread',cuisine:'Home baking',tagline:'Your very first loaf',art:'bread',name:'Simple Homemade Bread',emoji:'🍞',bg:'#f1dcb8',cat:'Baking',diff:'Hard',time:180,serves:10,
+  skills:['Kneading','Proofing yeast dough'],desc:'Your first loaf — learn kneading, proving and the windowpane test.',
+  ing:[[500,'g','strong bread flour'],[7,'g','instant yeast'],[10,'g','salt'],[320,'ml','warm water'],[2,'tbsp','olive oil']],
+  steps:[
+   {t:'Mix flour, yeast and salt in a bowl (keep salt and yeast on opposite sides).',w:'Direct contact with lots of salt can slow down yeast.'},
+   {t:'Add warm water and oil, mix into a shaggy dough.',w:'Water should feel just warm — too hot kills the yeast.'},
+   {t:'Knead on a clean surface for 10 minutes until smooth and stretchy.',timer:600,w:'Kneading builds gluten. Windowpane test: stretch a piece thin — if light shines through without tearing, it’s ready.'},
+   {t:'Place in an oiled bowl, cover, and let rise until doubled.',timer:3600,w:'Yeast eats sugars and releases gas, which the gluten traps like balloons.'},
+   {t:'Knock back, shape into a loaf and place in a tin. Prove 45 minutes.',timer:2700,w:'Poke test: a gentle poke should spring back slowly.'},
