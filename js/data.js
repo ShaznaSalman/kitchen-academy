@@ -78,3 +78,13 @@ const RECIPES=[
    {t:'Knead on a clean surface for 10 minutes until smooth and stretchy.',timer:600,w:'Kneading builds gluten. Windowpane test: stretch a piece thin — if light shines through without tearing, it’s ready.'},
    {t:'Place in an oiled bowl, cover, and let rise until doubled.',timer:3600,w:'Yeast eats sugars and releases gas, which the gluten traps like balloons.'},
    {t:'Knock back, shape into a loaf and place in a tin. Prove 45 minutes.',timer:2700,w:'Poke test: a gentle poke should spring back slowly.'},
+   {t:'Bake at 220 °C / 425 °F for 30 minutes until deep golden.',timer:1800,w:'Tap the base — a hollow sound means it is baked through.'},
+   {t:'Cool on a rack for at least 30 minutes before slicing.',timer:1800,w:'The inside is still cooking; slicing early makes it gummy.'}]},
+ {id:'banana',cuisine:'Home baking',tagline:'For the spottiest bananas',art:'bananabread',name:'One-Bowl Banana Bread',emoji:'🍌',bg:'#fff0a8',cat:'Baking',diff:'Easy',time:70,serves:8,
+  skills:['Muffin method','Testing doneness'],desc:'Use up spotty bananas — the riper the better.',
+  ing:[[3,'','very ripe bananas'],[75,'g','butter, melted'],[100,'g','brown sugar'],[1,'','egg'],[1,'tsp','vanilla'],[1,'tsp','baking soda'],[1,'pinch','salt'],[190,'g','plain flour']],
+  steps:[
+   {t:'Preheat oven to 175 °C / 350 °F and line a loaf tin.',w:'Lining stops the sugary loaf from sticking.'},
+   {t:'Mash the bananas in a bowl, then stir in the melted butter.',w:'Black-spotted bananas have more sugar and flavour.'},
+   {t:'Mix in sugar, egg, vanilla, baking soda and salt.',w:'Baking soda reacts with the acidic bananas to lift the loaf.'},
+   {t:'Fold in the flour until just combined. Pour into the tin.',w:'This is the "muffin method": wet + dry, mixed minimally.'},
