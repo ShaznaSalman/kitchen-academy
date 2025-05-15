@@ -88,3 +88,11 @@ const RECIPES=[
    {t:'Mash the bananas in a bowl, then stir in the melted butter.',w:'Black-spotted bananas have more sugar and flavour.'},
    {t:'Mix in sugar, egg, vanilla, baking soda and salt.',w:'Baking soda reacts with the acidic bananas to lift the loaf.'},
    {t:'Fold in the flour until just combined. Pour into the tin.',w:'This is the "muffin method": wet + dry, mixed minimally.'},
+   {t:'Bake for 55–60 minutes.',timer:3300,w:'A skewer inserted in the middle should come out with a few moist crumbs, not wet batter.'},
+   {t:'Cool in the tin for 10 minutes, then on a rack.',timer:600,w:'It slices more cleanly when cool.'}]},
+ /* ---------- India ---------- */
+ {id:'dal',cuisine:'Indian',tagline:'Golden lentils with a sizzling tadka',art:'dal',name:'Dal Tadka',emoji:'🍲',bg:'#fde3a0',cat:'Mains',diff:'Easy',time:40,serves:4,
+  skills:['Tempering spices (tadka)','Simmering pulses'],desc:'Creamy yellow lentils finished with spices bloomed in hot ghee — the heart of Indian home cooking.',
+  ing:[[200,'g','toor or red lentils, rinsed'],[800,'ml','water'],[0.5,'tsp','turmeric'],[1,'tsp','salt'],[2,'tbsp','ghee'],[1,'tsp','cumin seeds'],[1,'tsp','mustard seeds'],[3,'','garlic cloves, sliced'],[1,'','onion, finely chopped'],[1,'','tomato, chopped'],[2,'','dried red chillies'],[1,'handful','fresh coriander']],
+  steps:[
+   {t:'Rinse the lentils until the water runs clear, then simmer with the water and turmeric until soft and breaking apart.',timer:1500,w:'Rinsing removes surface starch that makes foam; turmeric adds colour and an earthy note.'},
