@@ -96,3 +96,10 @@ const RECIPES=[
   ing:[[200,'g','toor or red lentils, rinsed'],[800,'ml','water'],[0.5,'tsp','turmeric'],[1,'tsp','salt'],[2,'tbsp','ghee'],[1,'tsp','cumin seeds'],[1,'tsp','mustard seeds'],[3,'','garlic cloves, sliced'],[1,'','onion, finely chopped'],[1,'','tomato, chopped'],[2,'','dried red chillies'],[1,'handful','fresh coriander']],
   steps:[
    {t:'Rinse the lentils until the water runs clear, then simmer with the water and turmeric until soft and breaking apart.',timer:1500,w:'Rinsing removes surface starch that makes foam; turmeric adds colour and an earthy note.'},
+   {t:'Whisk the cooked lentils to a creamy texture and season with salt.',w:'Whisking breaks some lentils down so the dal thickens itself — no cream needed.'},
+   {t:'In a small pan, heat the ghee until shimmering. Add cumin and mustard seeds and wait for them to crackle.',timer:30,w:'Hot fat pulls the flavour out of whole spices. When mustard seeds pop, they are ready.'},
+   {t:'Add garlic and dried chillies, then the onion. Fry until golden, then add the tomato and cook until soft.',timer:480,w:'Golden onions add sweetness; tomato brings the acid that balances the lentils.'},
+   {t:'Pour the sizzling tadka over the dal, stir, and finish with coriander.',w:'Adding the tadka last keeps the spice aroma fresh and bright.'}]},
+ {id:'biryani',cuisine:'Indian',tagline:'Fragrant layers of rice and spice',art:'biryani',name:'Vegetable Biryani',emoji:'🍛',bg:'#fbd79a',cat:'Mains',diff:'Hard',time:75,serves:4,
+  skills:['Par-boiling rice','Layering & steaming (dum)'],desc:'Long-grain basmati layered with spiced vegetables, saffron milk and crispy onions, then steamed sealed.',
+  ing:[[300,'g','basmati rice'],[2,'','onions, thinly sliced'],[3,'tbsp','ghee or oil'],[300,'g','mixed vegetables (carrot, peas, beans, potato)'],[150,'g','plain yoghurt'],[2,'tbsp','biryani masala'],[1,'tbsp','ginger-garlic paste'],[4,'','green cardamom pods'],[4,'','cloves'],[1,'','cinnamon stick'],[1,'pinch','saffron in 3 tbsp warm milk'],[1,'handful','mint & coriander'],[1,'tsp','salt']],
