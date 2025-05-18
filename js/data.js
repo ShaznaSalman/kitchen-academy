@@ -103,3 +103,9 @@ const RECIPES=[
  {id:'biryani',cuisine:'Indian',tagline:'Fragrant layers of rice and spice',art:'biryani',name:'Vegetable Biryani',emoji:'🍛',bg:'#fbd79a',cat:'Mains',diff:'Hard',time:75,serves:4,
   skills:['Par-boiling rice','Layering & steaming (dum)'],desc:'Long-grain basmati layered with spiced vegetables, saffron milk and crispy onions, then steamed sealed.',
   ing:[[300,'g','basmati rice'],[2,'','onions, thinly sliced'],[3,'tbsp','ghee or oil'],[300,'g','mixed vegetables (carrot, peas, beans, potato)'],[150,'g','plain yoghurt'],[2,'tbsp','biryani masala'],[1,'tbsp','ginger-garlic paste'],[4,'','green cardamom pods'],[4,'','cloves'],[1,'','cinnamon stick'],[1,'pinch','saffron in 3 tbsp warm milk'],[1,'handful','mint & coriander'],[1,'tsp','salt']],
+  steps:[
+   {t:'Soak the rice in cold water for 30 minutes.',timer:1800,w:'Soaked grains cook evenly and stretch long instead of breaking.'},
+   {t:'Fry the onions in the ghee until deep golden and crisp. Lift out half for the top.',timer:720,w:'These "birista" onions give biryani its sweet, toasty depth.'},
+   {t:'Add ginger-garlic paste, vegetables, masala and salt to the pan, then stir in the yoghurt. Cook until the vegetables are just tender.',timer:600,w:'Yoghurt tenderises and makes a thick base that will steam the rice from below.'},
+   {t:'Boil the rice in salted water with the whole spices until about 70% cooked, then drain.',timer:300,w:'The rice finishes in the steam, so it must still have a bite now.'},
+   {t:'Layer the rice over the vegetables. Top with saffron milk, herbs and the crispy onions.',w:'Layering lets each part keep its own flavour while sharing the aroma.'},
