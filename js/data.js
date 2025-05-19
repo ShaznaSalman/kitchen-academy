@@ -109,3 +109,10 @@ const RECIPES=[
    {t:'Add ginger-garlic paste, vegetables, masala and salt to the pan, then stir in the yoghurt. Cook until the vegetables are just tender.',timer:600,w:'Yoghurt tenderises and makes a thick base that will steam the rice from below.'},
    {t:'Boil the rice in salted water with the whole spices until about 70% cooked, then drain.',timer:300,w:'The rice finishes in the steam, so it must still have a bite now.'},
    {t:'Layer the rice over the vegetables. Top with saffron milk, herbs and the crispy onions.',w:'Layering lets each part keep its own flavour while sharing the aroma.'},
+   {t:'Cover tightly (foil under the lid) and cook on the lowest heat.',timer:1200,w:'This is "dum" — sealed steam cooking that finishes the rice and marries the layers.'},
+   {t:'Rest 5 minutes, then fluff gently from the side with a fork.',timer:300,w:'Resting firms the grains so they stay separate when served.'}]},
+ {id:'samosa',cuisine:'Indian',tagline:'Crisp little parcels of spiced potato',art:'samosa',name:'Potato & Pea Samosas',emoji:'🥟',bg:'#f6d9a8',cat:'Snacks',diff:'Medium',time:70,serves:12,
+  skills:['Making a short pastry','Shaping cones','Deep frying'],desc:'Flaky, blistered pastry filled with cumin-spiced potato and peas.',
+  ing:[[250,'g','plain flour'],[0.5,'tsp','ajwain (carom) seeds'],[4,'tbsp','oil, plus more for frying'],[100,'ml','cold water'],[3,'','potatoes, boiled & crumbled'],[100,'g','peas'],[1,'tsp','cumin seeds'],[1,'tsp','garam masala'],[1,'tsp','amchur (dry mango) or lemon juice'],[1,'','green chilli, chopped'],[1,'tsp','salt']],
+  steps:[
+   {t:'Rub the oil into the flour, ajwain and a pinch of salt until it holds together when squeezed. Add water a little at a time to make a stiff dough.',w:'Fat coats the flour so less gluten forms — that gives the crisp, blistered crust.'},
