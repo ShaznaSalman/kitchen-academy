@@ -116,3 +116,10 @@ const RECIPES=[
   ing:[[250,'g','plain flour'],[0.5,'tsp','ajwain (carom) seeds'],[4,'tbsp','oil, plus more for frying'],[100,'ml','cold water'],[3,'','potatoes, boiled & crumbled'],[100,'g','peas'],[1,'tsp','cumin seeds'],[1,'tsp','garam masala'],[1,'tsp','amchur (dry mango) or lemon juice'],[1,'','green chilli, chopped'],[1,'tsp','salt']],
   steps:[
    {t:'Rub the oil into the flour, ajwain and a pinch of salt until it holds together when squeezed. Add water a little at a time to make a stiff dough.',w:'Fat coats the flour so less gluten forms — that gives the crisp, blistered crust.'},
+   {t:'Cover and rest the dough.',timer:1800,w:'Resting relaxes the dough so it rolls thin without shrinking.'},
+   {t:'Fry the cumin seeds in a little oil, add chilli, potatoes, peas and spices. Cool completely.',w:'A hot filling makes the pastry soggy and hard to seal.'},
+   {t:'Roll a ball into an oval, cut in half. Fold each half into a cone, sealing with water, fill and pinch shut.',w:'A tight seal stops oil getting in and the filling falling out.'},
+   {t:'Fry in oil that is only warm (about 150 °C) until pale gold, then turn up the heat to finish.',timer:720,w:'Starting low cooks the pastry through and makes those little blisters; high heat at the end crisps it.'}]},
+ {id:'naan',cuisine:'Indian',tagline:'Pillowy, charred and buttery',art:'naan',name:'Garlic Butter Naan',emoji:'🫓',bg:'#f2dfb9',cat:'Baking',diff:'Medium',time:120,serves:6,
+  skills:['Yeasted dough','High-heat cooking'],desc:'Soft, bubbly naan made in a hot pan — no tandoor needed.',
+  ing:[[300,'g','plain flour'],[1,'tsp','instant yeast'],[1,'tsp','sugar'],[1,'tsp','salt'],[120,'g','plain yoghurt'],[100,'ml','warm water'],[2,'tbsp','oil'],[40,'g','butter, melted'],[3,'','garlic cloves, grated'],[1,'handful','coriander, chopped']],
