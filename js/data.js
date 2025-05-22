@@ -123,3 +123,12 @@ const RECIPES=[
  {id:'naan',cuisine:'Indian',tagline:'Pillowy, charred and buttery',art:'naan',name:'Garlic Butter Naan',emoji:'🫓',bg:'#f2dfb9',cat:'Baking',diff:'Medium',time:120,serves:6,
   skills:['Yeasted dough','High-heat cooking'],desc:'Soft, bubbly naan made in a hot pan — no tandoor needed.',
   ing:[[300,'g','plain flour'],[1,'tsp','instant yeast'],[1,'tsp','sugar'],[1,'tsp','salt'],[120,'g','plain yoghurt'],[100,'ml','warm water'],[2,'tbsp','oil'],[40,'g','butter, melted'],[3,'','garlic cloves, grated'],[1,'handful','coriander, chopped']],
+  steps:[
+   {t:'Mix flour, yeast, sugar and salt. Add yoghurt, water and oil; knead into a soft, slightly sticky dough.',timer:300,w:'Yoghurt makes the naan tender and adds a gentle tang.'},
+   {t:'Cover and leave somewhere warm until doubled.',timer:3600,w:'Yeast makes gas that will puff into big bubbles in the hot pan.'},
+   {t:'Divide into 6 balls and stretch each into a teardrop about 5 mm thick.',w:'Stretching (not pressing flat) keeps some air in the dough.'},
+   {t:'Cook in a very hot dry pan until bubbles form, then flip and cook until spotted.',timer:120,w:'Strong heat makes steam fast — that\'s what puffs naan.'},
+   {t:'Brush with the garlic butter and sprinkle with coriander.',w:'Brush while hot so the butter soaks in.'}]},
+ {id:'chai',cuisine:'Indian',tagline:'Spiced, milky and soul-warming',art:'chai',name:'Masala Chai',emoji:'☕',bg:'#ecd2b2',cat:'Drinks',diff:'Easy',time:10,serves:2,
+  skills:['Infusing spices','Simmering milk'],desc:'Black tea simmered with milk, ginger and warm spices, the way it\'s made at every chai stall.',
+  ing:[[250,'ml','water'],[250,'ml','milk'],[2,'tsp','loose black tea (Assam)'],[3,'','cardamom pods, crushed'],[2,'','cloves'],[1,'','small cinnamon stick'],[2,'cm','ginger, crushed'],[2,'tsp','sugar']],
