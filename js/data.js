@@ -132,3 +132,11 @@ const RECIPES=[
  {id:'chai',cuisine:'Indian',tagline:'Spiced, milky and soul-warming',art:'chai',name:'Masala Chai',emoji:'☕',bg:'#ecd2b2',cat:'Drinks',diff:'Easy',time:10,serves:2,
   skills:['Infusing spices','Simmering milk'],desc:'Black tea simmered with milk, ginger and warm spices, the way it\'s made at every chai stall.',
   ing:[[250,'ml','water'],[250,'ml','milk'],[2,'tsp','loose black tea (Assam)'],[3,'','cardamom pods, crushed'],[2,'','cloves'],[1,'','small cinnamon stick'],[2,'cm','ginger, crushed'],[2,'tsp','sugar']],
+  steps:[
+   {t:'Bring the water to a boil with the crushed spices and ginger.',timer:180,w:'Spices release flavour best in water first; crushing opens the pods.'},
+   {t:'Add the tea and simmer.',timer:60,w:'Strong tea is needed because the milk will soften it.'},
+   {t:'Add the milk and sugar and bring back to a rolling boil, letting it rise twice.',timer:180,w:'Boiling the milk with the tea gives chai its rich, rounded taste.'},
+   {t:'Strain into cups and serve hot.',w:'Pour from a height for a little froth, just like chai wallahs do.'}]},
+ {id:'gulabjamun',cuisine:'Indian',tagline:'Soft milk dumplings in rose syrup',art:'gulabjamun',name:'Gulab Jamun',emoji:'🍯',bg:'#f7c9a8',cat:'Desserts',diff:'Medium',time:50,serves:16,
+  skills:['Making sugar syrup','Low-heat frying'],desc:'Tender fried dough balls soaked in cardamom and rose syrup.',
+  ing:[[100,'g','milk powder'],[30,'g','plain flour'],[0.25,'tsp','baking soda'],[1,'tbsp','ghee'],[60,'ml','milk (approx.)'],[300,'g','sugar'],[300,'ml','water'],[4,'','cardamom pods, crushed'],[1,'tsp','rose water'],[null,'','oil for frying']],
