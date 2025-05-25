@@ -140,3 +140,12 @@ const RECIPES=[
  {id:'gulabjamun',cuisine:'Indian',tagline:'Soft milk dumplings in rose syrup',art:'gulabjamun',name:'Gulab Jamun',emoji:'🍯',bg:'#f7c9a8',cat:'Desserts',diff:'Medium',time:50,serves:16,
   skills:['Making sugar syrup','Low-heat frying'],desc:'Tender fried dough balls soaked in cardamom and rose syrup.',
   ing:[[100,'g','milk powder'],[30,'g','plain flour'],[0.25,'tsp','baking soda'],[1,'tbsp','ghee'],[60,'ml','milk (approx.)'],[300,'g','sugar'],[300,'ml','water'],[4,'','cardamom pods, crushed'],[1,'tsp','rose water'],[null,'','oil for frying']],
+  steps:[
+   {t:'Simmer the sugar, water and cardamom for 5 minutes until slightly sticky. Add rose water and keep warm.',timer:300,w:'A light syrup soaks in; a thick one would leave the centres dry.'},
+   {t:'Mix milk powder, flour and baking soda. Rub in the ghee, then add milk to make a very soft, smooth dough. Don\'t knead.',w:'Overworking makes them hard. The dough should feel like soft play-dough.'},
+   {t:'Roll into small crack-free balls.',w:'Cracks split open while frying.'},
+   {t:'Fry on low heat, turning gently, until deep brown all over.',timer:480,w:'Low heat cooks the centre before the outside darkens.'},
+   {t:'Drop the hot jamuns into the warm syrup and soak.',timer:1800,w:'Hot into warm lets them drink up syrup and swell to double.'}]},
+ {id:'dosa',cuisine:'Indian',tagline:'Paper-thin, crispy and golden',art:'dosa',name:'Masala Dosa',emoji:'🫓',bg:'#f9e2a8',cat:'Breakfast',diff:'Hard',time:60,serves:6,
+  skills:['Fermenting batter','Spreading thin crêpes'],desc:'A crisp fermented rice-and-lentil crêpe wrapped around spiced potato. Start the batter the day before.',
+  ing:[[300,'g','idli or long-grain rice'],[100,'g','urad dal (split black gram)'],[0.5,'tsp','fenugreek seeds'],[1,'tsp','salt'],[4,'','potatoes, boiled'],[1,'','onion, sliced'],[1,'tsp','mustard seeds'],[1,'sprig','curry leaves'],[0.5,'tsp','turmeric'],[null,'','oil or ghee']],
