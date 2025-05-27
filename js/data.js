@@ -149,3 +149,10 @@ const RECIPES=[
  {id:'dosa',cuisine:'Indian',tagline:'Paper-thin, crispy and golden',art:'dosa',name:'Masala Dosa',emoji:'🫓',bg:'#f9e2a8',cat:'Breakfast',diff:'Hard',time:60,serves:6,
   skills:['Fermenting batter','Spreading thin crêpes'],desc:'A crisp fermented rice-and-lentil crêpe wrapped around spiced potato. Start the batter the day before.',
   ing:[[300,'g','idli or long-grain rice'],[100,'g','urad dal (split black gram)'],[0.5,'tsp','fenugreek seeds'],[1,'tsp','salt'],[4,'','potatoes, boiled'],[1,'','onion, sliced'],[1,'tsp','mustard seeds'],[1,'sprig','curry leaves'],[0.5,'tsp','turmeric'],[null,'','oil or ghee']],
+  steps:[
+   {t:'Soak the rice, and separately the dal with fenugreek, for 6 hours. Grind each smooth, mix with salt, and leave to ferment overnight.',w:'Fermentation adds the gentle sourness and the bubbles that make dosa light and crisp.'},
+   {t:'For the filling, crackle mustard seeds and curry leaves in oil, add onion and turmeric, then the crumbled potato.',timer:480,w:'Turmeric gives the classic yellow; curry leaves give the aroma.'},
+   {t:'Heat a flat pan, wipe with oil, and pour a ladle of batter in the middle. Spread outwards in a spiral with the back of the ladle.',w:'Medium-hot pan: too hot and the batter sets before it spreads; too cool and it sticks.'},
+   {t:'Drizzle a little ghee around the edge and cook until golden and crisp underneath.',timer:120,w:'Dosa is cooked on one side only — the top steams dry.'},
+   {t:'Spoon filling in a line, fold over and serve with chutney and sambar.',w:'Fill just before serving so it stays crisp.'}]},
+ /* ---------- Sri Lanka ---------- */
