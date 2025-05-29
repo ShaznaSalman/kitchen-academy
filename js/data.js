@@ -156,3 +156,11 @@ const RECIPES=[
    {t:'Drizzle a little ghee around the edge and cook until golden and crisp underneath.',timer:120,w:'Dosa is cooked on one side only — the top steams dry.'},
    {t:'Spoon filling in a line, fold over and serve with chutney and sambar.',w:'Fill just before serving so it stays crisp.'}]},
  /* ---------- Sri Lanka ---------- */
+ {id:'hoppers',cuisine:'Sri Lankan',tagline:'Lacy edges, soft middles',art:'hoppers',name:'Egg Hoppers (Appa)',emoji:'🥚',bg:'#fbe6b0',cat:'Breakfast',diff:'Hard',time:45,serves:6,
+  skills:['Fermented batter','Swirling a hopper pan'],desc:'Bowl-shaped coconut-rice pancakes with crisp lacy edges and an egg cooked in the centre.',
+  ing:[[250,'g','rice flour'],[1,'tsp','instant yeast'],[1,'tbsp','sugar'],[400,'ml','coconut milk'],[100,'ml','warm water'],[0.5,'tsp','salt'],[6,'','eggs'],[null,'','oil for the pan']],
+  steps:[
+   {t:'Mix rice flour, yeast, sugar and warm water to a thick paste. Cover and leave to rise.',timer:7200,w:'Yeast (traditionally toddy) ferments the batter for flavour and a spongy centre.'},
+   {t:'Whisk in the coconut milk and salt until the batter is like pouring cream.',w:'Thin batter is what clings to the sides and goes lacy.'},
+   {t:'Heat a hopper pan (or small deep wok) and wipe with oil. Pour in a ladle of batter and swirl to coat the sides.',w:'One quick swirl — the batter on the sides should be very thin.'},
+   {t:'Crack an egg into the centre, cover and cook until the edges are golden and lift away.',timer:180,w:'The lid traps steam to cook the egg and the soft middle.'},
