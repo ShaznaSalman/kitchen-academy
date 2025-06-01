@@ -164,3 +164,11 @@ const RECIPES=[
    {t:'Whisk in the coconut milk and salt until the batter is like pouring cream.',w:'Thin batter is what clings to the sides and goes lacy.'},
    {t:'Heat a hopper pan (or small deep wok) and wipe with oil. Pour in a ladle of batter and swirl to coat the sides.',w:'One quick swirl — the batter on the sides should be very thin.'},
    {t:'Crack an egg into the centre, cover and cook until the edges are golden and lift away.',timer:180,w:'The lid traps steam to cook the egg and the soft middle.'},
+   {t:'Ease out and serve straight away with pol sambol or lunu miris.',w:'Hoppers lose their crunch fast, so eat them hot!'}]},
+ {id:'kottu',cuisine:'Sri Lankan',tagline:'Clang-clang street food favourite',art:'kottu',name:'Chicken Kottu Roti',emoji:'🍳',bg:'#f6d3a6',cat:'Mains',diff:'Medium',time:35,serves:3,
+  skills:['Chopping & tossing','High-heat stir-frying'],desc:'Chopped flatbread stir-fried with vegetables, egg, chicken and curry gravy — the sound of Sri Lankan nights.',
+  ing:[[4,'','godamba roti or paratha, cut into strips'],[250,'g','cooked chicken curry, shredded (with gravy)'],[2,'','eggs'],[1,'','leek, thinly sliced'],[1,'','carrot, julienned'],[0.5,'','cabbage, shredded'],[1,'','onion, sliced'],[2,'','green chillies'],[1,'sprig','curry leaves'],[2,'tbsp','oil'],[1,'tsp','salt']],
+  steps:[
+   {t:'Heat the oil in a large wok or flat griddle. Fry the onion, chillies and curry leaves until fragrant.',timer:120,w:'Curry leaves crackle in hot oil and perfume the whole dish.'},
+   {t:'Add leek, carrot and cabbage and toss on high heat until just softened.',timer:180,w:'Vegetables should keep some crunch against the soft roti.'},
+   {t:'Push to the side, scramble the eggs, then mix everything together.',w:'Scrambling separately keeps the egg in nice soft pieces.'},
