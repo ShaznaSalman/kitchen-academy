@@ -172,3 +172,11 @@ const RECIPES=[
    {t:'Heat the oil in a large wok or flat griddle. Fry the onion, chillies and curry leaves until fragrant.',timer:120,w:'Curry leaves crackle in hot oil and perfume the whole dish.'},
    {t:'Add leek, carrot and cabbage and toss on high heat until just softened.',timer:180,w:'Vegetables should keep some crunch against the soft roti.'},
    {t:'Push to the side, scramble the eggs, then mix everything together.',w:'Scrambling separately keeps the egg in nice soft pieces.'},
+   {t:'Add the chicken, gravy and roti strips. Chop and toss with two spatulas until everything is coated and hot.',timer:240,w:'Chopping in the pan breaks the roti so it soaks up the gravy — that\'s the famous kottu clatter.'},
+   {t:'Taste, season and serve with extra curry gravy on the side.',w:'Extra gravy keeps kottu juicy.'}]},
+ {id:'polsambol',cuisine:'Sri Lankan',tagline:'Fiery fresh coconut relish',art:'polsambol',name:'Pol Sambol',emoji:'🥥',bg:'#f9d0c0',cat:'Snacks',diff:'Easy',time:10,serves:4,
+  skills:['Pounding & mixing','Balancing heat, salt & sour'],desc:'Freshly grated coconut with chilli, onion, lime and salt — Sri Lanka\'s everyday side.',
+  ing:[[150,'g','freshly grated coconut (or desiccated, soaked)'],[1,'tsp','chilli flakes'],[1,'tsp','chilli powder'],[1,'','small red onion, finely chopped'],[1,'tsp','Maldive fish flakes (optional)'],[1,'','lime, juiced'],[0.5,'tsp','salt']],
+  steps:[
+   {t:'Pound the onion, chilli flakes, chilli powder, salt and Maldive fish to a rough paste.',w:'Pounding releases onion juices that carry the chilli through the coconut.'},
+   {t:'Add the coconut and rub everything together with your fingers until evenly red.',w:'Rubbing by hand colours every strand evenly.'},
