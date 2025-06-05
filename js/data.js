@@ -180,3 +180,10 @@ const RECIPES=[
   steps:[
    {t:'Pound the onion, chilli flakes, chilli powder, salt and Maldive fish to a rough paste.',w:'Pounding releases onion juices that carry the chilli through the coconut.'},
    {t:'Add the coconut and rub everything together with your fingers until evenly red.',w:'Rubbing by hand colours every strand evenly.'},
+   {t:'Squeeze in the lime juice, taste and adjust salt and sour.',w:'Lime goes in last so the colour stays bright and the taste fresh.'}]},
+ {id:'lkcurry',cuisine:'Sri Lankan',tagline:'Roasted spices & creamy coconut',art:'ricecurry',name:'Sri Lankan Chicken Curry',emoji:'🍛',bg:'#f8c9a0',cat:'Mains',diff:'Medium',time:60,serves:4,
+  skills:['Roasting curry powder','Cooking with coconut milk'],desc:'A dark, fragrant curry made with roasted curry powder, pandan, curry leaves and coconut milk.',
+  ing:[[700,'g','chicken thighs, cut up'],[2,'tbsp','roasted Sri Lankan curry powder'],[1,'tsp','chilli powder'],[0.5,'tsp','turmeric'],[1,'tsp','salt'],[2,'tbsp','oil'],[1,'','onion, chopped'],[1,'tbsp','ginger-garlic paste'],[1,'sprig','curry leaves'],[1,'piece','pandan leaf (rampe)'],[1,'','cinnamon stick'],[1,'','tomato, chopped'],[400,'ml','coconut milk']],
+  steps:[
+   {t:'Rub the chicken with the curry powder, chilli, turmeric and salt.',timer:900,w:'A short marinade lets the spices cling to the meat.'},
+   {t:'Fry the onion, curry leaves, pandan and cinnamon in the oil until golden, then add ginger-garlic paste.',timer:360,w:'Pandan and curry leaves are the signature Sri Lankan aromatics.'},
