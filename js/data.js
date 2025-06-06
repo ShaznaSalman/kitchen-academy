@@ -187,3 +187,11 @@ const RECIPES=[
   steps:[
    {t:'Rub the chicken with the curry powder, chilli, turmeric and salt.',timer:900,w:'A short marinade lets the spices cling to the meat.'},
    {t:'Fry the onion, curry leaves, pandan and cinnamon in the oil until golden, then add ginger-garlic paste.',timer:360,w:'Pandan and curry leaves are the signature Sri Lankan aromatics.'},
+   {t:'Add the chicken and tomato and cook, stirring, until the chicken is sealed.',timer:300,w:'Searing deepens the flavour of the roasted spices.'},
+   {t:'Pour in the coconut milk, cover and simmer gently until tender.',timer:1800,w:'Gentle heat stops the coconut milk splitting.'},
+   {t:'Serve with rice, dhal and pol sambol for a full rice & curry.',w:'Rice & curry is about many small dishes together.'}]},
+ {id:'watalappan',cuisine:'Sri Lankan',tagline:'Silky jaggery & coconut custard',art:'watalappan',name:'Watalappan',emoji:'🍮',bg:'#e7c19a',cat:'Desserts',diff:'Medium',time:75,serves:6,
+  skills:['Steaming custard','Dissolving jaggery'],desc:'A spiced steamed custard made with kithul jaggery and coconut milk, topped with cashews.',
+  ing:[[200,'g','kithul jaggery (or palm sugar), grated'],[400,'ml','thick coconut milk'],[5,'','eggs'],[0.5,'tsp','ground cardamom'],[0.25,'tsp','ground nutmeg'],[1,'pinch','salt'],[1,'handful','cashews, chopped']],
+  steps:[
+   {t:'Melt the jaggery into the coconut milk over low heat, then cool slightly.',timer:300,w:'Jaggery dissolves best when warm; too hot will cook the eggs later.'},
