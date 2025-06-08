@@ -195,3 +195,12 @@ const RECIPES=[
   ing:[[200,'g','kithul jaggery (or palm sugar), grated'],[400,'ml','thick coconut milk'],[5,'','eggs'],[0.5,'tsp','ground cardamom'],[0.25,'tsp','ground nutmeg'],[1,'pinch','salt'],[1,'handful','cashews, chopped']],
   steps:[
    {t:'Melt the jaggery into the coconut milk over low heat, then cool slightly.',timer:300,w:'Jaggery dissolves best when warm; too hot will cook the eggs later.'},
+   {t:'Whisk the eggs gently with the spices and salt, then whisk in the coconut mix. Strain.',w:'Gentle whisking avoids bubbles; straining gives a silky custard.'},
+   {t:'Pour into cups or a dish, scatter cashews, cover with foil and steam over low heat.',timer:2700,w:'Low steady steam sets the custard without holes.'},
+   {t:'Cool, then chill before serving.',timer:3600,w:'It firms up as it chills and the spices settle.'}]},
+ {id:'stringhoppers',cuisine:'Sri Lankan',tagline:'Delicate nests of steamed rice noodles',art:'stringhoppers',name:'String Hoppers',emoji:'🍜',bg:'#f4ead2',cat:'Breakfast',diff:'Hard',time:45,serves:4,
+  skills:['Hot-water dough','Pressing & steaming'],desc:'Little lacy nests of rice-flour noodles, steamed and served with kiri hodi and sambol.',
+  ing:[[250,'g','roasted red or white rice flour'],[0.5,'tsp','salt'],[300,'ml','boiling water (approx.)'],[null,'','oil for the mats']],
+  steps:[
+   {t:'Mix the flour and salt, then stir in boiling water a little at a time until it makes a soft, smooth dough.',w:'Boiling water partly cooks the rice starch so the dough holds together without gluten.'},
+   {t:'Fill the string-hopper press and squeeze circles onto lightly oiled mats.',w:'Small, thin circles cook evenly and stay delicate.'},
