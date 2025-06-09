@@ -204,3 +204,12 @@ const RECIPES=[
   steps:[
    {t:'Mix the flour and salt, then stir in boiling water a little at a time until it makes a soft, smooth dough.',w:'Boiling water partly cooks the rice starch so the dough holds together without gluten.'},
    {t:'Fill the string-hopper press and squeeze circles onto lightly oiled mats.',w:'Small, thin circles cook evenly and stay delicate.'},
+   {t:'Stack the mats in a steamer and steam until set.',timer:600,w:'They are ready when they look slightly glossy and lift off easily.'},
+   {t:'Serve warm with coconut gravy (kiri hodi) and pol sambol.',w:'Steam them in batches so every plate is warm.'}]},
+ /* ---------- Middle East ---------- */
+ {id:'hummus',cuisine:'Middle Eastern',tagline:'Ultra-smooth, nutty and lemony',art:'hummus',name:'Silky Hummus',emoji:'🫘',bg:'#f2e2bf',cat:'Snacks',diff:'Easy',time:15,serves:6,
+  skills:['Emulsifying','Seasoning with acid'],desc:'The smoothest hummus, thanks to over-cooked chickpeas and ice water.',
+  ing:[[400,'g','cooked chickpeas (1 can), drained'],[0.5,'tsp','baking soda'],[80,'g','tahini'],[1,'','lemon, juiced'],[1,'','garlic clove'],[4,'tbsp','ice-cold water'],[0.5,'tsp','salt'],[2,'tbsp','olive oil'],[1,'pinch','paprika or sumac']],
+  steps:[
+   {t:'Simmer the chickpeas with the baking soda in water until very soft and falling apart. Drain.',timer:1200,w:'Baking soda softens the skins so they blend away — the secret to silky hummus.'},
+   {t:'Blend the lemon juice, garlic and salt; leave a minute, then add the tahini and blend.',w:'Lemon mellows raw garlic; the tahini will seize then loosen — that\'s normal.'},
