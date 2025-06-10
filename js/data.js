@@ -213,3 +213,10 @@ const RECIPES=[
   steps:[
    {t:'Simmer the chickpeas with the baking soda in water until very soft and falling apart. Drain.',timer:1200,w:'Baking soda softens the skins so they blend away — the secret to silky hummus.'},
    {t:'Blend the lemon juice, garlic and salt; leave a minute, then add the tahini and blend.',w:'Lemon mellows raw garlic; the tahini will seize then loosen — that\'s normal.'},
+   {t:'Add the warm chickpeas and blend, adding ice water a spoon at a time, until fluffy and smooth.',timer:180,w:'Ice water whips the tahini into a light emulsion.'},
+   {t:'Swirl into a bowl and finish with olive oil and paprika. Serve with warm pita.',w:'The olive oil pools in the swirl and adds richness.'}]},
+ {id:'falafel',cuisine:'Middle Eastern',tagline:'Crunchy outside, green inside',art:'falafel',name:'Herby Falafel',emoji:'🧆',bg:'#dcecc0',cat:'Snacks',diff:'Medium',time:40,serves:4,
+  skills:['Using soaked (not cooked) pulses','Shallow frying'],desc:'Crisp herb-packed falafel made the traditional way — from soaked dried chickpeas.',
+  ing:[[250,'g','dried chickpeas, soaked overnight'],[1,'','small onion'],[3,'','garlic cloves'],[1,'bunch','parsley'],[1,'bunch','coriander'],[1,'tsp','ground cumin'],[1,'tsp','ground coriander'],[1,'tsp','salt'],[0.5,'tsp','baking powder'],[1,'tbsp','sesame seeds'],[null,'','oil for frying']],
+  steps:[
+   {t:'Drain the soaked chickpeas well and pat dry.',w:'Never use canned chickpeas — they\'re too wet and falafel will fall apart.'},
