@@ -220,3 +220,10 @@ const RECIPES=[
   ing:[[250,'g','dried chickpeas, soaked overnight'],[1,'','small onion'],[3,'','garlic cloves'],[1,'bunch','parsley'],[1,'bunch','coriander'],[1,'tsp','ground cumin'],[1,'tsp','ground coriander'],[1,'tsp','salt'],[0.5,'tsp','baking powder'],[1,'tbsp','sesame seeds'],[null,'','oil for frying']],
   steps:[
    {t:'Drain the soaked chickpeas well and pat dry.',w:'Never use canned chickpeas — they\'re too wet and falafel will fall apart.'},
+   {t:'Pulse with onion, garlic, herbs, spices and salt until it looks like coarse sand.',w:'Pulse, don\'t purée: a slightly rough mix gives crunch.'},
+   {t:'Chill the mixture, then stir in the baking powder.',timer:1800,w:'Chilling firms it up; baking powder makes the inside light.'},
+   {t:'Shape into small patties, sprinkle with sesame and fry at about 175 °C until deep golden.',timer:240,w:'Oil that\'s too cool makes greasy falafel; too hot burns the outside.'},
+   {t:'Drain on paper and serve in pita with tahini sauce and salad.',w:'Eat hot — the crunch is the best part.'}]},
+ {id:'shawarma',cuisine:'Middle Eastern',tagline:'Spiced, juicy and wrapped up warm',art:'shawarma',name:'Chicken Shawarma Wraps',emoji:'🌯',bg:'#f6d6a8',cat:'Mains',diff:'Easy',time:40,serves:4,
+  skills:['Marinating','Pan-searing'],desc:'Spice-marinated chicken seared until charred, wrapped with garlic sauce, pickles and salad.',
+  ing:[[600,'g','chicken thighs'],[2,'tbsp','olive oil'],[1,'','lemon, juiced'],[3,'','garlic cloves, grated'],[2,'tsp','shawarma spice (cumin, paprika, cinnamon, allspice)'],[1,'tsp','salt'],[4,'','flatbreads'],[150,'g','garlic yoghurt sauce (toum)'],[1,'handful','pickles, tomato & lettuce']],
