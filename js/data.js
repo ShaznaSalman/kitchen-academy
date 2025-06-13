@@ -227,3 +227,13 @@ const RECIPES=[
  {id:'shawarma',cuisine:'Middle Eastern',tagline:'Spiced, juicy and wrapped up warm',art:'shawarma',name:'Chicken Shawarma Wraps',emoji:'🌯',bg:'#f6d6a8',cat:'Mains',diff:'Easy',time:40,serves:4,
   skills:['Marinating','Pan-searing'],desc:'Spice-marinated chicken seared until charred, wrapped with garlic sauce, pickles and salad.',
   ing:[[600,'g','chicken thighs'],[2,'tbsp','olive oil'],[1,'','lemon, juiced'],[3,'','garlic cloves, grated'],[2,'tsp','shawarma spice (cumin, paprika, cinnamon, allspice)'],[1,'tsp','salt'],[4,'','flatbreads'],[150,'g','garlic yoghurt sauce (toum)'],[1,'handful','pickles, tomato & lettuce']],
+  steps:[
+   {t:'Toss the chicken with oil, lemon, garlic, spices and salt.',timer:1800,w:'Lemon and salt season deep into the meat; oil carries the spices.'},
+   {t:'Cook in a very hot pan without moving until charred, then flip.',timer:480,w:'Leaving it still builds the crispy edges you\'d get on a spit.'},
+   {t:'Rest, then slice thinly.',timer:300,w:'Resting keeps the juices in the meat, not on the board.'},
+   {t:'Warm the flatbreads, spread with garlic sauce, add chicken, pickles and salad, and roll tightly.',w:'Tuck the bottom in first so nothing escapes!'}]},
+ {id:'tabbouleh',cuisine:'Middle Eastern',tagline:'A bright green herb salad',art:'tabbouleh',name:'Tabbouleh',emoji:'🥗',bg:'#d6ebbd',cat:'Snacks',diff:'Easy',time:20,serves:4,
+  skills:['Fine herb chopping','Dressing a salad'],desc:'Lebanese parsley salad with a little bulgur, tomato, mint and lemon.',
+  ing:[[40,'g','fine bulgur wheat'],[2,'bunches','flat-leaf parsley'],[1,'handful','mint leaves'],[3,'','tomatoes, finely diced'],[3,'','spring onions'],[1,'','lemon, juiced'],[3,'tbsp','olive oil'],[0.5,'tsp','salt']],
+  steps:[
+   {t:'Rinse the bulgur and soak it in the tomato juices and lemon while you chop.',timer:600,w:'Fine bulgur needs no cooking — it softens in the juices and soaks up flavour.'},
