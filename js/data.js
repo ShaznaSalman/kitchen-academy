@@ -237,3 +237,11 @@ const RECIPES=[
   ing:[[40,'g','fine bulgur wheat'],[2,'bunches','flat-leaf parsley'],[1,'handful','mint leaves'],[3,'','tomatoes, finely diced'],[3,'','spring onions'],[1,'','lemon, juiced'],[3,'tbsp','olive oil'],[0.5,'tsp','salt']],
   steps:[
    {t:'Rinse the bulgur and soak it in the tomato juices and lemon while you chop.',timer:600,w:'Fine bulgur needs no cooking — it softens in the juices and soaks up flavour.'},
+   {t:'Finely chop the parsley and mint with a sharp knife. Dry them well first.',w:'A sharp knife slices cleanly; a blunt one bruises herbs so they go dark and watery.'},
+   {t:'Mix everything with the olive oil and salt just before serving.',w:'Salt draws water out, so dress at the last minute to keep it fresh.'}]},
+ {id:'kofta',cuisine:'Middle Eastern',tagline:'Smoky grilled skewers',art:'kebab',name:'Kofta Kebabs',emoji:'🍢',bg:'#f6cfb4',cat:'Mains',diff:'Medium',time:35,serves:4,
+  skills:['Mixing minced meat','Grilling'],desc:'Juicy spiced lamb (or beef) skewers with onion, parsley and warm spices.',
+  ing:[[500,'g','minced lamb or beef'],[1,'','onion, grated & squeezed'],[1,'handful','parsley, chopped'],[2,'','garlic cloves'],[1,'tsp','cumin'],[1,'tsp','paprika'],[0.5,'tsp','cinnamon'],[1,'tsp','salt'],[8,'','skewers (soaked if wooden)']],
+  steps:[
+   {t:'Mix everything and knead for a couple of minutes until sticky.',timer:120,w:'Kneading binds the meat so the kofta grip the skewer and don\'t crumble.'},
+   {t:'Chill the mix, then mould long sausages around the skewers with wet hands.',timer:900,w:'Cold meat holds its shape; wet hands stop sticking.'},
