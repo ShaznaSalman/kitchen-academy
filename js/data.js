@@ -245,3 +245,11 @@ const RECIPES=[
   steps:[
    {t:'Mix everything and knead for a couple of minutes until sticky.',timer:120,w:'Kneading binds the meat so the kofta grip the skewer and don\'t crumble.'},
    {t:'Chill the mix, then mould long sausages around the skewers with wet hands.',timer:900,w:'Cold meat holds its shape; wet hands stop sticking.'},
+   {t:'Grill or pan-fry on high heat, turning, until browned and cooked through.',timer:600,w:'High heat chars the outside while keeping the middle juicy.'},
+   {t:'Serve with flatbread, yoghurt and salad.',w:'A squeeze of lemon at the end brightens the spices.'}]},
+ {id:'baklava',cuisine:'Middle Eastern',tagline:'Flaky, nutty and honey-soaked',art:'baklava',name:'Pistachio Baklava',emoji:'🍯',bg:'#f6dfa0',cat:'Desserts',diff:'Hard',time:90,serves:24,
+  skills:['Working with filo','Hot-cold syrup soaking'],desc:'Layers of buttery filo and pistachios soaked in honey-lemon syrup.',
+  ing:[[400,'g','filo pastry'],[200,'g','butter, melted'],[300,'g','pistachios & walnuts, chopped'],[1,'tsp','cinnamon'],[250,'g','sugar'],[200,'ml','water'],[3,'tbsp','honey'],[1,'tbsp','lemon juice'],[1,'tsp','orange blossom water (optional)']],
+  steps:[
+   {t:'Make the syrup: simmer sugar, water, honey and lemon for 10 minutes, then cool completely.',timer:600,w:'Cold syrup on hot pastry keeps it crisp instead of soggy.'},
+   {t:'Butter a tin and lay 8 sheets of filo, brushing each with butter. Keep the rest covered with a damp towel.',w:'Filo dries out in minutes — the towel keeps it bendy.'},
