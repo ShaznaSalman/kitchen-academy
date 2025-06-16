@@ -253,3 +253,12 @@ const RECIPES=[
   steps:[
    {t:'Make the syrup: simmer sugar, water, honey and lemon for 10 minutes, then cool completely.',timer:600,w:'Cold syrup on hot pastry keeps it crisp instead of soggy.'},
    {t:'Butter a tin and lay 8 sheets of filo, brushing each with butter. Keep the rest covered with a damp towel.',w:'Filo dries out in minutes — the towel keeps it bendy.'},
+   {t:'Scatter half the nuts and cinnamon, add 5 buttered sheets, then the rest of the nuts and finish with 8 more sheets.',w:'Butter between every layer is what makes the flaky crunch.'},
+   {t:'Cut into diamonds before baking, then bake at 170 °C until deep golden.',timer:2700,w:'Cutting first lets the syrup reach every layer later.'},
+   {t:'Pour the cold syrup over the hot baklava and leave for at least 4 hours.',timer:3600,w:'It sizzles as it soaks in — patience gives the best texture.'}]},
+ /* ---------- Fast food ---------- */
+ {id:'burger',cuisine:'Fast food',tagline:'Crispy-edged, cheesy, perfect',art:'burger',name:'Smash Burgers',emoji:'🍔',bg:'#f9d6a4',cat:'Mains',diff:'Easy',time:25,serves:4,
+  skills:['Smashing for crust','Melting cheese'],desc:'Thin patties smashed onto a screaming-hot pan for the crispiest edges.',
+  ing:[[500,'g','beef mince (20% fat)'],[1,'tsp','salt'],[0.5,'tsp','pepper'],[4,'slices','cheese'],[4,'','burger buns'],[1,'','onion, thinly sliced'],[null,'','pickles, lettuce, tomato'],[3,'tbsp','burger sauce (mayo, ketchup, mustard, pickle)']],
+  steps:[
+   {t:'Roll the mince into 8 loose balls. Keep them cold.',w:'Cold fat renders slowly so the burgers stay juicy.'},
