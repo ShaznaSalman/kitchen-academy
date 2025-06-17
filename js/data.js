@@ -262,3 +262,12 @@ const RECIPES=[
   ing:[[500,'g','beef mince (20% fat)'],[1,'tsp','salt'],[0.5,'tsp','pepper'],[4,'slices','cheese'],[4,'','burger buns'],[1,'','onion, thinly sliced'],[null,'','pickles, lettuce, tomato'],[3,'tbsp','burger sauce (mayo, ketchup, mustard, pickle)']],
   steps:[
    {t:'Roll the mince into 8 loose balls. Keep them cold.',w:'Cold fat renders slowly so the burgers stay juicy.'},
+   {t:'Toast the buns cut-side down in a hot pan.',timer:60,w:'Toasting stops the bun going soggy from the juices.'},
+   {t:'Put two balls in the very hot pan and smash flat hard with a spatula. Season.',w:'Smashing maximises contact with the pan — more browning, more flavour.'},
+   {t:'Cook without moving until the edges are deep brown, then scrape up, flip and add cheese.',timer:150,w:'That brown crust is the Maillard reaction at work.'},
+   {t:'Cook 30 seconds more, stack two patties and build the burger.',timer:30,w:'Two thin patties = more crust than one thick one.'}]},
+ {id:'fries',cuisine:'Fast food',tagline:'Fluffy inside, glass-crisp outside',art:'fries',name:'Double-Cooked Fries',emoji:'🍟',bg:'#fbe7a0',cat:'Snacks',diff:'Medium',time:60,serves:4,
+  skills:['Removing starch','Frying twice'],desc:'Restaurant-style chips: soaked, blanched, then fried again for maximum crunch.',
+  ing:[[1,'kg','floury potatoes (e.g. Russet, Maris Piper)'],[null,'','oil for frying'],[1,'tsp','sea salt']],
+  steps:[
+   {t:'Cut the potatoes into 1 cm sticks and soak in cold water.',timer:1800,w:'Soaking washes off surface starch so fries don\'t stick or burn.'},
