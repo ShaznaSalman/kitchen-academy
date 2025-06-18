@@ -280,3 +280,12 @@ const RECIPES=[
   ing:[[500,'g','chicken thighs'],[2,'tsp','taco spice (cumin, paprika, oregano, chilli)'],[1,'','lime'],[8,'','small tortillas'],[1,'handful','shredded lettuce or cabbage'],[2,'','tomatoes, diced'],[0.5,'','red onion, diced'],[1,'handful','coriander'],[100,'g','sour cream or yoghurt']],
   steps:[
    {t:'Rub the chicken with spice, salt and half the lime juice.',timer:600,w:'Acid and salt season and tenderise quickly.'},
+   {t:'Mix tomato, onion, coriander and the rest of the lime for a quick salsa.',w:'Fresh salsa cuts through the rich, spicy meat.'},
+   {t:'Cook the chicken in a hot pan until charred and cooked through, then slice.',timer:600,w:'Charring = smoky flavour.'},
+   {t:'Warm the tortillas in a dry pan until soft and spotted.',timer:30,w:'Warm tortillas bend without cracking.'},
+   {t:'Fill with lettuce, chicken, salsa and a drizzle of sour cream.',w:'Crunchy, juicy, creamy and sour in every bite.'}]},
+ {id:'friedchicken',cuisine:'Fast food',tagline:'Craggy, crunchy & juicy',art:'friedchicken',name:'Crispy Fried Chicken',emoji:'🍗',bg:'#f6d2a0',cat:'Mains',diff:'Medium',time:60,serves:4,
+  skills:['Buttermilk brining','Double dredging','Oil temperature'],desc:'Buttermilk-soaked chicken in a spiced, craggy crust.',
+  ing:[[8,'','chicken drumsticks & thighs'],[400,'ml','buttermilk'],[2,'tsp','salt'],[200,'g','plain flour'],[50,'g','cornflour'],[1,'tsp','paprika'],[1,'tsp','garlic powder'],[0.5,'tsp','pepper'],[null,'','oil for frying']],
+  steps:[
+   {t:'Soak the chicken in buttermilk with half the salt in the fridge (at least 2 hours, ideally overnight).',w:'Buttermilk\'s mild acid and salt make the chicken tender and juicy.'},
