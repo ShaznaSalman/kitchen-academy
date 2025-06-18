@@ -271,3 +271,12 @@ const RECIPES=[
   ing:[[1,'kg','floury potatoes (e.g. Russet, Maris Piper)'],[null,'','oil for frying'],[1,'tsp','sea salt']],
   steps:[
    {t:'Cut the potatoes into 1 cm sticks and soak in cold water.',timer:1800,w:'Soaking washes off surface starch so fries don\'t stick or burn.'},
+   {t:'Drain and dry very well on a towel.',w:'Water makes hot oil spit and stops crisping.'},
+   {t:'Fry at 150 °C until soft but pale. Lift out and cool.',timer:360,w:'The first fry cooks the inside fluffy.'},
+   {t:'Fry again at 190 °C until golden and crisp.',timer:180,w:'The second, hotter fry makes the crunchy shell.'},
+   {t:'Drain and salt immediately.',w:'Salt sticks best to fries straight out of the oil.'}]},
+ {id:'tacos',cuisine:'Fast food',tagline:'Street-style and full of crunch',art:'taco',name:'Crispy Chicken Tacos',emoji:'🌮',bg:'#fde0a8',cat:'Mains',diff:'Easy',time:30,serves:4,
+  skills:['Spice-rubbing','Building balanced toppings'],desc:'Spiced chicken in warm tortillas with crunchy slaw, salsa and lime.',
+  ing:[[500,'g','chicken thighs'],[2,'tsp','taco spice (cumin, paprika, oregano, chilli)'],[1,'','lime'],[8,'','small tortillas'],[1,'handful','shredded lettuce or cabbage'],[2,'','tomatoes, diced'],[0.5,'','red onion, diced'],[1,'handful','coriander'],[100,'g','sour cream or yoghurt']],
+  steps:[
+   {t:'Rub the chicken with spice, salt and half the lime juice.',timer:600,w:'Acid and salt season and tenderise quickly.'},
