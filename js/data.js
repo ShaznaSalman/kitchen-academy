@@ -289,3 +289,12 @@ const RECIPES=[
   ing:[[8,'','chicken drumsticks & thighs'],[400,'ml','buttermilk'],[2,'tsp','salt'],[200,'g','plain flour'],[50,'g','cornflour'],[1,'tsp','paprika'],[1,'tsp','garlic powder'],[0.5,'tsp','pepper'],[null,'','oil for frying']],
   steps:[
    {t:'Soak the chicken in buttermilk with half the salt in the fridge (at least 2 hours, ideally overnight).',w:'Buttermilk\'s mild acid and salt make the chicken tender and juicy.'},
+   {t:'Mix the flour, cornflour, spices and the rest of the salt. Drizzle in 2 tbsp buttermilk and rub to make little clumps.',w:'The clumps become the crunchy crags.'},
+   {t:'Dredge each piece, press the coating on, and rest.',timer:600,w:'Resting hydrates the coating so it sticks during frying.'},
+   {t:'Fry at 160 °C, turning, until deep golden and 75 °C inside.',timer:900,w:'Moderate oil cooks bone-in pieces through before the crust burns.'},
+   {t:'Drain on a rack (not paper).',timer:300,w:'A rack keeps the bottom crisp.'}]},
+ {id:'donuts',cuisine:'Fast food',tagline:'Pillowy rings with sprinkles',art:'donut',name:'Glazed Ring Donuts',emoji:'🍩',bg:'#fbd0dc',cat:'Baking',diff:'Hard',time:150,serves:12,
+  skills:['Enriched yeasted dough','Frying dough'],desc:'Soft, light yeasted donuts dipped in a pink glaze with sprinkles.',
+  ing:[[500,'g','strong white flour'],[7,'g','instant yeast'],[60,'g','sugar'],[1,'tsp','salt'],[250,'ml','warm milk'],[2,'','eggs'],[60,'g','soft butter'],[null,'','oil for frying'],[200,'g','icing sugar'],[3,'tbsp','milk + pink food colouring'],[null,'','sprinkles']],
+  steps:[
+   {t:'Mix flour, yeast, sugar, salt, milk and eggs; knead until smooth, then knead in the butter.',timer:600,w:'Butter goes in last because fat slows gluten; adding it later gives a stronger, fluffier dough.'},
