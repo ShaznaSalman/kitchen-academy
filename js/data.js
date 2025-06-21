@@ -298,3 +298,13 @@ const RECIPES=[
   ing:[[500,'g','strong white flour'],[7,'g','instant yeast'],[60,'g','sugar'],[1,'tsp','salt'],[250,'ml','warm milk'],[2,'','eggs'],[60,'g','soft butter'],[null,'','oil for frying'],[200,'g','icing sugar'],[3,'tbsp','milk + pink food colouring'],[null,'','sprinkles']],
   steps:[
    {t:'Mix flour, yeast, sugar, salt, milk and eggs; knead until smooth, then knead in the butter.',timer:600,w:'Butter goes in last because fat slows gluten; adding it later gives a stronger, fluffier dough.'},
+   {t:'Cover and rise until doubled.',timer:3600,w:'Fermentation adds flavour as well as air.'},
+   {t:'Roll 1.5 cm thick, cut rings and let them puff on floured paper.',timer:1800,w:'A second rise makes them light so they float in the oil.'},
+   {t:'Fry at 175 °C, about a minute each side.',timer:120,w:'A pale ring around the middle means they were perfectly proofed.'},
+   {t:'Cool slightly, dip in the glaze and add sprinkles.',w:'Warm donuts help the glaze set shiny.'}]},
+ {id:'milkshake',cuisine:'Fast food',tagline:'Thick, cold and dreamy',art:'milkshake',name:'Strawberry Milkshake',emoji:'🥤',bg:'#fcd3dc',cat:'Drinks',diff:'Easy',time:5,serves:2,
+  skills:['Blending ratios'],desc:'A thick diner-style shake with fresh strawberries and vanilla ice cream.',
+  ing:[[250,'g','strawberries'],[4,'scoops','vanilla ice cream'],[200,'ml','cold milk'],[1,'tbsp','sugar (optional)'],[null,'','whipped cream to top']],
+  steps:[
+   {t:'Chill the glasses in the freezer.',timer:300,w:'Cold glasses keep the shake thick for longer.'},
+   {t:'Blend the strawberries and sugar first until smooth.',w:'Puréeing the fruit first means you blend less once the ice cream is in.'},
