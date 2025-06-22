@@ -308,3 +308,12 @@ const RECIPES=[
   steps:[
    {t:'Chill the glasses in the freezer.',timer:300,w:'Cold glasses keep the shake thick for longer.'},
    {t:'Blend the strawberries and sugar first until smooth.',w:'Puréeing the fruit first means you blend less once the ice cream is in.'},
+   {t:'Add the ice cream and milk and blend briefly — just until combined.',w:'Over-blending melts the ice cream and makes it thin.'},
+   {t:'Pour, top with whipped cream and a strawberry.',w:'Serve with a wide straw!'}]},
+ {id:'popcorn',cuisine:'Fast food',tagline:'Movie-night caramel crunch',art:'popcorn',name:'Caramel Popcorn',emoji:'🍿',bg:'#fde9b0',cat:'Snacks',diff:'Easy',time:20,serves:4,
+  skills:['Popping on the stove','Making caramel'],desc:'Stove-top popcorn tossed in a quick butter caramel.',
+  ing:[[80,'g','popcorn kernels'],[2,'tbsp','oil'],[60,'g','butter'],[100,'g','brown sugar'],[2,'tbsp','golden syrup'],[0.5,'tsp','salt'],[0.25,'tsp','baking soda']],
+  steps:[
+   {t:'Heat the oil with 3 kernels in a big pan with a lid. When they pop, add the rest and cover.',w:'Test kernels tell you the oil is hot enough for every kernel to pop.'},
+   {t:'Shake the pan now and then until the popping slows to 2–3 seconds apart.',timer:180,w:'Shaking stops kernels burning on the bottom.'},
+   {t:'Melt butter, sugar, syrup and salt; boil for 2 minutes, then stir in the baking soda.',timer:120,w:'Baking soda makes the caramel foam — that makes it light and crunchy, not tooth-breaking.'},
