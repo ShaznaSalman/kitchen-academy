@@ -317,3 +317,12 @@ const RECIPES=[
    {t:'Heat the oil with 3 kernels in a big pan with a lid. When they pop, add the rest and cover.',w:'Test kernels tell you the oil is hot enough for every kernel to pop.'},
    {t:'Shake the pan now and then until the popping slows to 2–3 seconds apart.',timer:180,w:'Shaking stops kernels burning on the bottom.'},
    {t:'Melt butter, sugar, syrup and salt; boil for 2 minutes, then stir in the baking soda.',timer:120,w:'Baking soda makes the caramel foam — that makes it light and crunchy, not tooth-breaking.'},
+   {t:'Pour over the popcorn, toss quickly and spread on a tray to cool.',timer:600,w:'It crisps up as it cools.'}]},
+ /* ---------- Japan, Korea, Thailand ---------- */
+ {id:'maki',cuisine:'Japanese',tagline:'Rolled, sliced and so satisfying',art:'sushi',name:'Homemade Maki Rolls',emoji:'🍣',bg:'#e6efe1',cat:'Mains',diff:'Medium',time:60,serves:4,
+  skills:['Seasoning sushi rice','Rolling with a mat'],desc:'Cucumber, avocado and salmon rolls with properly seasoned sushi rice.',
+  ing:[[300,'g','sushi rice'],[360,'ml','water'],[3,'tbsp','rice vinegar'],[1,'tbsp','sugar'],[1,'tsp','salt'],[4,'sheets','nori'],[150,'g','sashimi-grade salmon or cooked crab'],[1,'','cucumber, in sticks'],[1,'','avocado, sliced'],[null,'','soy sauce, pickled ginger & wasabi to serve']],
+  steps:[
+   {t:'Rinse the rice until the water runs clear, then cook it with the water, covered, on low heat.',timer:900,w:'Washing off the starch stops the rice turning gluey.'},
+   {t:'Rest the rice off the heat, still covered.',timer:600,w:'Resting lets the grains finish steaming evenly.'},
+   {t:'Warm the vinegar, sugar and salt until dissolved, then fold it gently into the rice while fanning it.',w:'Fanning cools the rice fast and gives it a glossy shine.'},
