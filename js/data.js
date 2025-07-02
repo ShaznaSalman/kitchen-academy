@@ -326,3 +326,11 @@ const RECIPES=[
    {t:'Rinse the rice until the water runs clear, then cook it with the water, covered, on low heat.',timer:900,w:'Washing off the starch stops the rice turning gluey.'},
    {t:'Rest the rice off the heat, still covered.',timer:600,w:'Resting lets the grains finish steaming evenly.'},
    {t:'Warm the vinegar, sugar and salt until dissolved, then fold it gently into the rice while fanning it.',w:'Fanning cools the rice fast and gives it a glossy shine.'},
+   {t:'Lay a nori sheet shiny side down on a bamboo mat. Spread a thin layer of rice with wet hands, leaving 2 cm bare at the top.',w:'Wet hands stop the rice sticking to you instead of the nori.'},
+   {t:'Line up the fillings, then roll away from you, pressing gently. Seal with a dab of water.',w:'Keep fillings modest — overfilled rolls split.'},
+   {t:'Slice with a wet, sharp knife into 8 pieces.',w:'Wipe the knife between cuts for clean slices.'}]},
+ {id:'mochi',cuisine:'Japanese',tagline:'Soft, stretchy, sweet little clouds',art:'mochi',name:'Strawberry Daifuku Mochi',emoji:'🍡',bg:'#f9dce4',cat:'Desserts',diff:'Medium',time:40,serves:8,
+  skills:['Microwaving rice dough','Wrapping'],desc:'Whole strawberries wrapped in sweet bean paste and pillowy mochi.',
+  ing:[[150,'g','glutinous rice flour (shiratamako or mochiko)'],[50,'g','sugar'],[180,'ml','water'],[8,'','small strawberries'],[200,'g','sweet red bean paste'],[null,'','cornflour or potato starch for dusting']],
+  steps:[
+   {t:'Wrap each strawberry in a thin layer of bean paste, leaving the tip showing.',w:'Chilling them for a few minutes makes wrapping easier.'},
