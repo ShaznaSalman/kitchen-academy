@@ -334,3 +334,13 @@ const RECIPES=[
   ing:[[150,'g','glutinous rice flour (shiratamako or mochiko)'],[50,'g','sugar'],[180,'ml','water'],[8,'','small strawberries'],[200,'g','sweet red bean paste'],[null,'','cornflour or potato starch for dusting']],
   steps:[
    {t:'Wrap each strawberry in a thin layer of bean paste, leaving the tip showing.',w:'Chilling them for a few minutes makes wrapping easier.'},
+   {t:'Mix the rice flour, sugar and water in a microwave-safe bowl. Cover and microwave for 1 minute, stir, then repeat twice more.',timer:60,w:'Stirring between bursts cooks the dough evenly so it turns smooth and stretchy.'},
+   {t:'Tip the hot mochi onto a starch-dusted board and divide into 8.',w:'Starch is your best friend — mochi is very sticky!'},
+   {t:'Flatten each piece, place a strawberry in the middle and pinch the edges closed.',w:'Work while the mochi is warm; it firms up as it cools.'},
+   {t:'Eat the same day.',w:'Mochi hardens in the fridge, so keep them at room temperature.'}]},
+ {id:'matcha',cuisine:'Japanese',tagline:'Earthy, creamy and calming',art:'matcha',name:'Iced Matcha Latte',emoji:'🍵',bg:'#e3eed2',cat:'Drinks',diff:'Easy',time:5,serves:1,
+  skills:['Whisking matcha'],desc:'Bright green matcha whisked smooth and poured over cold milk.',
+  ing:[[1.5,'tsp','matcha powder'],[60,'ml','hot water (about 80 °C)'],[200,'ml','milk'],[1,'tsp','honey or syrup'],[null,'','ice']],
+  steps:[
+   {t:'Sift the matcha into a bowl.',w:'Sifting removes lumps so the tea whisks smooth.'},
+   {t:'Add the water and whisk in a quick zig-zag until frothy.',timer:30,w:'Not boiling water — too hot makes matcha bitter.'},
