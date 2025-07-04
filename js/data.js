@@ -352,3 +352,11 @@ const RECIPES=[
    {t:'Mix the gochujang with half the sesame oil, the sugar and a splash of water for the sauce.',w:'The sugar softens the chilli heat.'},
    {t:'Blanch the spinach and sprouts, squeeze dry and season each with a little sesame oil and salt.',timer:60,w:'Seasoning each vegetable separately keeps their flavours distinct.'},
    {t:'Stir-fry the carrot, then the mushrooms with the soy sauce.',timer:240,w:'Keep each one separate so the colours stay bright.'},
+   {t:'Fry the eggs in hot oil until the edges are crispy and the yolks runny.',timer:180},
+   {t:'Put rice in bowls, arrange the vegetables around, top with the egg, sauce and sesame seeds.',w:'Mix everything together just before eating.'}]},
+ {id:'padthai',cuisine:'Thai',tagline:'Sweet, sour, salty and nutty',art:'padthai',name:'Prawn Pad Thai',emoji:'🍜',bg:'#fde4b8',cat:'Mains',diff:'Medium',time:30,serves:2,
+  skills:['Soaking rice noodles','Balancing sweet, sour & salty'],desc:'Chewy rice noodles stir-fried with prawns, egg, tamarind and peanuts.',
+  ing:[[200,'g','flat rice noodles'],[200,'g','prawns'],[2,'','eggs'],[3,'tbsp','tamarind paste'],[2,'tbsp','fish sauce'],[2,'tbsp','palm or brown sugar'],[2,'','garlic cloves'],[100,'g','bean sprouts'],[3,'','spring onions'],[40,'g','roasted peanuts, chopped'],[1,'','lime'],[2,'tbsp','oil']],
+  steps:[
+   {t:'Soak the noodles in warm water until bendy but still firm.',timer:900,w:'They finish cooking in the wok, so don\'t soften them fully.'},
+   {t:'Mix tamarind, fish sauce and sugar. Taste — it should be sweet, sour and salty.',w:'Adjust now; it\'s hard to fix once it\'s in the wok.'},
