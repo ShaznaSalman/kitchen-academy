@@ -344,3 +344,11 @@ const RECIPES=[
   steps:[
    {t:'Sift the matcha into a bowl.',w:'Sifting removes lumps so the tea whisks smooth.'},
    {t:'Add the water and whisk in a quick zig-zag until frothy.',timer:30,w:'Not boiling water — too hot makes matcha bitter.'},
+   {t:'Fill a glass with ice, milk and honey, then pour the matcha on top.',w:'Pour slowly for the pretty green layer.'}]},
+ {id:'bibimbap',cuisine:'Korean',tagline:'A rainbow in a bowl',art:'bibimbap',name:'Bibimbap',emoji:'🍚',bg:'#fbe0d2',cat:'Mains',diff:'Medium',time:45,serves:2,
+  skills:['Prepping vegetables separately','Frying a crispy egg'],desc:'Rice topped with seasoned vegetables, a fried egg and spicy gochujang sauce — mix it all up!',
+  ing:[[300,'g','cooked short-grain rice'],[1,'','carrot, julienned'],[100,'g','spinach'],[100,'g','bean sprouts'],[100,'g','mushrooms, sliced'],[2,'','eggs'],[2,'tbsp','gochujang'],[1,'tbsp','sesame oil'],[1,'tsp','sugar'],[1,'tbsp','soy sauce'],[1,'tsp','sesame seeds']],
+  steps:[
+   {t:'Mix the gochujang with half the sesame oil, the sugar and a splash of water for the sauce.',w:'The sugar softens the chilli heat.'},
+   {t:'Blanch the spinach and sprouts, squeeze dry and season each with a little sesame oil and salt.',timer:60,w:'Seasoning each vegetable separately keeps their flavours distinct.'},
+   {t:'Stir-fry the carrot, then the mushrooms with the soy sauce.',timer:240,w:'Keep each one separate so the colours stay bright.'},
