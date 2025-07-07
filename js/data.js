@@ -360,3 +360,12 @@ const RECIPES=[
   steps:[
    {t:'Soak the noodles in warm water until bendy but still firm.',timer:900,w:'They finish cooking in the wok, so don\'t soften them fully.'},
    {t:'Mix tamarind, fish sauce and sugar. Taste — it should be sweet, sour and salty.',w:'Adjust now; it\'s hard to fix once it\'s in the wok.'},
+   {t:'Stir-fry the garlic and prawns in hot oil until pink. Push aside and scramble the eggs.',timer:120},
+   {t:'Add the drained noodles and sauce and toss until the sauce is absorbed.',timer:180,w:'Add a splash of water if the noodles stick.'},
+   {t:'Toss in the sprouts and spring onions, then serve with peanuts and lime.',w:'Sprouts go in last to stay crunchy.'}]},
+ /* ---------- Europe ---------- */
+ {id:'paella',cuisine:'Spanish',tagline:'Saffron rice with a crispy bottom',art:'paella',name:'Seafood Paella',emoji:'🥘',bg:'#fde2a6',cat:'Mains',diff:'Hard',time:60,serves:4,
+  skills:['Toasting rice','Making socarrat'],desc:'Saffron rice with prawns, mussels and peas, cooked uncovered for the famous crispy base.',
+  ing:[[300,'g','paella rice (bomba)'],[1,'l','hot fish or chicken stock'],[1,'pinch','saffron'],[1,'','onion, diced'],[1,'','red pepper, sliced'],[3,'','garlic cloves'],[1,'tsp','smoked paprika'],[2,'','tomatoes, grated'],[300,'g','prawns'],[300,'g','mussels, cleaned'],[100,'g','peas'],[3,'tbsp','olive oil'],[1,'','lemon']],
+  steps:[
+   {t:'Soak the saffron in the hot stock.',w:'Steeping draws out its colour and flavour.'},
