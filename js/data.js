@@ -369,3 +369,11 @@ const RECIPES=[
   ing:[[300,'g','paella rice (bomba)'],[1,'l','hot fish or chicken stock'],[1,'pinch','saffron'],[1,'','onion, diced'],[1,'','red pepper, sliced'],[3,'','garlic cloves'],[1,'tsp','smoked paprika'],[2,'','tomatoes, grated'],[300,'g','prawns'],[300,'g','mussels, cleaned'],[100,'g','peas'],[3,'tbsp','olive oil'],[1,'','lemon']],
   steps:[
    {t:'Soak the saffron in the hot stock.',w:'Steeping draws out its colour and flavour.'},
+   {t:'Fry the onion, pepper and garlic in the oil, then add paprika and grated tomato and cook down.',timer:600,w:'This base, the sofrito, is where the flavour comes from.'},
+   {t:'Stir in the rice to coat, then pour in the stock and spread the rice evenly. Don\'t stir again!',w:'Stirring releases starch and makes it creamy like risotto — paella should be dry and separate.'},
+   {t:'Simmer, then nestle in the prawns, mussels and peas.',timer:900},
+   {t:'Turn up the heat for the last minute until it crackles.',timer:60,w:'That crackle is the socarrat — the prized crispy layer on the bottom.'},
+   {t:'Rest under a towel, then serve with lemon.',timer:300}]},
+ {id:'churros',cuisine:'Spanish',tagline:'Crispy ridges, cinnamon sugar',art:'churros',name:'Churros with Chocolate',emoji:'🍫',bg:'#f6d8b0',cat:'Desserts',diff:'Medium',time:40,serves:4,
+  skills:['Choux-style dough','Piping'],desc:'Crisp piped churros rolled in cinnamon sugar with thick dipping chocolate.',
+  ing:[[250,'ml','water'],[30,'g','butter'],[1,'tbsp','sugar'],[1,'pinch','salt'],[150,'g','plain flour'],[1,'','egg'],[null,'','oil for frying'],[80,'g','sugar + 2 tsp cinnamon'],[100,'g','dark chocolate'],[150,'ml','milk']],
