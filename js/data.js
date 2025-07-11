@@ -377,3 +377,14 @@ const RECIPES=[
  {id:'churros',cuisine:'Spanish',tagline:'Crispy ridges, cinnamon sugar',art:'churros',name:'Churros with Chocolate',emoji:'🍫',bg:'#f6d8b0',cat:'Desserts',diff:'Medium',time:40,serves:4,
   skills:['Choux-style dough','Piping'],desc:'Crisp piped churros rolled in cinnamon sugar with thick dipping chocolate.',
   ing:[[250,'ml','water'],[30,'g','butter'],[1,'tbsp','sugar'],[1,'pinch','salt'],[150,'g','plain flour'],[1,'','egg'],[null,'','oil for frying'],[80,'g','sugar + 2 tsp cinnamon'],[100,'g','dark chocolate'],[150,'ml','milk']],
+  steps:[
+   {t:'Bring the water, butter, sugar and salt to the boil. Tip in the flour and beat until it forms a ball.',w:'Cooking the flour lets the dough hold its ridged shape.'},
+   {t:'Cool for 5 minutes, then beat in the egg until smooth.',timer:300,w:'Too hot and the egg scrambles.'},
+   {t:'Pipe 10 cm lengths through a star nozzle into oil at 180 °C, snipping with scissors.',timer:180,w:'The star nozzle makes ridges, which make the crunch.'},
+   {t:'Drain, then roll in cinnamon sugar while hot.',w:'Sugar only sticks while they\'re hot.'},
+   {t:'Melt the chocolate into the warm milk for dipping.',timer:120}]},
+ {id:'crepes',cuisine:'French',tagline:'Thin, lacy and endlessly fillable',art:'crepes',name:'French Crêpes',emoji:'🥞',bg:'#fbe4c0',cat:'Breakfast',diff:'Easy',time:30,serves:4,
+  skills:['Resting batter','Swirling a thin layer'],desc:'Delicate crêpes for sweet or savoury fillings — Nutella and strawberries, lemon and sugar…',
+  ing:[[125,'g','plain flour'],[2,'','eggs'],[300,'ml','milk'],[1,'pinch','salt'],[1,'tbsp','sugar'],[20,'g','butter, melted'],[null,'','strawberries & chocolate spread to serve']],
+  steps:[
+   {t:'Whisk flour, salt and sugar, add the eggs, then the milk bit by bit until smooth. Stir in the melted butter.',w:'Adding milk slowly prevents lumps.'},
