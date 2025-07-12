@@ -388,3 +388,13 @@ const RECIPES=[
   ing:[[125,'g','plain flour'],[2,'','eggs'],[300,'ml','milk'],[1,'pinch','salt'],[1,'tbsp','sugar'],[20,'g','butter, melted'],[null,'','strawberries & chocolate spread to serve']],
   steps:[
    {t:'Whisk flour, salt and sugar, add the eggs, then the milk bit by bit until smooth. Stir in the melted butter.',w:'Adding milk slowly prevents lumps.'},
+   {t:'Rest the batter.',timer:1200,w:'Resting relaxes the gluten so crêpes are tender, not rubbery.'},
+   {t:'Heat a lightly buttered pan, pour in a small ladle and swirl to coat thinly.',w:'Thin is the goal — tilt the pan quickly.'},
+   {t:'Cook until the edges lift and the underside is golden, then flip.',timer:60,w:'The first one is always a practice crêpe!'},
+   {t:'Fill and fold into triangles.'}]},
+ {id:'tiramisu',cuisine:'Italian',tagline:'A pick-me-up in every spoonful',art:'tiramisu',name:'Classic Tiramisu',emoji:'☕',bg:'#ead6c0',cat:'Desserts',diff:'Medium',time:30,serves:6,
+  skills:['Whipping cream','Layering'],desc:'Coffee-soaked ladyfingers layered with mascarpone cream and cocoa. No baking!',
+  ing:[[250,'g','mascarpone'],[200,'ml','double cream'],[70,'g','icing sugar'],[1,'tsp','vanilla'],[250,'ml','strong coffee, cooled'],[200,'g','ladyfinger biscuits'],[2,'tbsp','cocoa powder']],
+  steps:[
+   {t:'Whip the cream with the icing sugar and vanilla to soft peaks, then fold in the mascarpone.',w:'Soft peaks fold in smoothly; stiff peaks go grainy.'},
+   {t:'Dip each ladyfinger in coffee for just a second and lay them in a dish.',w:'A quick dip — soaked biscuits turn mushy.'},
