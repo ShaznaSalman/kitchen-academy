@@ -398,3 +398,13 @@ const RECIPES=[
   steps:[
    {t:'Whip the cream with the icing sugar and vanilla to soft peaks, then fold in the mascarpone.',w:'Soft peaks fold in smoothly; stiff peaks go grainy.'},
    {t:'Dip each ladyfinger in coffee for just a second and lay them in a dish.',w:'A quick dip — soaked biscuits turn mushy.'},
+   {t:'Spread half the cream, repeat the layers, and smooth the top.'},
+   {t:'Chill at least 4 hours, then dust with cocoa.',timer:3600,w:'Chilling sets the layers so they slice neatly.'}]},
+ {id:'margherita',cuisine:'Italian',tagline:'Blistered crust, simple and perfect',art:'pizza',name:'Margherita Pizza',emoji:'🍕',bg:'#fbd7c4',cat:'Mains',diff:'Medium',time:120,serves:2,
+  skills:['Stretching dough','Very hot oven'],desc:'A soft, chewy dough with tomato, mozzarella and basil, baked as hot as your oven goes.',
+  ing:[[250,'g','strong flour'],[1,'tsp','instant yeast'],[1,'tsp','salt'],[160,'ml','warm water'],[1,'tbsp','olive oil'],[150,'g','passata'],[125,'g','mozzarella, torn'],[1,'handful','basil']],
+  steps:[
+   {t:'Mix flour, yeast, salt, water and oil and knead until smooth.',timer:480},
+   {t:'Cover and rise until doubled.',timer:3600},
+   {t:'Heat the oven as hot as it goes with a tray inside.',timer:1200,w:'A blazing hot tray mimics a pizza oven and crisps the base.'},
+   {t:'Stretch the dough by hand into a round, leaving a thicker edge.',w:'Hands, not a rolling pin, keep the air for a puffy crust.'},
