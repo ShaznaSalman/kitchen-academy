@@ -408,3 +408,13 @@ const RECIPES=[
    {t:'Cover and rise until doubled.',timer:3600},
    {t:'Heat the oven as hot as it goes with a tray inside.',timer:1200,w:'A blazing hot tray mimics a pizza oven and crisps the base.'},
    {t:'Stretch the dough by hand into a round, leaving a thicker edge.',w:'Hands, not a rolling pin, keep the air for a puffy crust.'},
+   {t:'Spread thinly with passata, add mozzarella and bake until blistered.',timer:600,w:'Less sauce = crisper pizza.'},
+   {t:'Scatter with basil and a drizzle of oil.'}]},
+ {id:'greeksalad',cuisine:'Greek',tagline:'Sunshine on a plate',art:'salad',name:'Greek Salad',emoji:'🥗',bg:'#e2efd2',cat:'Snacks',diff:'Easy',time:15,serves:4,
+  skills:['Cutting chunky vegetables','Simple dressing'],desc:'Juicy tomatoes, cucumber, olives and a slab of feta with oregano and olive oil.',
+  ing:[[4,'','ripe tomatoes, in wedges'],[1,'','cucumber, in chunks'],[1,'','red onion, thinly sliced'],[1,'','green pepper, sliced'],[100,'g','kalamata olives'],[200,'g','feta, in a slab'],[4,'tbsp','olive oil'],[1,'tbsp','red wine vinegar'],[1,'tsp','dried oregano']],
+  steps:[
+   {t:'Cut the vegetables into big chunks and put them in a wide bowl.',w:'Chunky pieces stay juicy and crunchy.'},
+   {t:'Soak the onion slices in cold water for a few minutes.',timer:300,w:'This takes away the harsh raw bite.'},
+   {t:'Add the olives, place the feta on top and dress with oil, vinegar, oregano and salt.',w:'No lettuce in a real horiatiki!'}]},
+ {id:'waffles',cuisine:'Belgian',tagline:'Crisp squares to catch the syrup',art:'waffles',name:'Crispy Waffles',emoji:'🧇',bg:'#fbe6b6',cat:'Breakfast',diff:'Easy',time:25,serves:4,
