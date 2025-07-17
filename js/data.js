@@ -418,3 +418,13 @@ const RECIPES=[
    {t:'Soak the onion slices in cold water for a few minutes.',timer:300,w:'This takes away the harsh raw bite.'},
    {t:'Add the olives, place the feta on top and dress with oil, vinegar, oregano and salt.',w:'No lettuce in a real horiatiki!'}]},
  {id:'waffles',cuisine:'Belgian',tagline:'Crisp squares to catch the syrup',art:'waffles',name:'Crispy Waffles',emoji:'🧇',bg:'#fbe6b6',cat:'Breakfast',diff:'Easy',time:25,serves:4,
+  skills:['Folding egg whites'],desc:'Light, crisp waffles thanks to whipped egg whites.',
+  ing:[[250,'g','plain flour'],[2,'tsp','baking powder'],[1,'tbsp','sugar'],[1,'pinch','salt'],[2,'','eggs, separated'],[350,'ml','milk'],[80,'g','butter, melted'],[null,'','berries, butter & maple syrup to serve']],
+  steps:[
+   {t:'Mix the dry ingredients. Whisk the yolks, milk and butter, then stir into the dry.',w:'A few lumps are fine.'},
+   {t:'Whisk the whites to stiff peaks and fold in gently.',w:'Whipped whites are what make them light and crispy.'},
+   {t:'Cook in a hot greased waffle iron until golden and steam stops.',timer:240,w:'When the steam stops, the moisture is gone and they\'re crisp.'},
+   {t:'Serve straight away with berries, butter and syrup.'}]},
+ /* ---------- more ---------- */
+ {id:'dumplings',cuisine:'Chinese',tagline:'Pleated, pan-fried and juicy',art:'dumplings',name:'Pan-Fried Dumplings',emoji:'🥟',bg:'#f6e8cc',cat:'Snacks',diff:'Medium',time:60,serves:4,
+  skills:['Pleating','Fry-steam-fry'],desc:'Pork and cabbage dumplings with crispy golden bottoms and a soy-vinegar dip.',
