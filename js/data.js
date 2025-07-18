@@ -428,3 +428,13 @@ const RECIPES=[
  /* ---------- more ---------- */
  {id:'dumplings',cuisine:'Chinese',tagline:'Pleated, pan-fried and juicy',art:'dumplings',name:'Pan-Fried Dumplings',emoji:'🥟',bg:'#f6e8cc',cat:'Snacks',diff:'Medium',time:60,serves:4,
   skills:['Pleating','Fry-steam-fry'],desc:'Pork and cabbage dumplings with crispy golden bottoms and a soy-vinegar dip.',
+  ing:[[250,'g','minced pork (or tofu)'],[150,'g','cabbage, finely chopped & salted'],[2,'','spring onions'],[1,'tbsp','grated ginger'],[1,'tbsp','soy sauce'],[1,'tsp','sesame oil'],[24,'','dumpling wrappers'],[2,'tbsp','oil'],[3,'tbsp','soy sauce + 1 tbsp black vinegar for dipping']],
+  steps:[
+   {t:'Squeeze the salted cabbage dry, then mix with the pork, spring onion, ginger, soy and sesame oil.',w:'Squeezing removes water so the wrappers don\'t go soggy.'},
+   {t:'Put a spoonful in each wrapper, wet the edge and fold, pleating one side.',w:'Pleats help the dumpling stand up in the pan.'},
+   {t:'Fry in oil until the bottoms are golden.',timer:120},
+   {t:'Add 80 ml water, cover and steam.',timer:360,w:'Steam cooks the filling and softens the tops.'},
+   {t:'Uncover and fry until the water is gone and the bottoms crisp again.',timer:60}]},
+ {id:'lassi',cuisine:'Indian',tagline:'Cool, creamy and tropical',art:'lassi',name:'Mango Lassi',emoji:'🥭',bg:'#fde2a0',cat:'Drinks',diff:'Easy',time:5,serves:2,
+  skills:['Blending'],desc:'A thick, refreshing yoghurt drink with ripe mango and a hint of cardamom.',
+  ing:[[2,'','ripe mangoes (or 300 g mango pulp)'],[250,'g','plain yoghurt'],[100,'ml','cold milk'],[1,'tbsp','sugar or honey'],[1,'pinch','ground cardamom'],[null,'','ice and chopped pistachios']],
