@@ -438,3 +438,14 @@ const RECIPES=[
  {id:'lassi',cuisine:'Indian',tagline:'Cool, creamy and tropical',art:'lassi',name:'Mango Lassi',emoji:'🥭',bg:'#fde2a0',cat:'Drinks',diff:'Easy',time:5,serves:2,
   skills:['Blending'],desc:'A thick, refreshing yoghurt drink with ripe mango and a hint of cardamom.',
   ing:[[2,'','ripe mangoes (or 300 g mango pulp)'],[250,'g','plain yoghurt'],[100,'ml','cold milk'],[1,'tbsp','sugar or honey'],[1,'pinch','ground cardamom'],[null,'','ice and chopped pistachios']],
+  steps:[
+   {t:'Blend everything until smooth and frothy.',timer:30},
+   {t:'Taste and adjust the sweetness.',w:'Mangoes vary a lot — some need no sugar at all.'},
+   {t:'Pour over ice and top with pistachios.'}]},
+ {id:'shakshuka',cuisine:'Middle Eastern',tagline:'Eggs poached in spiced tomato',art:'shakshuka',name:'Shakshuka',emoji:'🍳',bg:'#fbd0c0',cat:'Breakfast',diff:'Easy',time:30,serves:3,
+  skills:['Poaching eggs in sauce'],desc:'Eggs gently cooked in a smoky pepper and tomato sauce, with feta and herbs.',
+  ing:[[2,'tbsp','olive oil'],[1,'','onion, sliced'],[1,'','red pepper, sliced'],[2,'','garlic cloves'],[1,'tsp','cumin'],[1,'tsp','paprika'],[400,'g','canned tomatoes'],[5,'','eggs'],[50,'g','feta'],[1,'handful','parsley or coriander']],
+  steps:[
+   {t:'Soften the onion and pepper in the oil, then add garlic and spices.',timer:480,w:'Frying spices briefly in oil wakes them up.'},
+   {t:'Add the tomatoes and simmer until thick.',timer:600,w:'A thick sauce holds the eggs in little wells.'},
+   {t:'Make wells, crack in the eggs, cover and cook until the whites set.',timer:360,w:'A lid steams the tops of the eggs.'},
