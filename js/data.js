@@ -449,3 +449,15 @@ const RECIPES=[
    {t:'Soften the onion and pepper in the oil, then add garlic and spices.',timer:480,w:'Frying spices briefly in oil wakes them up.'},
    {t:'Add the tomatoes and simmer until thick.',timer:600,w:'A thick sauce holds the eggs in little wells.'},
    {t:'Make wells, crack in the eggs, cover and cook until the whites set.',timer:360,w:'A lid steams the tops of the eggs.'},
+   {t:'Crumble over feta and herbs and serve with bread.'}]},
+ {id:'avotoast',cuisine:'Café',tagline:'The brunch classic, done right',art:'avotoast',name:'Smashed Avocado Toast',emoji:'🥑',bg:'#e2efc8',cat:'Breakfast',diff:'Easy',time:10,serves:2,
+  skills:['Seasoning with acid'],desc:'Thick sourdough topped with lemony smashed avocado, chilli flakes and a soft egg.',
+  ing:[[2,'slices','sourdough'],[1,'','ripe avocado'],[0.5,'','lemon, juiced'],[1,'pinch','salt'],[1,'pinch','chilli flakes'],[2,'','eggs (optional)']],
+  steps:[
+   {t:'Toast the bread until deeply golden.',timer:180,w:'Sturdy toast holds the topping without going soggy.'},
+   {t:'Smash the avocado with lemon juice and salt, leaving it chunky.',w:'Lemon adds brightness and stops it turning brown.'},
+   {t:'Soft-boil the eggs, cool in cold water and peel.',timer:390},
+   {t:'Pile the avocado on the toast and top with egg and chilli flakes.'}]}
+];
+const LESSONS=[
+ {id:'knife',ic:'🔪',t:'Knife Skills',p:['Hold the knife with a "pinch grip": thumb and index on the blade.','Make a "claw" with your other hand — fingertips tucked in.','A sharp knife is safer than a dull one: it does not slip.','Same-size pieces cook evenly.'],
