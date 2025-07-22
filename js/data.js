@@ -461,3 +461,9 @@ const RECIPES=[
 ];
 const LESSONS=[
  {id:'knife',ic:'🔪',t:'Knife Skills',p:['Hold the knife with a "pinch grip": thumb and index on the blade.','Make a "claw" with your other hand — fingertips tucked in.','A sharp knife is safer than a dull one: it does not slip.','Same-size pieces cook evenly.'],
+  q:[{q:'Which hand position protects your fingers?',o:['Flat hand','The claw','Pointing fingers'],a:1},{q:'Why is a sharp knife safer?',o:['It is lighter','It slips less','It looks nicer'],a:1}]},
+ {id:'heat',ic:'🔥',t:'Heat & Pans',p:['High heat = searing and browning (the Maillard reaction).','Medium heat = sautéing and most everyday cooking.','Low heat = sweating onions, gentle sauces, eggs.','Crowding a pan lowers the temperature → food steams instead of browns.'],
+  q:[{q:'Food in a crowded pan tends to…',o:['Brown faster','Steam','Burn'],a:1},{q:'Browning meat is called the…',o:['Maillard reaction','Gluten effect','Emulsion'],a:0}]},
+ {id:'measure',ic:'⚖️',t:'Measuring for Baking',p:['Baking is chemistry — accuracy matters more than in cooking.','Weighing (grams) is more accurate than cups.','Spoon flour into a cup and level it; never scoop directly.','Room-temperature butter and eggs mix more evenly.'],
+  q:[{q:'Most accurate way to measure flour?',o:['Scoop with the cup','Weigh it','Guess'],a:1},{q:'Why use room-temperature eggs?',o:['They mix in smoothly','They taste better','No reason'],a:0}]},
+ {id:'season',ic:'🧂',t:'Seasoning & Taste',p:['Salt enhances flavour; it doesn’t just make things salty.','Acid (lemon, vinegar) brightens heavy dishes.','Taste as you go and adjust at the end.','Fat carries flavour; sweetness balances bitterness and acidity.'],
