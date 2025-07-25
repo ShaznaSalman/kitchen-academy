@@ -472,3 +472,21 @@ const LESSONS=[
   q:[{q:'Jammy boiled egg time?',o:['3 min','7 min','15 min'],a:1},{q:'Why plunge boiled eggs in cold water?',o:['Stop cooking','Add flavour','Make them bigger'],a:0}]},
  {id:'dough',ic:'🍞',t:'Doughs & Gluten',p:['Gluten forms when flour meets water and is worked.','Bread wants lots of gluten → knead it.','Cakes, pancakes & muffins want little gluten → mix gently.','Yeast needs warmth, time and food (sugar from flour).'],
   q:[{q:'For tender pancakes you should…',o:['Mix until perfectly smooth','Mix gently, lumps OK','Knead the batter'],a:1},{q:'What makes bread rise?',o:['Salt','Gas from yeast','Oil'],a:1}]}
+];
+const SUBS=[ // [missing, swap, icon]
+ ['Buttermilk (240 ml)','240 ml milk + 1 tbsp lemon juice or vinegar, rest 5 minutes','🥛'],
+ ['Egg (1, in baking)','1 tbsp ground flaxseed + 3 tbsp water, rest 5 minutes — or ¼ cup mashed banana','🥚'],
+ ['Butter (baking)','Same amount of coconut oil, or ¾ the amount of vegetable oil','🧈'],
+ ['Self-raising flour (150 g)','150 g plain flour + 2 tsp baking powder + pinch of salt','🌾'],
+ ['Baking powder (1 tsp)','¼ tsp baking soda + ½ tsp cream of tartar','🧁'],
+ ['Brown sugar','White sugar + 1 tbsp molasses or honey per cup','🍬'],
+ ['Sour cream','Plain Greek yoghurt, same amount','🥣'],
+ ['Heavy cream (for sauces)','Milk + melted butter (3:1), or evaporated milk','🍶'],
+ ['Fresh herbs (1 tbsp)','1 tsp dried herbs','🌿'],
+ ['Garlic clove','⅛ tsp garlic powder','🧄'],
+ ['Lemon juice','Lime juice or white wine vinegar (use a little less)','🍋'],
+ ['Cornflour (thickening)','2× the amount of plain flour','🌽'],
+ ['Wine (in sauces)','Stock + a splash of vinegar','🍷'],
+ ['Honey','Maple syrup or golden syrup','🍯'],
+ ['Breadcrumbs','Crushed crackers, oats or cornflakes','🍞'],
+ ['Milk','Oat, soy or almond milk, same amount','🥛'],
