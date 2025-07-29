@@ -490,3 +490,18 @@ const SUBS=[ // [missing, swap, icon]
  ['Honey','Maple syrup or golden syrup','🍯'],
  ['Breadcrumbs','Crushed crackers, oats or cornflakes','🍞'],
  ['Milk','Oat, soy or almond milk, same amount','🥛'],
+ ['Coconut milk (400 ml)','400 ml milk + 2 tbsp desiccated coconut, or thinned Greek yoghurt for curries','🥥'],
+ ['Ghee','Butter with a splash of oil so it doesn’t burn','🫕'],
+ ['Paneer','Extra-firm tofu or halloumi, cut into cubes','🧀'],
+ ['Tomato paste (1 tbsp)','3 tbsp passata or ketchup, cooked down a little','🍅'],
+ ['Soy sauce','Tamari, or Worcestershire sauce with a pinch of salt','🥢'],
+ ['Vanilla extract','Maple syrup, or a little cinnamon','🌼'],
+ ['Rice vinegar','Apple cider vinegar with a pinch of sugar','🍶'],
+ ['Curry leaves','A bay leaf and a little lime zest','🍃'],
+ ['Fresh chilli','A pinch of chilli flakes or cayenne per chilli','🌶️'],
+ ['Tamarind (1 tbsp paste)','1 tbsp lime juice + 1 tsp brown sugar','🟤']
+];
+const UNITS={ // to ml (volume) or g (mass)
+ ml:['Millilitres (ml)',1,'v'],l:['Litres (l)',1000,'v'],tsp:['Teaspoons',4.93,'v'],tbsp:['Tablespoons',14.79,'v'],cup:['Cups (US)',236.6,'v'],floz:['Fluid oz',29.57,'v'],
+ g:['Grams (g)',1,'m'],kg:['Kilograms',1000,'m'],oz:['Ounces (oz)',28.35,'m'],lb:['Pounds (lb)',453.6,'m'],
+ cflour:['Cups of flour',125,'m'],csugar:['Cups of sugar',200,'m'],cbutter:['Cups of butter',227,'m']
