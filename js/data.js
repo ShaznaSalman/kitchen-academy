@@ -505,3 +505,4 @@ const UNITS={ // to ml (volume) or g (mass)
  ml:['Millilitres (ml)',1,'v'],l:['Litres (l)',1000,'v'],tsp:['Teaspoons',4.93,'v'],tbsp:['Tablespoons',14.79,'v'],cup:['Cups (US)',236.6,'v'],floz:['Fluid oz',29.57,'v'],
  g:['Grams (g)',1,'m'],kg:['Kilograms',1000,'m'],oz:['Ounces (oz)',28.35,'m'],lb:['Pounds (lb)',453.6,'m'],
  cflour:['Cups of flour',125,'m'],csugar:['Cups of sugar',200,'m'],cbutter:['Cups of butter',227,'m']
+};
