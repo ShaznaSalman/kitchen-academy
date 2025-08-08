@@ -23,3 +23,16 @@ const DEF_DECO={
   Baking:[{k:'rollingpin',p:'R',x:76,y:1,s:1.1,r:0},{k:'flour',p:'L',x:72,y:55,s:1.25,r:-6},{k:'eggs',p:'L',x:78,y:72,s:1,r:0},{k:'wheat',p:'L',x:2,y:87,s:.9,r:-10},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
   Mains:[{k:'spoon',p:'R',x:80,y:1,s:1.1,r:0},{k:'tomato',p:'L',x:74,y:56,s:.9,r:0},{k:'garlic',p:'L',x:86,y:66,s:.75,r:10},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
   Snacks:[{k:'lemon',p:'L',x:74,y:57,s:1.1,r:0},{k:'chili',p:'R',x:82,y:2,s:.8,r:0},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}]};
+function lookOf(r){const L=S.look[r.id]||{};const acc=CAT_LOOK[r.cat]||S.settings.accent;
+  return{style:{paper:S.settings.paper,accent:acc,tape:'gingham',corner:'gingham',font:S.settings.script,...(r.style||{}),...(L.style||{})},deco:L.deco||(r.mine?[]:(DEF_DECO[r.cat]||DEF_DECO.Snacks)).map(d=>({...d}))}}
+function setLook(id,patch){S.look[id]={...(S.look[id]||{}),...patch};save()}
+
+/* ---------- recipes ---------- */
+const allRecipes=()=>[...[...S.mine].reverse(),...RECIPES.filter(r=>!S.hidden.includes(r.id)).map(r=>S.edits[r.id]||r)];
+const getR=id=>allRecipes().find(r=>r.id===id);
+function putR(r){const i=S.mine.findIndex(x=>x.id===r.id);if(i>=0)S.mine[i]=r;else if(RECIPES.some(x=>x.id===r.id))S.edits[r.id]=r;else S.mine.push(r);save()}
+const isBuiltIn=id=>RECIPES.some(r=>r.id===id);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- photos: IndexedDB, with an in-memory fallback ---------- */
+const IDB=(()=>{let dbp;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open('kitchenAcademyPhotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
