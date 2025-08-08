@@ -15,3 +15,11 @@ const ACCENTS={sage:['#8fa37c','#dfe6d3'],rose:['#d08b8e','#f5dfdf'],butter:['#d
 const TAPES={gingham:'Gingham',dots:'Polka dot',stripes:'Stripes',floral:'Floral',kraft:'Kraft',plain:'Plain',hearts:'Hearts',stars:'Starry night',checker:'Checkerboard',grid:'Grid',rainbow:'Rainbow',leaves:'Leaves',cherries:'Cherries',lemons:'Lemons',lace:'Lace',denim:'Denim',confetti:'Confetti',mintstripe:'Mint stripe'};
 const CORNERS={gingham:'Gingham',lace:'Polka',stripes:'Candy stripe',floral:'Floral',hearts:'Hearts',photo:'Photo corners',ribbon:'Ribbon bookmark',doily:'Lace doily',washi:'Washi tape',none:'None'};
 const TITLE_FONTS=['Dancing Script','Parisienne','Amatic SC','Playfair Display','Caveat Brush','Pacifico','Sacramento','Fredoka','Lobster'];
+const HAND_FONTS=['Caveat','Patrick Hand','Kalam','Indie Flower','Shadows Into Light','Gochi Hand','Reenie Beanie','Nanum Pen Script'];
+const TABLES={linen:'Linen',wood:'Wooden table',marble:'Marble',gingham:'Gingham cloth',blush:'Rose linen',cork:'Cork board',tiles:'Kitchen tiles',picnic:'Picnic cloth',mintwood:'Painted wood'};
+const CAT_LOOK={Breakfast:'sage',Mains:'terracotta',Baking:'rose',Snacks:'sage',Desserts:'rose',Drinks:'sky'};
+const DEF_DECO={
+  Breakfast:[{k:'whisk',p:'R',x:78,y:1,s:1.1,r:-12},{k:'flour',p:'L',x:70,y:55,s:1.25,r:-6},{k:'milk',p:'L',x:85,y:52,s:1.05,r:6},{k:'eggs',p:'L',x:74,y:71,s:1,r:0},{k:'flowers',p:'L',x:2,y:88,s:.9,r:-8},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
+  Baking:[{k:'rollingpin',p:'R',x:76,y:1,s:1.1,r:0},{k:'flour',p:'L',x:72,y:55,s:1.25,r:-6},{k:'eggs',p:'L',x:78,y:72,s:1,r:0},{k:'wheat',p:'L',x:2,y:87,s:.9,r:-10},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
+  Mains:[{k:'spoon',p:'R',x:80,y:1,s:1.1,r:0},{k:'tomato',p:'L',x:74,y:56,s:.9,r:0},{k:'garlic',p:'L',x:86,y:66,s:.75,r:10},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
+  Snacks:[{k:'lemon',p:'L',x:74,y:57,s:1.1,r:0},{k:'chili',p:'R',x:82,y:2,s:.8,r:0},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}]};
