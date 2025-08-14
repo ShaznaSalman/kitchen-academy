@@ -44,3 +44,14 @@ async function imgURL(ref){if(!ref)return'';if(/^(https?:|data:|blob:)/.test(ref
 function hydrate(root=document){$$('img[data-ref]',root).forEach(async im=>{if(im.dataset.done)return;im.dataset.done=1;const u=await imgURL(im.dataset.ref);if(u)im.src=u;else im.closest('.polaroid,.thumb,.sticker')?.classList.add('missing')})}
 const loadImage=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
 async function shrink(file,max=1500,keepAlpha=false){const u=URL.createObjectURL(file);try{const im=await loadImage(u),k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,keepAlpha?'image/png':'image/jpeg',.86))}finally{URL.revokeObjectURL(u)}}
+async function saveImage(file,opt={}){if(!/^image\//.test(file.type))throw Error('not an image');const blob=await shrink(file,opt.max||1500,opt.alpha),id=uid('img_');
+  try{await IDB.put(id,blob)}catch(e){memImg.set(id,blob);toast('Photos can’t be saved permanently in this browser — export a backup to keep them','⚠️')}
+  urlCache.set(id,URL.createObjectURL(blob));return id}
+function dropImage(ref){if(ref&&ref.startsWith('img_')){IDB.del(ref).catch(()=>{});memImg.delete(ref);urlCache.delete(ref)}}
+const blobToDataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+
+/* ---------- turning typed text into ingredients and steps ---------- */
+const FRAC={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
+const UNIT_RE=/^(cups?|tbsps?|tablespoons?|tbs|tsps?|teaspoons?|kg|g|grams?|ml|millilit(?:re|er)s?|litres?|liters?|l|oz|ounces?|lbs?|pounds?|pinch(?:es)?|handfuls?|cloves?|cans?|tins?|sticks?|slices?|bunch(?:es)?|sprigs?|dash(?:es)?|pieces?|packets?)(?=\s|$|\.)\.?/i;
