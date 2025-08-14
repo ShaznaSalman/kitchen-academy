@@ -36,3 +36,11 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- photos: IndexedDB, with an in-memory fallback ---------- */
 const IDB=(()=>{let dbp;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open('kitchenAcademyPhotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+  const tx=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('img',mode),q=fn(t.objectStore('img'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+  return{put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
+const urlCache=new Map(),memImg=new Map();
+async function imgURL(ref){if(!ref)return'';if(/^(https?:|data:|blob:)/.test(ref))return ref;if(urlCache.has(ref))return urlCache.get(ref);
+  let b=memImg.get(ref);if(!b)try{b=await IDB.get(ref)}catch(e){}if(!b)return'';const u=typeof b==='string'?b:URL.createObjectURL(b);urlCache.set(ref,u);return u}
+function hydrate(root=document){$$('img[data-ref]',root).forEach(async im=>{if(im.dataset.done)return;im.dataset.done=1;const u=await imgURL(im.dataset.ref);if(u)im.src=u;else im.closest('.polaroid,.thumb,.sticker')?.classList.add('missing')})}
+const loadImage=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
+async function shrink(file,max=1500,keepAlpha=false){const u=URL.createObjectURL(file);try{const im=await loadImage(u),k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
