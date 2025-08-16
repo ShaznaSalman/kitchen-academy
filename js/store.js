@@ -55,3 +55,11 @@ const blobToDataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f
 /* ---------- turning typed text into ingredients and steps ---------- */
 const FRAC={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
 const UNIT_RE=/^(cups?|tbsps?|tablespoons?|tbs|tsps?|teaspoons?|kg|g|grams?|ml|millilit(?:re|er)s?|litres?|liters?|l|oz|ounces?|lbs?|pounds?|pinch(?:es)?|handfuls?|cloves?|cans?|tins?|sticks?|slices?|bunch(?:es)?|sprigs?|dash(?:es)?|pieces?|packets?)(?=\s|$|\.)\.?/i;
+const UNIT_NORM={cups:'cup',tablespoon:'tbsp',tablespoons:'tbsp',tbs:'tbsp',tbsps:'tbsp',teaspoon:'tsp',teaspoons:'tsp',tsps:'tsp',gram:'g',grams:'g',millilitre:'ml',millilitres:'ml',milliliter:'ml',milliliters:'ml',litre:'l',litres:'l',liter:'l',liters:'l',ounce:'oz',ounces:'oz',lbs:'lb',pound:'lb',pounds:'lb',pinches:'pinch',handfuls:'handful'};
+function toNum(s){s=s.trim();let m;if((m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/)))return+m[1]+m[2]/m[3];if((m=s.match(/^(\d+)\/(\d+)$/)))return m[1]/m[2];
+  if((m=s.match(/^(\d*\.?\d*)\s*([½¼¾⅓⅔⅛])$/)))return(+m[1]||0)+FRAC[m[2]];return+s}
+function parseIng(line){line=line.trim().replace(/^[-•*♥♡·]\s*/,'');if(!line)return null;
+  if(/:$/.test(line)||/^#/.test(line))return[null,'',line.replace(/^#+\s*|:$/g,''),1];
+  if(/^\d+\s*[-–]\s*\d+/.test(line))return[null,'',line];
+  const m=line.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.?\d+\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])\s*/);let q=null,u='';
+  if(m){q=toNum(m[1]);line=line.slice(m[0].length)}
