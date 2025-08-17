@@ -63,3 +63,12 @@ function parseIng(line){line=line.trim().replace(/^[-•*♥♡·]\s*/,'');if(!l
   if(/^\d+\s*[-–]\s*\d+/.test(line))return[null,'',line];
   const m=line.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.?\d+\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])\s*/);let q=null,u='';
   if(m){q=toNum(m[1]);line=line.slice(m[0].length)}
+  const um=q!=null&&line.match(UNIT_RE);if(um){u=UNIT_NORM[um[1].toLowerCase()]||um[1].toLowerCase();line=line.slice(um[0].length).trim().replace(/^of\s+/i,'')}
+  return[q,u,line]}
+function fmtQ(q){if(q==null||q==='')return'';if(q>=10)return Math.round(q)+'';const whole=Math.floor(q),fr=q-whole,F=[[0,''],[.125,'⅛'],[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾'],[1,'']];
+  let best=F[0];F.forEach(f=>{if(Math.abs(fr-f[0])<Math.abs(fr-best[0]))best=f});const w=best[0]===1?whole+1:whole;return((w?w:'')+best[1])||'a little'}
+const ingLine=i=>i[3]?i[2]+':':[i[0]!=null?fmtQ(i[0]):'',i[1],i[2]].filter(Boolean).join(' ');
+const TIME_RE=/(\d+(?:\.\d+)?)\s*(?:[-–]|to)?\s*(?:\d+)?\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?)\b/i;
+function timerOf(t){if(/°/.test(t.split(TIME_RE)[0]?.slice(-4)||''))return 0;const m=t.match(TIME_RE);if(!m)return 0;const n=+m[1],u=m[2].toLowerCase();return Math.round(u.startsWith('h')?n*3600:u.startsWith('s')?n:n*60)}
+function parseSteps(text,old=[]){const out=[];text.split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>{line=line.replace(/^(\d+[.)]|step\s*\d+[:.)]?|[-•*])\s*/i,'');
+  const tip=line.match(/^(tip|why|note)\s*[:\-–]\s*(.+)$/i);if(tip&&out.length){out[out.length-1].w=(out[out.length-1].w?out[out.length-1].w+' ':'')+tip[2];return}
