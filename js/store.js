@@ -72,3 +72,8 @@ const TIME_RE=/(\d+(?:\.\d+)?)\s*(?:[-–]|to)?\s*(?:\d+)?\s*(hours?|hrs?|minute
 function timerOf(t){if(/°/.test(t.split(TIME_RE)[0]?.slice(-4)||''))return 0;const m=t.match(TIME_RE);if(!m)return 0;const n=+m[1],u=m[2].toLowerCase();return Math.round(u.startsWith('h')?n*3600:u.startsWith('s')?n:n*60)}
 function parseSteps(text,old=[]){const out=[];text.split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>{line=line.replace(/^(\d+[.)]|step\s*\d+[:.)]?|[-•*])\s*/i,'');
   const tip=line.match(/^(tip|why|note)\s*[:\-–]\s*(.+)$/i);if(tip&&out.length){out[out.length-1].w=(out[out.length-1].w?out[out.length-1].w+' ':'')+tip[2];return}
+  const prev=old.find(o=>o.t===line);out.push({t:line,w:prev?.w||'',timer:prev?prev.timer||0:timerOf(line)})});return out}
+const stepsText=st=>st.map(s=>s.t+(s.w?`\nTip: ${s.w}`:'')).join('\n');
+const fmtTime=m=>!m?'':m>=60?`${Math.floor(m/60)} hr${m%60?' '+m%60+' min':''}`:m+' min';
+const fmtSec=s=>s>=3600?`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`:s>=60?`${Math.floor(s/60)}m${s%60?' '+s%60+'s':''}`:s+'s';
+const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);
