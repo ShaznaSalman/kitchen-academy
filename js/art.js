@@ -8,3 +8,13 @@ const C=(cx,cy,r,f,o)=>({t:'circle',a:`cx="${cx}" cy="${cy}" r="${r}"`,f,o});
 const E=(cx,cy,rx,ry,f,o,tr)=>({t:'ellipse',a:`cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${tr?` transform="${tr}"`:''}`,f,o});
 const P=(d,f,o,tr)=>({t:'path',a:`d="${d}"${tr?` transform="${tr}"`:''}`,f,o});
 const L=(d,s,w=2.5)=>({t:'path',a:`d="${d}"`,s,w});
+const R=(x,y,w,h,rx,f,tr,o)=>({t:'rect',a:`x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"${tr?` transform="${tr}"`:''}`,f,o});
+const TL=(len,...a)=>{const t=T(...a);t.a+=` textLength="${len}" lengthAdjust="spacingAndGlyphs"`;return t};
+const T=(x,y,txt,size,fill,tr,font='Caveat')=>({txt,a:`x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-family="${font},cursive" font-weight="700"${tr?` transform="${tr}"`:''}`,fill});
+const leaf=(x,y,ang,len,col)=>P(`M0 0 q${len*.45} ${-len*.42} ${len} 0 q${-len*.55} ${len*.42} ${-len} 0z`,col,1,`translate(${x} ${y}) rotate(${ang})`);
+const shadow=(cx,cy,rx,ry)=>({...E(cx,cy,rx,ry,'rgba(140,110,80,.2)',0),h:1});
+const steam=(x,y)=>L(`M${x} ${y} q-7 -9 0 -18 q7 -9 0 -18`,'#cdbfac',2.2);
+const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const flower=(cx,cy,r,col)=>[...[0,72,144,216,288].map(a=>C(cx+Math.cos(a*Math.PI/180)*r*.8,cy+Math.sin(a*Math.PI/180)*r*.8,r*.62,col)),C(cx,cy,r*.38,'#f2c46b')];
+const plate=(cx,cy,rx,ry)=>[shadow(cx,cy+6,rx+4,ry+3),E(cx,cy,rx,ry,'#efe7d9'),E(cx,cy-2,rx*.74,ry*.66,'#faf6ee')];
+const bowl=(cx,cy,rx,depth,body,band)=>[shadow(cx,cy+depth+4,rx,10),P(`M${cx-rx} ${cy} Q${cx-rx+6} ${cy+depth} ${cx} ${cy+depth} Q${cx+rx-6} ${cy+depth} ${cx+rx} ${cy}Z`,body),
