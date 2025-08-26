@@ -35,3 +35,13 @@ const starD=(cx,cy,R,r,n=5,rot=-90)=>'M'+Array.from({length:n*2},(_,i)=>{const a
 const sparkD=(cx,cy,R)=>`M${cx} ${cy-R} Q${cx+R*.14} ${cy-R*.14} ${cx+R} ${cy} Q${cx+R*.14} ${cy+R*.14} ${cx} ${cy+R} Q${cx-R*.14} ${cy+R*.14} ${cx-R} ${cy} Q${cx-R*.14} ${cy-R*.14} ${cx} ${cy-R}Z`;
 const pt=(x,y,a,d)=>[+(x+Math.cos(a*Math.PI/180)*d).toFixed(1),+(y+Math.sin(a*Math.PI/180)*d).toFixed(1)];
 const tleaf=(x,y,ang,col,sz)=>{const[cx,cy]=pt(x,y,ang,5);return E(cx,cy,+(4.2*sz).toFixed(1),+(2.6*sz).toFixed(1),col,1,`rotate(${ang.toFixed(0)} ${cx} ${cy})`)};
+const f1=v=>+(+v).toFixed(1);
+const grains=(seed,n,x,y,w,h,cols,l=3)=>sprinkle(seed,n,x,y,w,h,(a,b,q)=>E(f1(a),f1(b),l,f1(l*.42),cols[Math.floor(q*cols.length)%cols.length],0,`rotate(${Math.round(q*360)} ${f1(a)} ${f1(b)})`));
+const dots=(seed,n,x,y,w,h,r,col)=>sprinkle(seed,n,x,y,w,h,(a,b)=>C(f1(a),f1(b),r,col,0));
+const eggHalf=(x,y,s=1)=>[E(x,y,f1(14*s),f1(10*s),'#fffaf0'),C(f1(x+s),y,f1(6*s),'#f2a93a',0)];
+const chiliP=(x,y,rot,col='#d9473f',s=1)=>P('M0 0 C4 8 14 18 30 20 C18 12 10 4 6 -4Z',col,1,`translate(${x} ${y}) rotate(${rot}) scale(${s})`);
+const limeW=(x,y,r,rot=0)=>[P(`M${x-r} ${y} A${r} ${r} 0 0 0 ${x+r} ${y}Z`,'#8fbf4a',1,`rotate(${rot} ${x} ${y})`),P(`M${x-r*.8} ${y} A${r*.8} ${r*.8} 0 0 0 ${x+r*.8} ${y}Z`,'#d7ec9a',0,`rotate(${rot} ${x} ${y})`)];
+
+/* festive helpers: a spiky holly leaf and a six-armed snowflake */
+const hollyLeaf=(x,y,ang,l,col)=>{const q=(a,b)=>`${f1(a*l)} ${f1(b*l)}`,[ex,ey]=pt(x,y,ang,l*.86);
+  return[P(`M0 0 Q${q(.1,-.06)} ${q(.2,-.3)} Q${q(.3,-.12)} ${q(.42,-.33)} Q${q(.52,-.14)} ${q(.64,-.3)} Q${q(.74,-.1)} ${q(.84,-.2)} Q${q(.92,-.04)} ${q(1,0)} Q${q(.92,.04)} ${q(.84,.2)} Q${q(.74,.1)} ${q(.64,.3)} Q${q(.52,.14)} ${q(.42,.33)} Q${q(.3,.12)} ${q(.2,.3)} Q${q(.1,.06)} 0 0Z`,col,1,`translate(${x} ${y}) rotate(${ang})`),
