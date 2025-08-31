@@ -45,3 +45,13 @@ const limeW=(x,y,r,rot=0)=>[P(`M${x-r} ${y} A${r} ${r} 0 0 0 ${x+r} ${y}Z`,'#8fb
 /* festive helpers: a spiky holly leaf and a six-armed snowflake */
 const hollyLeaf=(x,y,ang,l,col)=>{const q=(a,b)=>`${f1(a*l)} ${f1(b*l)}`,[ex,ey]=pt(x,y,ang,l*.86);
   return[P(`M0 0 Q${q(.1,-.06)} ${q(.2,-.3)} Q${q(.3,-.12)} ${q(.42,-.33)} Q${q(.52,-.14)} ${q(.64,-.3)} Q${q(.74,-.1)} ${q(.84,-.2)} Q${q(.92,-.04)} ${q(1,0)} Q${q(.92,.04)} ${q(.84,.2)} Q${q(.74,.1)} ${q(.64,.3)} Q${q(.52,.14)} ${q(.42,.33)} Q${q(.3,.12)} ${q(.2,.3)} Q${q(.1,.06)} 0 0Z`,col,1,`translate(${x} ${y}) rotate(${ang})`),
+    L(`M${x} ${y} L${ex} ${ey}`,'rgba(220,240,210,.55)',1.3)]};
+const flakeD=(cx,cy,R)=>Array.from({length:6},(_,i)=>{const a=i*60-90,[x,y]=pt(cx,cy,a,R),br=(t,l)=>{const[bx,by]=pt(cx,cy,a,R*t),[p1,q1]=pt(bx,by,a+45,l),[p2,q2]=pt(bx,by,a-45,l);return`M${p1} ${q1} L${bx} ${by} L${p2} ${q2}`};
+  return`M${cx} ${cy} L${x} ${y} ${br(.5,R*.3)} ${br(.76,R*.2)}`}).join(' ');
+const flake=(cx,cy,R)=>[L(flakeD(cx,cy,R),'#7fa6c9',f1(Math.max(2.2,R*.11))),L(flakeD(cx,cy,R),'#e4eef7',f1(Math.max(.8,R*.04))),C(cx,cy,f1(R*.15),'#bcd6ea')];
+
+const ART={
+ /* ---------- food ---------- */
+ pancakes:{face:[100,102,44],n:'Pancakes',food:1,vb:'0 36 200 132',p:()=>{
+   /* a short stack on a pink-rimmed plate, golden syrup, a pat of melting butter and berries */
+   const out=[E(100,140,94,24,'rgba(140,90,60,.16)',0),E(100,134,92,26,'#f2c3c8',0),E(100,131,80,20,'#fdf3f2',0),L('M8 134 a92 26 0 1 0 184 0 a92 26 0 1 0 -184 0','#b98a86',1.2),L('M20 131 a80 20 0 1 0 160 0 a80 20 0 1 0 -160 0','rgba(185,138,134,.6)',1),L('M30 136 Q100 160 170 136','rgba(255,255,255,.6)',2)];
