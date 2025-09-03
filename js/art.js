@@ -55,3 +55,15 @@ const ART={
  pancakes:{face:[100,102,44],n:'Pancakes',food:1,vb:'0 36 200 132',p:()=>{
    /* a short stack on a pink-rimmed plate, golden syrup, a pat of melting butter and berries */
    const out=[E(100,140,94,24,'rgba(140,90,60,.16)',0),E(100,134,92,26,'#f2c3c8',0),E(100,131,80,20,'#fdf3f2',0),L('M8 134 a92 26 0 1 0 184 0 a92 26 0 1 0 -184 0','#b98a86',1.2),L('M20 131 a80 20 0 1 0 160 0 a80 20 0 1 0 -160 0','rgba(185,138,134,.6)',1),L('M30 136 Q100 160 170 136','rgba(255,255,255,.6)',2)];
+   [[112,74,0],[99,71,-2],[86,73,2],[73,70,0]].forEach(([y,w,dx])=>{const cx=100+dx,t=14;
+     const side=`M${cx-w} ${y} C${cx-w-4} ${y+t*.3} ${cx-w-4} ${y+t*.7} ${cx-w} ${y+t} A${w} 11 0 0 0 ${cx+w} ${y+t} C${cx+w+4} ${y+t*.7} ${cx+w+4} ${y+t*.3} ${cx+w} ${y}`;
+     out.push(P(side+'Z','#e3a45c',0),E(cx,y+t*.3,w-1,11,'#f2c47f',0),
+       L(`M${cx-w+6} ${y+t*.6} Q${cx-w*.35} ${y+t+7} ${cx+w*.25} ${y+t+4}`,'rgba(255,240,210,.6)',2),
+       L(`M${cx-w+3} ${y+t*.9} Q${cx} ${y+t+15} ${cx+w-3} ${y+t*.9}`,'rgba(150,80,30,.4)',2.6),
+       E(cx,y,w-1,11,'#f9dfae',0),L(side,'#a7672f',1.2))});
+   out.push(L('M31 73 A69 11 0 0 1 169 73','#b97a3e',1.1));const n0=out.length;
+   /* golden syrup over the top and down the sides */
+   const SY='#ee9f2e',rim=x=>+(73+10.5*Math.sqrt(Math.max(0,1-((x-100)/69)**2))).toFixed(1);
+   out.push(P('M40 76 Q42 64 100 63 Q158 64 162 76 Q150 84 100 85 Q50 84 40 76Z',SY));
+   [[46,104,4],[62,96,4.2],[86,124,5],[110,104,4.4],[132,118,4.8],[150,96,4],[160,84,3]].forEach(([x,y1,r])=>{const y0=rim(x)-3;
+     out.push(P(`M${x-r} ${y0} L${x-r*.8} ${y1} a${r} ${r*1.1} 0 0 0 ${r*1.8} 0 L${x+r} ${y0}Z`,SY,0),L(`M${x-r*.35} ${y0+4} L${x-r*.3} ${y1-2}`,'rgba(255,236,180,.75)',1.3))});
