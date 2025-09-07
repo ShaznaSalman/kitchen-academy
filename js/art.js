@@ -77,3 +77,14 @@ const ART={
    const drupe=(cx,cy,R,c1,c2,hi)=>{const o=[C(cx,cy,R,c1,0)];for(const[rr,n,ph]of[[0,1,0],[.5,6,.3],[.9,11,0]])for(let i=0;i<n;i++){const a=(i/n*2+ph)*Math.PI,x=+(cx+Math.cos(a)*R*rr).toFixed(1),y=+(cy+Math.sin(a)*R*rr*.92).toFixed(1);
        o.push(C(x,y,+(R*.3).toFixed(1),(i+n)%2?c1:c2,0),C(+(x-R*.09).toFixed(1),+(y-R*.1).toFixed(1),+(R*.08).toFixed(1),hi,0))}return o};
    const rasp=(x,y,r)=>[...drupe(x,y,r,'#d9485e','#ef6f80','rgba(255,225,230,.8)'),P(`M${x-4} ${y-r+1} l4 -4 l4 4 l-4 -1z`,'#5f9a4a',0)];
+   const blue=(x,y,r)=>[C(x,y,r,'#3e4f8c',0),C(x+r*.15,y+r*.2,r*.75,'#33406f',0),E(x-r*.35,y-r*.38,r*.32,r*.2,'rgba(205,220,250,.7)',0,`rotate(-30 ${x} ${y})`),
+     P(`M${x-2} ${y-r+1.5} l2 1.6 l2 -1.6 l-.8 2.6 l-2.4 0z`,'#20284a',0)];
+   out.push(...blue(70,68,6.5),...rasp(132,64,9),...blue(146,74,6),...blue(118,78,5.5),
+     ...[leaf(106,48,-60,13,'#5f9a4a'),leaf(106,48,-120,11,'#73ad5c')].map(q=>({...q,o:0})),
+     ...blue(36,126,7),...blue(64,146,6.5),...blue(78,150,6.5),...blue(150,146,6.5),...rasp(168,128,9));
+   return out.map((q,i)=>i>=n0?{...q,sd:1}:q)}},
+ pasta:{n:'Pasta',food:1,p:()=>[...bowl(100,92,72,58,'#f3ede2','#9db3cc'),E(100,92,64,13,'#f7f1e6'),E(100,88,52,14,'#efd28c'),
+   L('M58 90 q12 -12 24 0 t24 0 t24 0','#d9b25c',2),L('M64 84 q10 -10 20 0 t20 0 t20 0','#d9b25c',2),L('M70 95 q10 -6 20 0 t20 0 t20 0','#d9b25c',2),
+   E(100,80,26,10,'#cf553f'),C(92,78,3,'#b8402f',0),C(108,82,3,'#b8402f',0),
+   leaf(104,72,-38,26,'#6f9a5a'),leaf(96,72,-150,22,'#7fa86a'),...sprinkle(3,8,78,82,44,10,(x,y)=>C(x,y,1.6,'#fff7dc',0))]},
+ wok:{n:'Stir-fry',food:1,p:()=>[shadow(95,150,80,10),R(150,76,48,9,4,'#9a6a43','rotate(-10 150 80)'),P('M20 82 Q30 146 95 146 Q160 146 170 82Z','#625c56'),E(95,82,75,14,'#4f4a45'),E(95,82,68,11,'#a88b5e'),
