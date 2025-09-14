@@ -132,3 +132,12 @@ const ART={
    for(let k=-1;k<=1;k++){const y=106+k*10,w=66*Math.sqrt(Math.max(0,1-(k*10/19)**2));s.push(L(`M${100-w} ${y} L${100+w} ${y}`,'#e2b46c',6))}return[shadow(100,128,90,10),...s]}},
  tea:{n:'Tea',food:1,p:()=>[E(100,140,72,14,'#efe8dc'),E(100,138,40,7,'#e4dccd',0),L('M148 92 q24 0 20 20 q-4 16 -24 12','#e3d9c8',7),P('M50 80 Q54 136 100 136 Q146 136 150 80Z','#f5efe4'),
    E(100,80,50,11,'#ece3d5'),E(100,81,44,8,'#b7804a'),...[[76,104],[100,112],[124,104]].flatMap(([x,y])=>flower(x,y,4,'#e7a6a8')),C(160,140,12,'#f3d65a'),C(160,140,9,'#fbf0b0',0),steam(86,60),steam(110,56)]},
+ croissant:{n:'Croissant',food:1,p:()=>{const o=[shadow(100,138,86,9)];
+   /* crescent of rolled pastry: overlapping layers, outer ones first so the fat middle sits on top */
+   o.push(P('M58 122 Q30 136 20 124 Q30 112 60 110Z','#cf8538'),P('M142 122 Q170 136 180 124 Q170 112 140 110Z','#cf8538'));
+   for(const i of[-2,2,-1,1,0]){const a=i*34,r=a*Math.PI/180,cx=+(100+46*Math.sin(r)).toFixed(1),cy=+(142-46*Math.cos(r)+Math.abs(i)*6).toFixed(1),rx=23-Math.abs(i)*4,ry=32-Math.abs(i)*5;
+     o.push(E(cx,cy,rx,ry,['#eab062','#dd9b4b','#d08b3f'][Math.abs(i)],1,`rotate(${a} ${cx} ${cy})`),
+       E(+(cx-rx*.2).toFixed(1),+(cy-ry*.3).toFixed(1),rx*.5,ry*.38,'rgba(255,228,175,.55)',0,`rotate(${a} ${cx} ${cy})`),
+       {...L(`M${cx-rx*.8} ${cy+ry*.1} Q${cx} ${cy+ry*.45} ${cx+rx*.8} ${cy+ry*.1}`,'rgba(160,90,30,.45)',1.4),a:`d="M${(cx-rx*.8).toFixed(1)} ${(cy+ry*.1).toFixed(1)} Q${cx} ${(cy+ry*.45).toFixed(1)} ${(cx+rx*.8).toFixed(1)} ${(cy+ry*.1).toFixed(1)}" transform="rotate(${a} ${cx} ${cy})"`})}
+   o.push(...sprinkle(19,10,64,84,72,30,(x,y)=>C(+x.toFixed(1),+y.toFixed(1),1,'rgba(255,240,210,.7)',0)));return o}},
+ dish:{n:'Covered dish',food:1,p:()=>[shadow(100,144,90,10),E(100,134,88,14,'#e9e2d6'),P('M28 132 Q28 54 100 54 Q172 54 172 132Z','#d6dcdc'),P('M48 120 Q50 80 84 66 Q62 88 60 122Z','rgba(255,255,255,.65)',0),C(100,48,8,'#bcc4c4'),...flower(150,140,6,'#e7a6a8')]},
