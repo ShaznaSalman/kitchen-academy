@@ -456,3 +456,9 @@ const ART={
  tilestar:{n:'Tile star',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D('M30 30 L90 30 L90 90 L30 90Z',2.6),D('M60 18 L102 60 L60 102 L18 60Z',2.6),D('M48 60 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0',2.4,'currentColor',.3)]},
  vine:{n:'Leafy vine',vb:'0 0 180 60',stamp:1,doodle:1,p:()=>[D('M6 40 Q30 14 54 34 T102 34 T150 30 T176 22',2.6),
    ...[[28,24,-60],[54,34,40],[78,40,-120],[102,34,-50],[128,28,30],[152,30,-70]].map(([x,y,r])=>({...D('M0 0 Q8 -9 16 0 Q8 9 0 0Z',2,'currentColor',.25),a:`d="M0 0 Q8 -9 16 0 Q8 9 0 0Z" transform="translate(${x} ${y}) rotate(${r})"`}))]},
+ tinyflowers:{n:'Tiny flowers',vb:'0 0 140 70',stamp:1,doodle:1,p:()=>[...[[28,30,14],[72,42,11],[112,26,13]].flatMap(([x,y,r])=>[
+   ...Array.from({length:5},(_,i)=>{const[a,b]=pt(x,y,i*72-90,r*.6);return D(`M${a} ${b} m-${r*.4} 0 a${r*.4} ${r*.4} 0 1 0 ${r*.8} 0 a${r*.4} ${r*.4} 0 1 0 -${r*.8} 0`,2.2)}),D(`M${x} ${y} l.1 0`,5)])]},
+ chefhat:{n:'Chef hat',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D('M34 70 C14 64 16 36 38 38 C40 16 72 12 78 32 C100 24 112 54 88 70Z',3,'currentColor',.12),D('M34 70 L36 98 L86 98 L88 70',3),D('M36 86 L86 86',2)]},
+ forkknife:{n:'Fork & knife',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D('M34 14 L34 40 Q34 50 42 52 L42 108 M42 14 L42 40 M50 14 L50 40 Q50 50 42 52',2.8),D('M80 14 C94 26 96 52 84 62 L84 108 M80 14 L80 62',2.8)]},
+ steamy:{n:'Steam swirls',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D('M38 104 C26 84 50 74 38 54 C28 38 44 28 40 14',3),D('M60 104 C48 84 72 74 60 54 C50 38 66 28 62 14',3),D('M82 104 C70 84 94 74 82 54 C72 38 88 28 84 14',3)]},
+ burst:{n:'Starburst badge',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D(starD(60,60,52,42,16),2.6,'currentColor',.12),D('M60 60 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0',1.8)]},
