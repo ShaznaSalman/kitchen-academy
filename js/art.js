@@ -468,3 +468,11 @@ const ART={
  swoosh:{n:'Underline swoosh',vb:'0 0 180 50',stamp:1,doodle:1,p:()=>[D('M8 34 C60 20 120 18 172 26',3.4),D('M30 42 C80 32 120 32 150 36',2)]},
  dottrail:{n:'Dotted trail',vb:'0 0 180 80',stamp:1,doodle:1,p:()=>[{...D('',2.8),a:'d="M10 64 C40 20 80 70 110 40 C130 20 150 26 158 30" stroke-dasharray="1 9"'},D(heartD(166,30,9),2.4,'currentColor',.4)]},
  crown:{n:'Crown',vb:'0 0 120 100',stamp:1,doodle:1,p:()=>[D('M18 80 L14 30 L38 54 L60 20 L82 54 L106 30 L102 80Z',3,'currentColor',.15),D('M18 88 L102 88',3),D('M60 20 l.1 0 M14 30 l.1 0 M106 30 l.1 0',7)]},
+ /* more words */
+ fresh:{n:'“Fresh!”',vb:'0 0 140 60',stamp:1,p:()=>[TL(96,64,42,'FRESH!',32,'currentColor','rotate(-6 64 38)','Amatic SC'),D('M110 20 l8 -6 M114 30 l10 -2 M112 40 l10 4',2.2)]},
+ letseat:{n:'“Let’s eat!”',vb:'0 0 160 70',stamp:1,p:()=>[TL(124,76,46,'let’s eat!',34,'currentColor','rotate(-5 76 40)','Caveat Brush'),D('M8 28 q6 -8 0 -16 M150 52 q6 -8 0 -16',2)]},
+ spiceitup:{n:'“Spice it up”',vb:'0 0 180 60',stamp:1,p:()=>[TL(150,86,40,'spice it up!',32,'currentColor','rotate(-4 86 36)','Caveat Brush'),{...chiliP(160,40,-40,'#d9473f',.55)}]},
+ chaitime:{n:'“Chai time”',vb:'0 0 170 60',stamp:1,p:()=>[TL(120,80,40,'chai time',34,'currentColor','rotate(-4 80 36)','Dancing Script'),D('M146 34 q4 -8 0 -14 M154 34 q4 -8 0 -14',2)]},
+ sahtein:{n:'“Sahtein!” (bon appétit)',vb:'0 0 160 60',stamp:1,p:()=>[TL(120,80,40,'sahtein!',34,'currentColor','rotate(-5 80 36)','Caveat Brush'),D(heartD(150,22,7),2)]},
+ ayubowan:{n:'“Ayubowan” (welcome)',vb:'0 0 180 60',stamp:1,p:()=>[TL(140,90,40,'ayubowan ♡',32,'currentColor','rotate(-3 90 36)','Dancing Script')]},
+ streetfood:{n:'“Street food”',vb:'0 0 170 70',stamp:1,p:()=>[D('M10 14 L160 10 L156 58 L14 60Z',2.4,'currentColor',.1),TL(128,85,44,'STREET FOOD',26,'currentColor','rotate(-2 85 40)','Amatic SC')]},
