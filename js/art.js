@@ -476,3 +476,9 @@ const ART={
  sahtein:{n:'“Sahtein!” (bon appétit)',vb:'0 0 160 60',stamp:1,p:()=>[TL(120,80,40,'sahtein!',34,'currentColor','rotate(-5 80 36)','Caveat Brush'),D(heartD(150,22,7),2)]},
  ayubowan:{n:'“Ayubowan” (welcome)',vb:'0 0 180 60',stamp:1,p:()=>[TL(140,90,40,'ayubowan ♡',32,'currentColor','rotate(-3 90 36)','Dancing Script')]},
  streetfood:{n:'“Street food”',vb:'0 0 170 70',stamp:1,p:()=>[D('M10 14 L160 10 L156 58 L14 60Z',2.4,'currentColor',.1),TL(128,85,44,'STREET FOOD',26,'currentColor','rotate(-2 85 40)','Amatic SC')]},
+ comfort:{n:'“Comfort food”',vb:'0 0 180 60',stamp:1,p:()=>[TL(150,90,40,'comfort food',32,'currentColor','rotate(-3 90 36)','Caveat Brush'),D('M20 50 Q90 58 160 48',2)]},
+ yumyum:{n:'“Yum yum”',vb:'0 0 150 70',stamp:1,p:()=>[TL(112,75,46,'yum yum',36,'currentColor','rotate(-6 75 40)','Shadows Into Light'),D(sparkD(138,18,8),2.2)]},
+ /* text stamps (use the page's accent colour) */
+ enjoy:{n:'“Enjoy!” stamp',vb:'0 0 140 90',stamp:1,p:()=>[L('M10 45 a60 34 0 1 0 120 0 a60 34 0 1 0 -120 0','currentColor',2.2),L('M18 45 a52 27 0 1 0 104 0 a52 27 0 1 0 -104 0','currentColor',1),T(68,54,'Enjoy!',30,'currentColor','rotate(-6 70 50)'),T(112,40,'♡',16,'currentColor')]},
+ yum:{n:'“Yum!” stamp',vb:'0 0 120 90',stamp:1,p:()=>[L('M60 8 L72 24 L92 18 L90 38 L110 46 L92 58 L96 78 L74 72 L60 86 L48 72 L26 78 L30 58 L10 46 L30 38 L28 18 L48 24Z','currentColor',2),T(60,56,'Yum!',26,'currentColor','rotate(-8 60 50)')]},
+ favourite:{n:'“Family favourite” ribbon',vb:'0 0 170 60',stamp:1,p:()=>[P('M10 14 L160 14 L150 32 L160 50 L10 50 L20 32Z','currentColor',0),T(85,40,'family favourite',22,'#fffaf0')]},
