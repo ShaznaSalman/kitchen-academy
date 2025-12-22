@@ -482,3 +482,10 @@ const ART={
  enjoy:{n:'“Enjoy!” stamp',vb:'0 0 140 90',stamp:1,p:()=>[L('M10 45 a60 34 0 1 0 120 0 a60 34 0 1 0 -120 0','currentColor',2.2),L('M18 45 a52 27 0 1 0 104 0 a52 27 0 1 0 -104 0','currentColor',1),T(68,54,'Enjoy!',30,'currentColor','rotate(-6 70 50)'),T(112,40,'♡',16,'currentColor')]},
  yum:{n:'“Yum!” stamp',vb:'0 0 120 90',stamp:1,p:()=>[L('M60 8 L72 24 L92 18 L90 38 L110 46 L92 58 L96 78 L74 72 L60 86 L48 72 L26 78 L30 58 L10 46 L30 38 L28 18 L48 24Z','currentColor',2),T(60,56,'Yum!',26,'currentColor','rotate(-8 60 50)')]},
  favourite:{n:'“Family favourite” ribbon',vb:'0 0 170 60',stamp:1,p:()=>[P('M10 14 L160 14 L150 32 L160 50 L10 50 L20 32Z','currentColor',0),T(85,40,'family favourite',22,'#fffaf0')]},
+ love:{n:'“Made with love”',vb:'0 0 170 60',stamp:1,p:()=>[T(80,40,'made with love',26,'currentColor','rotate(-4 80 36)'),T(150,32,'♡',22,'currentColor')]},
+ bonappetit:{n:'“Bon appétit”',vb:'0 0 170 60',stamp:1,p:()=>[T(85,40,'bon appétit',30,'currentColor','rotate(-4 85 36)','Dancing Script'),L('M30 50 Q85 60 140 48','currentColor',1.6)]},
+ /* doodles & words (pen colour follows the sticker colour) */
+ dheart:{n:'Heart doodle',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D(heartD(60,60,44),3.4),D(heartD(61,59,36),1.6),D('M30 46 q-4 8 0 16',2)]},
+ dhearts:{n:'Little hearts',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D(heartD(40,52,20),2.6,'currentColor',.25),D(heartD(82,40,13),2.4),D(heartD(78,86,16),2.6,'currentColor',.5),D('M18 92 l6 0 M21 89 l0 6 M100 70 l6 0 M103 67 l0 6',2)]},
+ sparkle:{n:'Sparkles',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D(sparkD(48,58,30),3),D(sparkD(90,32,14),2.6),D(sparkD(88,90,10),2.4),D('M20 24 l0 10 M15 29 l10 0',2.2)]},
+ swirl:{n:'Swirl',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[D('M60 60 m-3 0 a3 3 0 1 1 6 0 a8 8 0 1 1 -16 0 a14 14 0 1 1 28 0 a20 20 0 1 1 -40 0 a26 26 0 1 1 52 0 a32 32 0 0 1 -30 32',3)]},
