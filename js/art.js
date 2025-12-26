@@ -506,3 +506,12 @@ const ART={
  trythis:{n:'“Try this!”',vb:'0 0 160 80',stamp:1,p:()=>[TL(112,66,40,'try this!',32,'currentColor','rotate(-8 72 36)','Caveat Brush'),D('M108 50 C120 62 132 66 148 62 M138 54 L149 62 L139 71',2.6)]},
  sweet:{n:'“Sweet treats”',vb:'0 0 180 60',stamp:1,p:()=>[TL(146,86,42,'sweet treats',30,'currentColor','rotate(-3 90 38)','Parisienne'),D(heartD(166,20,7),2)]},
  sunday:{n:'“Sunday baking”',vb:'0 0 180 70',stamp:1,p:()=>[TL(76,90,30,'SUNDAY',24,'currentColor','rotate(-4 90 26)','Amatic SC'),TL(84,92,60,'baking',30,'currentColor','rotate(-4 92 56)','Dancing Script'),D('M38 26 l20 -1 M122 21 l20 -1',2)]},
+ season:{n:'“Season to taste”',vb:'0 0 190 50',stamp:1,p:()=>[TL(172,95,34,'season to taste ~',26,'currentColor','rotate(-2 95 30)','Kalam')]},
+ yummy:{n:'“Yummy”',vb:'0 0 150 70',stamp:1,p:()=>[D('M14 36 C14 14 136 10 138 34 C140 58 18 62 14 36Z',2.4),TL(92,76,46,'yummy',32,'currentColor','rotate(-5 76 40)','Caveat Brush')]},
+ /* ---------- more food from around the world ---------- */
+ sushi:{n:'Sushi',food:1,p:()=>[shadow(100,140,86,8),R(20,112,160,22,6,'#c99a62'),L('M28 123 h144','#b0824e',1.4),
+   ...[44,84].flatMap(x=>[R(x-19,72,38,42,9,'#2f3d33'),E(x,74,19,8,'#fbf8f0'),E(x,74,8.5,4,'#ef7f5a'),C(x+5,72.5,2.6,'#8fc05a',0),C(x-5,75,2.2,'#f2c46b',0)]),
+   E(140,104,26,10,'#fbf8f0'),P('M112 100 Q116 84 140 84 Q166 86 168 100 Q140 107 112 100Z','#f08a5f'),L('M124 90 q6 4 4 10 M136 87 q6 5 4 12 M150 88 q5 5 3 11','#fbd0b8',2),R(134,96,12,12,2,'#2f3d33'),
+   E(40,124,9,4,'#f6b8b0',0),E(50,126,8,3.5,'#f3a8a0',0),L('M108 54 L190 90 M114 48 L194 82','#b0824e',3.2)]},
+ padthai:{n:'Pad Thai',food:1,p:()=>[...plate(100,118,88,30),P('M40 112 Q46 70 100 66 Q156 70 160 112 Q100 128 40 112Z','#e7b25e'),
+   ...Array.from({length:7},(_,i)=>L(`M${48+i*2} ${108-i*5.5} q12 -8 24 0 t24 0 t24 0 t24 0`,'#f3cf84',2.6)),
