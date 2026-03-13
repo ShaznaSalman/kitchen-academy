@@ -632,3 +632,12 @@ const STICKER_GROUPS=[
  ['festive','❄ Festive',['holly','mistletoe','snowflake','snowflakes','goldsparkle','sparkle','gift','gingerbread','redlantern','dumplings','oillamp','kolam','pongalpot','sugarcane','easteregg','lantern','lotus','rangoli','moon','stars','crown']],
  ['herb','🌿 Herbs & flowers',['rosemary','thyme','basil','mint','cilantro','curryleaves','lavender','olive','bay','fern','leaves','wheat','flowers','daisy','tulip']],
  ['spice','🌶 Spices',['masaladabba','cardamom','cloves','turmeric','peppercorns','chilipowder','cumin','saffron','ginger','nutmeg','cinnamon','staranise','chili','garlic','mortar','spicejars']],
+ ['veg','🥕 Veg',['tomato','eggplant','onion','bellpepper','carrot','corn','broccoli','peas','potato','cucumber','cabbage','beetroot','okra','pumpkin','avocado','radish','leek']],
+ ['mush','🍄 Mushrooms',['mushrooms','toadstool','mushroom','shiitake','enoki','oyster','chanterelle','morel','basket']],
+ ['fruit','🍓 Fruit',['strawberry','cherries','blueberries','lemon','lime','orangeslice','apple','pear','peach','mango','banana','pomegranate','coconut','fig','watermelon','honey','grapes','kiwi','pineapple','lemonslice']],
+ ['kitchen','🥄 Kitchen',['whisk','spoon','rollingpin','flour','milk','eggs','butter','teapot','mug','jar','mitt','fryingpan','kettle','eggtimer','apron']],
+ ['words','✎ Words',['homemade','sogood','yummy','yumyum','xoxo','family','trythis','fresh','letseat','spiceitup','chaitime','sahtein','ayubowan','streetfood','comfort','sweet','sunday','season','enjoy','yum','favourite','love','bonappetit']],
+ ['food','🍰 Food drawings',FOOD_ART],
+ ['emoji','😊 Emoji',[]],
+ ['mine','⬆ Your own',[]]];
+const EMOJI='🍓 🍒 🍋 🍑 🍎 🍐 🥑 🥕 🌽 🍄 🌶️ 🧄 🧅 🍅 🥐 🍞 🥞 🧇 🧁 🍰 🎂 🍪 🍩 🍫 🍯 🥛 ☕ 🍵 🧋 🍝 🍜 🍲 🥗 🍕 🥧 🍳 🧀 🥚 🧈 🌿 🌱 🍃 🌸 🌼 🌷 🌻 💐 ♥️ 💕 💗 💛 💚 🤍 ✨ ⭐ 🌟 🌈 ☀️ 🌙 🎀 🦋 🐝 🐞 🐰 🐻 🐱 🐥 😋 🥰 😍 😊 🤤 👩‍🍳 🧑‍🍳 🍽️ 🥄 🔥 💯 ✅ 📌'.split(' ');
