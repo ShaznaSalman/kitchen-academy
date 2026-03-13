@@ -623,3 +623,12 @@ const ART={
    E(84,74,22,28,'#bfe0d4'),L('M63 68 Q84 74 105 68','#5fa08a',3),L('M63 82 Q84 88 105 82','#f2c46b',3),C(84,56,3,'#fff',0),L('M10 104 l4 -10 l4 10 l4 -8 l4 8 M92 104 l4 -9 l4 9 l4 -7 l4 7','#8fae7a',2)]},
  kolam:{n:'Kolam',vb:'0 0 120 120',stamp:1,doodle:1,p:()=>[...[0,90,180,270].map(r=>{const d='M60 60 C50 56 22 50 22 34 C22 25 25 22 34 22 C50 22 56 50 60 60';return{...D(d,2.4),a:`d="${d}" transform="rotate(${r} 60 60)"`}}),
    ...[[60,30],[90,60],[60,90],[30,60]].map(([x,y])=>D(`M${x-8} ${y} a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0`,2.2)),D('M60 46 L74 60 L60 74 L46 60Z',2.2),
+   ...[[34,34],[86,34],[86,86],[34,86],[60,30],[90,60],[60,90],[30,60],[60,60]].map(([x,y])=>D(`M${x} ${y} l.1 0`,5.5))]},
+};
+const FOOD_ART=Object.keys(ART).filter(k=>ART[k].food);
+const STICKERS=Object.keys(ART).filter(k=>!ART[k].food);
+const STICKER_GROUPS=[
+ ['doodle','♡ Doodles',['dheart','dhearts','heart','sparkle','stars','star','swirl','arrow','squiggle','circled','sun','cloud','bow','smiley','ddaisy','tinyflowers','rainbow','moon','bee','butterfly','sakura','ladybug','envelope','musicnote','vine','paisley','rangoli','lotus','lantern','tilestar','chefhat','forkknife','steamy','burst','banner','bubble','checkmark','swoosh','dottrail','crown']],
+ ['festive','❄ Festive',['holly','mistletoe','snowflake','snowflakes','goldsparkle','sparkle','gift','gingerbread','redlantern','dumplings','oillamp','kolam','pongalpot','sugarcane','easteregg','lantern','lotus','rangoli','moon','stars','crown']],
+ ['herb','🌿 Herbs & flowers',['rosemary','thyme','basil','mint','cilantro','curryleaves','lavender','olive','bay','fern','leaves','wheat','flowers','daisy','tulip']],
+ ['spice','🌶 Spices',['masaladabba','cardamom','cloves','turmeric','peppercorns','chilipowder','cumin','saffron','ginger','nutmeg','cinnamon','staranise','chili','garlic','mortar','spicejars']],
