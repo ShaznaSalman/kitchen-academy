@@ -641,3 +641,13 @@ const STICKER_GROUPS=[
  ['emoji','😊 Emoji',[]],
  ['mine','⬆ Your own',[]]];
 const EMOJI='🍓 🍒 🍋 🍑 🍎 🍐 🥑 🥕 🌽 🍄 🌶️ 🧄 🧅 🍅 🥐 🍞 🥞 🧇 🧁 🍰 🎂 🍪 🍩 🍫 🍯 🥛 ☕ 🍵 🧋 🍝 🍜 🍲 🥗 🍕 🥧 🍳 🧀 🥚 🧈 🌿 🌱 🍃 🌸 🌼 🌷 🌻 💐 ♥️ 💕 💗 💛 💚 🤍 ✨ ⭐ 🌟 🌈 ☀️ 🌙 🎀 🦋 🐝 🐞 🐰 🐻 🐱 🐥 😋 🥰 😍 😊 🤤 👩‍🍳 🧑‍🍳 🍽️ 🥄 🔥 💯 ✅ 📌'.split(' ');
+
+const artCache={};
+/* a darker shade of a colour, for painted outlines */
+function shade(c,k=.62){let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c),r,g,b,a=1;
+  if(m){let h=m[1];if(h.length===3)h=[...h].map(x=>x+x).join('');[r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+  else if((m=/rgba?\(([^)]+)\)/.exec(c))){[r,g,b,a=1]=m[1].split(',').map(Number)}else return INK;
+  const d=(v,t)=>Math.round(v*k+t*(1-k)*.55);return`rgba(${d(r,91)},${d(g,58)},${d(b,36)},${Math.min(1,a+.25)})`}
+const ART_STYLES=[['painted','Painted'],['watercolour','Watercolour'],['pencil','Coloured pencil'],['bold','Bold doodle'],['line','Line art'],['blueink','Ink doodle'],['gouache','Gouache'],['block','Two-tone print'],['kawaii','Kawaii'],['crayon','Crayon scribble'],['pixel','Pixel art'],['stitch','Cross-stitch'],['beads','Bead art']];
+const artStyle=()=>{const v=typeof S!=='undefined'&&S.settings&&S.settings.artStyle;return ART_STYLES.some(x=>x[0]===v)?v:'painted'};
+function rgbOf(c){let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);if(m){let h=m[1];if(h.length===3)h=[...h].map(x=>x+x).join('');return[...[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),1]}
