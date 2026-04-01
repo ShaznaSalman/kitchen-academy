@@ -661,3 +661,14 @@ const hexOf=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v.toLowerCase():null;
 const curInk=()=>hexOf(typeof S!=='undefined'&&S.settings&&S.settings.inkc)||BLUE;
 const DUO_DEF='#e5582d:#2a2421';
 const DUOS=[['#e5582d:#2a2421','Tomato & ink'],['#2f6fb5:#1f2a44','Blue print'],['#2e8b6a:#21332c','Forest'],['#d94f8a:#3b2540','Berry'],['#e0a526:#4a2f1d','Mustard'],['#7a5bc4:#2a2240','Violet'],['#d23b3b:#1f3a5f','Red & navy'],['#3aa6a0:#5b2a1e','Teal & rust']];
+const duoOf=v=>{const m=/^(#[0-9a-f]{6}):(#[0-9a-f]{6})$/i.exec(v||'');return m?m[1].toLowerCase()+':'+m[2].toLowerCase():null};
+const curDuo=()=>duoOf(typeof S!=='undefined'&&S.settings&&S.settings.duo)||DUO_DEF;
+function blockColour(c,duo){const v=rgbOf(c);if(!v)return c;const[r,g,b,a]=v,mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,s=mx===mn?0:(mx-mn)/(1-Math.abs(2*l-1));
+  let h=0;if(mx!==mn){const R=r/255,G=g/255,B=b/255,d=mx-mn;h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h=(h*60+360)%360}
+  const[ta,tb]=(duo||DUO_DEF).split(':').map(x=>rgbOf(x).slice(0,3));
+  const out=l>.8?[248,238,220]:(s>.35&&(h<55||h>320)&&l>.28)?ta:tb;return a<1?`rgba(${out},${a})`:`rgb(${out})`}
+function styledArt(A,mode,key,duo){const PEN=mode==='blueink'?hexOf(duo)||BLUE:BLUE;const tb=(duo||DUO_DEF).split(':')[1];let body='',pen='',txt='',ol='';const sw=A.vb?1.15:1.45;
+  for(const p of A.p()){
+    if(p.txt){txt+=`<text ${p.a} fill="${mode==='blueink'?PEN:mode==='block'?blockColour(p.fill,duo):p.fill}">${p.txt}</text>`;continue}
+    if(p.dl){pen+=`<${p.t} ${p.a} stroke-width="${p.w}"${p.f?` fill="${p.f}" fill-opacity="${p.fo??.3}"`:''}/>`;continue}
+    if(p.f&&p.f!=='none'){const f=p.f,edge=p.o!==0&&!p.h,t=`<${p.t} ${p.a}`;
