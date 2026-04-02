@@ -680,3 +680,11 @@ function styledArt(A,mode,key,duo){const PEN=mode==='blueink'?hexOf(duo)||BLUE:B
       else if(mode==='flat')body+=`${t} fill="${f}"${edge?` stroke="${shade(f)}" stroke-width="${f1(sw*1.6)}" stroke-linejoin="round"`:''}/>`;
       else if(mode==='kawaii'){const c=pastel(f);body+=p.h?`${t} fill="${c}"/>`:`${t} fill="${c}"${edge?` stroke="#6b4a3a" stroke-width="${f1(sw*1.7)}" stroke-linejoin="round"`:''}/>`}
       else if(mode==='crayon'){if(p.h)body+=`${t} fill="${f}" fill-opacity=".45"/>`;else{body+=`${t} fill="${f}" fill-opacity=".2"/>${t} fill="url(#${hatchId(f)})"${edge?` stroke="${shade(f,.62)}" stroke-width="${f1(sw*1.15)}" stroke-linejoin="round"`:''}/>`;
+        if(edge)ol+=`${t} fill="none" stroke="${shade(f,.5)}" stroke-width="${f1(sw*.6)}"/>`}}
+      else if(mode==='blueink'){if(p.h)continue;const l=lumOf(f);
+        if(l<.3)body+=`${t} fill="${PEN}"${edge?` stroke="${PEN}" stroke-width="${f1(sw*1.1)}" stroke-linejoin="round"`:''}/>`;
+        else{body+=`${t} fill="#fffef9"${edge?` stroke="${PEN}" stroke-width="${f1(sw*1.2)}" stroke-linejoin="round"`:''}/>`;
+          if(l<.62)body+=`${t} fill="url(#${blueHatch(PEN)})" opacity="${l<.45?.9:.5}"/>`;
+          if(edge)ol+=`${t} fill="none" stroke="${PEN}" stroke-width="${f1(sw*.45)}"/>`}}
+      else if(mode==='block'){const c=blockColour(f,duo);body+=`${t} fill="${c}"${edge&&lumOf(c)>.8?` stroke="${tb}" stroke-width="${sw}"`:''}/>`}}
+    if(p.s)body+=`<${p.t} ${p.a} fill="none" stroke="${mode==='blueink'?PEN:mode==='block'?blockColour(p.s,duo):mode==='kawaii'?pastel(p.s,.2):p.s}" stroke-width="${mode==='line'?f1(p.w*.8):mode==='bold'||mode==='kawaii'?f1(p.w*1.2):mode==='flat'?f1(p.w*1.4):p.w}" stroke-linecap="round" stroke-linejoin="round"/>`}
