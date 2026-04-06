@@ -688,3 +688,14 @@ function styledArt(A,mode,key,duo){const PEN=mode==='blueink'?hexOf(duo)||BLUE:B
           if(edge)ol+=`${t} fill="none" stroke="${PEN}" stroke-width="${f1(sw*.45)}"/>`}}
       else if(mode==='block'){const c=blockColour(f,duo);body+=`${t} fill="${c}"${edge&&lumOf(c)>.8?` stroke="${tb}" stroke-width="${sw}"`:''}/>`}}
     if(p.s)body+=`<${p.t} ${p.a} fill="none" stroke="${mode==='blueink'?PEN:mode==='block'?blockColour(p.s,duo):mode==='kawaii'?pastel(p.s,.2):p.s}" stroke-width="${mode==='line'?f1(p.w*.8):mode==='bold'||mode==='kawaii'?f1(p.w*1.2):mode==='flat'?f1(p.w*1.4):p.w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+  const g=s=>A.tr?`<g transform="${A.tr}">${s}</g>`:s,filt={gouache:'gouache',pencil:'pencil',crayon:'pencil'}[mode]||'ink',F=mode==='flat'?'':` filter="url(#${filt})"`;
+  const face=mode==='kawaii'&&!txt?faceSVG(faceOf(key,A)):'';
+  return`viewBox="${A.vb||'0 0 200 170'}">${g(`<g${F}>${body}</g>`+(ol?`<g transform="translate(1.4 -1.1)" opacity=".5" filter="url(#ink)">${ol}</g>`:'')+(pen?`<g${mode==='flat'?'':' filter="url(#ink)"'} fill="none" stroke="${mode==='flat'?'#5b4636':mode==='blueink'?PEN:'currentColor'}" stroke-linecap="round" stroke-linejoin="round">${pen}</g>`:'')+txt)}${face}</svg>`}
+
+/* ---------- kawaii: pastel colours + a little face on the main shape ---------- */
+function pastel(c,k=.32){const v=rgbOf(c);if(!v)return c;const o=v.slice(0,3).map(x=>Math.round(x+(255-x)*k));return v[3]<1?`rgba(${o},${v[3]})`:`rgb(${o})`}
+const faceCache={};
+function faceOf(key,A){if(key&&key in faceCache)return faceCache[key];let r=null;
+  if(A.face!==undefined)r=A.face||null;
+  else if(!A.stamp&&typeof document!=='undefined'&&typeof document.getElementById==='function'){try{
+    let m=document.getElementById('artMeasure');if(!m){document.body.insertAdjacentHTML('beforeend','<svg id="artMeasure" width="1000" height="1000" style="position:absolute;left:-5000px;top:0;visibility:hidden" aria-hidden="true"></svg>');m=document.getElementById('artMeasure')}
