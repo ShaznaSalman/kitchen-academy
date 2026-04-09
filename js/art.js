@@ -699,3 +699,13 @@ function faceOf(key,A){if(key&&key in faceCache)return faceCache[key];let r=null
   if(A.face!==undefined)r=A.face||null;
   else if(!A.stamp&&typeof document!=='undefined'&&typeof document.getElementById==='function'){try{
     let m=document.getElementById('artMeasure');if(!m){document.body.insertAdjacentHTML('beforeend','<svg id="artMeasure" width="1000" height="1000" style="position:absolute;left:-5000px;top:0;visibility:hidden" aria-hidden="true"></svg>');m=document.getElementById('artMeasure')}
+    const parts=A.p().filter(p=>p.f&&p.f!=='none'&&!p.h&&!p.dl&&!p.txt),[,,vw,vh]=(A.vb||'0 0 200 170').split(/\s+/).map(Number);
+    m.innerHTML=`<g${A.tr?` transform="${A.tr}"`:''}>`+parts.map(p=>`<${p.t} ${p.a} fill="#000"/>`).join('')+'</g>';
+    const o=m.getBoundingClientRect();let bs=0;
+    [...m.firstChild.children].forEach((el,i)=>{const pp=parts[i],c=rgbOf(pp.f);if(!c||c[3]<.6)return;const b=el.getBoundingClientRect(),w=b.width,h=b.height;
+      if(w<vw*.16||h<vh*.13)return;const ar=w/h,sc=w*h*(ar>3.4||ar<.3?.3:1)*(lumOf(pp.f)>.9?.45:1)*(1+.7*i/parts.length);
+      if(sc>bs){bs=sc;const fs=Math.min(w*.62,h*.95,vw*.38);r=[f1(b.left-o.left+w/2),f1(b.top-o.top+h*.55),f1(fs)]}});
+    m.innerHTML=''}catch(e){r=null}}
+  if(key)faceCache[key]=r;return r}
+function faceSVG(F){if(!F)return'';const[x,y,s]=F,q=n=>f1(n*s);
+  return`<g class="kface"><ellipse cx="${f1(x-s*.3)}" cy="${f1(y+s*.2)}" rx="${q(.14)}" ry="${q(.08)}" fill="#ff8fa3" opacity=".55"/><ellipse cx="${f1(x+s*.3)}" cy="${f1(y+s*.2)}" rx="${q(.14)}" ry="${q(.08)}" fill="#ff8fa3" opacity=".55"/>`+
