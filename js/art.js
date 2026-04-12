@@ -709,3 +709,12 @@ function faceOf(key,A){if(key&&key in faceCache)return faceCache[key];let r=null
   if(key)faceCache[key]=r;return r}
 function faceSVG(F){if(!F)return'';const[x,y,s]=F,q=n=>f1(n*s);
   return`<g class="kface"><ellipse cx="${f1(x-s*.3)}" cy="${f1(y+s*.2)}" rx="${q(.14)}" ry="${q(.08)}" fill="#ff8fa3" opacity=".55"/><ellipse cx="${f1(x+s*.3)}" cy="${f1(y+s*.2)}" rx="${q(.14)}" ry="${q(.08)}" fill="#ff8fa3" opacity=".55"/>`+
+    `<ellipse cx="${f1(x-s*.2)}" cy="${f1(y)}" rx="${q(.07)}" ry="${q(.095)}" fill="#3b2a24"/><ellipse cx="${f1(x+s*.2)}" cy="${f1(y)}" rx="${q(.07)}" ry="${q(.095)}" fill="#3b2a24"/>`+
+    `<circle cx="${f1(x-s*.22)}" cy="${f1(y-s*.035)}" r="${q(.028)}" fill="#fff"/><circle cx="${f1(x+s*.18)}" cy="${f1(y-s*.035)}" r="${q(.028)}" fill="#fff"/>`+
+    `<path d="M${f1(x-s*.08)} ${f1(y+s*.11)} q${q(.04)} ${q(.07)} ${q(.08)} 0 q${q(.04)} ${q(.07)} ${q(.08)} 0" fill="none" stroke="#3b2a24" stroke-width="${q(.035)}" stroke-linecap="round"/></g>`}
+
+/* ---------- crayon: one hatching pattern per colour, kept in the shared <defs> ---------- */
+const hatchMade={};
+/* fine pen hatching for the blue ink doodle style */
+function blueHatch(c=BLUE){const id='bluehz'+c.slice(1);if(!hatchMade[id]&&typeof document!=='undefined'&&typeof document.getElementById==='function'){const d=document.getElementById('artDefs');
+    if(d){hatchMade[id]=1;d.insertAdjacentHTML('beforeend',`<pattern id="${id}" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M-1 2.1h7" stroke="${c}" stroke-width=".75" stroke-linecap="round"/></pattern>`)}}
