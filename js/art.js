@@ -718,3 +718,14 @@ const hatchMade={};
 /* fine pen hatching for the blue ink doodle style */
 function blueHatch(c=BLUE){const id='bluehz'+c.slice(1);if(!hatchMade[id]&&typeof document!=='undefined'&&typeof document.getElementById==='function'){const d=document.getElementById('artDefs');
     if(d){hatchMade[id]=1;d.insertAdjacentHTML('beforeend',`<pattern id="${id}" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M-1 2.1h7" stroke="${c}" stroke-width=".75" stroke-linecap="round"/></pattern>`)}}
+  return id}
+function hatchId(c){const v=rgbOf(c)||[120,100,90,1],id='hz'+v.slice(0,3).join('_')+'_'+Math.round(v[3]*100);
+  if(!hatchMade[id]&&typeof document!=='undefined'&&typeof document.getElementById==='function'){const d=document.getElementById('artDefs');
+    if(d){hatchMade[id]=1;d.insertAdjacentHTML('beforeend',`<pattern id="${id}" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M-1 1.4h8M-1 4.2h8" stroke="rgb(${v.slice(0,3)})" stroke-opacity="${v[3]}" stroke-width="2.3" stroke-linecap="round"/></pattern>`)}}
+  return id}
+
+/* ---------- pixel / cross-stitch / bead art: the drawing is redrawn on a grid ---------- */
+const RAS_COLS={pixel:36,stitch:30,beads:24},rasCache={},rasQ=[],rasAsked={};let rasRun=0;
+function rasterArt(key,A,mode,cls){const ck=key+'|'+mode;if(rasCache[ck])return`<svg class="art ${cls}" aria-hidden="true" ${rasCache[ck]}`;
+  if(!rasAsked[ck]&&typeof Image!=='undefined'){rasAsked[ck]=1;rasQ.push([key,A,mode]);setTimeout(rasPump,0)}else if(rasAsked[ck]){const i=rasQ.findIndex(q=>q[0]===key&&q[2]===mode);if(i>=0)rasQ.push(rasQ.splice(i,1)[0])}
+  const pk=key+'|painted';if(!artCache[pk])artCache[pk]=styledArt(A,'painted',key);
