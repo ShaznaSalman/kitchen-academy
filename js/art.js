@@ -729,3 +729,14 @@ const RAS_COLS={pixel:36,stitch:30,beads:24},rasCache={},rasQ=[],rasAsked={};let
 function rasterArt(key,A,mode,cls){const ck=key+'|'+mode;if(rasCache[ck])return`<svg class="art ${cls}" aria-hidden="true" ${rasCache[ck]}`;
   if(!rasAsked[ck]&&typeof Image!=='undefined'){rasAsked[ck]=1;rasQ.push([key,A,mode]);setTimeout(rasPump,0)}else if(rasAsked[ck]){const i=rasQ.findIndex(q=>q[0]===key&&q[2]===mode);if(i>=0)rasQ.push(rasQ.splice(i,1)[0])}
   const pk=key+'|painted';if(!artCache[pk])artCache[pk]=styledArt(A,'painted',key);
+  return`<svg class="art ${cls} ras-wait" data-ras="${ck}" aria-hidden="true" ${artCache[pk]}`}
+/* newest requests first (they're what is on screen); jobs whose picture has left the page are dropped and redone if asked again */
+function rasPump(){while(rasRun<4&&rasQ.length){const job=rasQ.pop(),ck=job[0]+'|'+job[2];
+    if(!document.querySelector(`svg[data-ras="${CSS.escape(ck)}"]`)){delete rasAsked[ck];continue}rasRun++;rasJob(...job)}}
+function rasJob(key,A,mode){const ck=key+'|'+mode;
+  const[vx,vy,vw,vh]=(A.vb||'0 0 200 170').split(/\s+/).map(Number),cols=RAS_COLS[mode],rows=Math.max(1,Math.round(cols*vh/vw)),K=6;
+  const done=svg=>{rasCache[ck]=svg;document.querySelectorAll(`svg[data-ras="${CSS.escape(ck)}"]`).forEach(el=>{const c=[...el.classList].filter(x=>x!=='ras-wait').join(' ');el.outerHTML=`<svg class="${c}" aria-hidden="true" ${svg}`});rasRun--;setTimeout(rasPump,0)};
+  const img=new Image();
+  img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cols*K;cv.height=rows*K;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,cols*K,rows*K);
+      const D=x.getImageData(0,0,cols*K,rows*K).data,cell=[];
+      for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const o=((j*K+K/2|0)*cols*K+(i*K+K/2|0))*4,a=D[o+3];cell.push(a<50?null:[D[o]&~7,D[o+1]&~7,D[o+2]&~7,a>215?1:Math.round(a/255*10)/10])}
