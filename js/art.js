@@ -740,3 +740,11 @@ function rasJob(key,A,mode){const ck=key+'|'+mode;
   img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cols*K;cv.height=rows*K;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,cols*K,rows*K);
       const D=x.getImageData(0,0,cols*K,rows*K).data,cell=[];
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const o=((j*K+K/2|0)*cols*K+(i*K+K/2|0))*4,a=D[o+3];cell.push(a<50?null:[D[o]&~7,D[o+1]&~7,D[o+2]&~7,a>215?1:Math.round(a/255*10)/10])}
+      done(rasSVG(mode,cell,cols,rows))}catch(e){done(artCache[key+'|painted'])}};
+  img.onerror=()=>done(artCache[key+'|painted']);
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols*K}" height="${rows*K}" preserveAspectRatio="none" `+styledArt(A,'flat',key))}
+function rasSVG(mode,cell,cols,rows){const at=(i,j)=>i<0||j<0||i>=cols||j>=rows?null:cell[j*cols+i],by={},add=(c,d)=>{(by[c]=by[c]||[]).push(d)},col=v=>v[3]<1?`rgba(${v[0]},${v[1]},${v[2]},${v[3]})`:`rgb(${v[0]},${v[1]},${v[2]})`,dk=(v,k)=>`rgb(${v.slice(0,3).map(n=>Math.round(n*k))})`;
+  if(mode==='pixel'){for(let j=0;j<rows;j++){let i=0;while(i<cols){const v=at(i,j);if(!v){i++;continue}
+        const edge=w=>{const u=at(w,j);return u[3]===1&&(!at(w-1,j)||!at(w+1,j)||!at(w,j-1)||!at(w,j+1))},key=w=>{const u=at(w,j);return u?(edge(w)?dk(u,.55):col(u)):''};
+        const c=key(i);let n=1;while(i+n<cols&&key(i+n)===c)n++;add(c,`M${i} ${j}h${n}v1h-${n}z`);i+=n}}
+    return`viewBox="0 0 ${cols} ${rows}" shape-rendering="crispEdges">`+Object.entries(by).map(([c,d])=>`<path fill="${c}" d="${d.join('')}"/>`).join('')+'</svg>'}
