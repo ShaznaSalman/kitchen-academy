@@ -755,3 +755,14 @@ function rasSVG(mode,cell,cols,rows){const at=(i,j)=>i<0||j<0||i>=cols||j>=rows?
   let hl='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=at(i,j);if(!v||v[3]<.75)continue;
     add(col(v),`M${i+.05} ${j+.5}a.45 .45 0 1 0 .9 0a.45 .45 0 1 0 -.9 0M${i+.33} ${j+.5}a.17 .17 0 1 0 .34 0a.17 .17 0 1 0 -.34 0`);hl+=`M${i+.2} ${j+.36}a.34 .34 0 0 1 .26 -.17`}
   return`viewBox="-.3 -.3 ${cols+.6} ${rows+.6}">`+Object.entries(by).map(([c,d])=>`<path fill="${c}" fill-rule="evenodd" stroke="${dk(rgbOf(c),.8)}" stroke-width=".05" d="${d.join('')}"/>`).join('')+`<path d="${hl}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".08" stroke-linecap="round"/></svg>`}
+function art(key,cls='',mode){
+  const A=ART[key];if(!A)return'';let duo=null;
+  if(typeof mode==='string'&&mode.startsWith('block:')){duo=duoOf(mode.slice(6));mode='block'}
+  else if(typeof mode==='string'&&mode.startsWith('blueink:')){duo=hexOf(mode.slice(8));mode='blueink'}
+  mode=ART_STYLES.some(x=>x[0]===mode)?mode:artStyle();if(mode==='block')duo=duo||curDuo();if(mode==='blueink')duo=duo||curInk();
+  if(RAS_COLS[mode]&&!A.stamp)return rasterArt(key,A,mode,cls);
+  if(mode!=='watercolour'&&!A.stamp){const ck=key+'|'+mode+(duo?':'+duo:'');if(!artCache[ck])artCache[ck]=styledArt(A,mode,key,duo);return`<svg class="art ${cls}" aria-hidden="true" ${artCache[ck]}`}
+  if(!artCache[key]){let wash='',ink='',txt='',hatch='',pen='',solid='';
+    for(const p of A.p()){
+      if(p.txt){txt+=`<text ${p.a} fill="${p.fill}">${p.txt}</text>`;continue}
+      if(p.dl){pen+=`<${p.t} ${p.a} stroke-width="${p.w}"${p.f?` fill="${p.f}" fill-opacity="${p.fo??.3}"`:''}/>`;continue}
