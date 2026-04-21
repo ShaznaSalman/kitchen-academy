@@ -748,3 +748,10 @@ function rasSVG(mode,cell,cols,rows){const at=(i,j)=>i<0||j<0||i>=cols||j>=rows?
         const edge=w=>{const u=at(w,j);return u[3]===1&&(!at(w-1,j)||!at(w+1,j)||!at(w,j-1)||!at(w,j+1))},key=w=>{const u=at(w,j);return u?(edge(w)?dk(u,.55):col(u)):''};
         const c=key(i);let n=1;while(i+n<cols&&key(i+n)===c)n++;add(c,`M${i} ${j}h${n}v1h-${n}z`);i+=n}}
     return`viewBox="0 0 ${cols} ${rows}" shape-rendering="crispEdges">`+Object.entries(by).map(([c,d])=>`<path fill="${c}" d="${d.join('')}"/>`).join('')+'</svg>'}
+  if(mode==='stitch'){const back={};for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=at(i,j);if(!v||v[3]<.75)continue;const c=col(v);
+      add(c,`M${i+.84} ${j+.16}L${i+.16} ${j+.84}`);(back[c]=back[c]||[]).push(`M${i+.16} ${j+.16}L${i+.84} ${j+.84}`)}
+    return`viewBox="-.5 -.5 ${cols+1} ${rows+1}"><g stroke-linecap="round" fill="none">`+Object.entries(back).map(([c,d])=>`<path stroke="${dk(rgbOf(c),.78)}" stroke-width=".34" d="${d.join('')}"/>`).join('')+
+      Object.entries(by).map(([c,d])=>`<path stroke="${c}" stroke-width=".34" d="${d.join('')}"/>`).join('')+`<path stroke="#fff" stroke-opacity=".28" stroke-width=".08" d="${Object.values(by).flat().join('')}" transform="translate(-.05 -.06)"/></g></svg>`}
+  let hl='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=at(i,j);if(!v||v[3]<.75)continue;
+    add(col(v),`M${i+.05} ${j+.5}a.45 .45 0 1 0 .9 0a.45 .45 0 1 0 -.9 0M${i+.33} ${j+.5}a.17 .17 0 1 0 .34 0a.17 .17 0 1 0 -.34 0`);hl+=`M${i+.2} ${j+.36}a.34 .34 0 0 1 .26 -.17`}
+  return`viewBox="-.3 -.3 ${cols+.6} ${rows+.6}">`+Object.entries(by).map(([c,d])=>`<path fill="${c}" fill-rule="evenodd" stroke="${dk(rgbOf(c),.8)}" stroke-width=".05" d="${d.join('')}"/>`).join('')+`<path d="${hl}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".08" stroke-linecap="round"/></svg>`}
