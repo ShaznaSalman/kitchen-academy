@@ -766,3 +766,17 @@ function art(key,cls='',mode){
     for(const p of A.p()){
       if(p.txt){txt+=`<text ${p.a} fill="${p.fill}">${p.txt}</text>`;continue}
       if(p.dl){pen+=`<${p.t} ${p.a} stroke-width="${p.w}"${p.f?` fill="${p.f}" fill-opacity="${p.fo??.3}"`:''}/>`;continue}
+      if(p.sd){if(p.f)solid+=`<${p.t} ${p.a} fill="${p.f}"/>`;if(p.s)solid+=`<${p.t} ${p.a} fill="none" stroke="${p.s}" stroke-width="${p.w}" stroke-linecap="round"/>`;continue}
+      if(p.f)wash+=`<${p.t} ${p.a} fill="${p.f}"/>`;
+      if(p.s)wash+=`<${p.t} ${p.a} fill="none" stroke="${p.s}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if(p.h)hatch+=`<${p.t} ${p.a}/>`;
+      if(p.f&&p.o!==0)ink+=`<${p.t} ${p.a}/>`}
+    const g=s=>A.tr?`<g transform="${A.tr}">${s}</g>`:s;
+    /* The paint sits slightly off the pen lines, like a real watercolour sketch.
+       The pen is drawn twice: a firm line and a looser pencil line. Shadows get pencil hatching. */
+    artCache[key]=`viewBox="${A.vb||'0 0 200 170'}">${g(
+      (wash?`<g filter="url(#wc)" transform="translate(1.3 .9)">${wash}</g>`:'')+
+      (solid?`<g filter="url(#ink)" transform="translate(1.3 .9)">${solid}</g>`:'')+
+      (hatch?`<g fill="url(#hatch)" filter="url(#ink2)">${hatch}</g>`:'')+
+      (ink?`<g filter="url(#ink)" fill="none" stroke="${INK}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".72">${ink}</g>`+
+        `<g filter="url(#ink2)" fill="none" stroke="${INK}" stroke-width=".6" stroke-linecap="round" opacity=".4" transform="translate(-.7 .5)">${ink}</g>`:'')+
