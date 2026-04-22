@@ -780,3 +780,16 @@ function art(key,cls='',mode){
       (hatch?`<g fill="url(#hatch)" filter="url(#ink2)">${hatch}</g>`:'')+
       (ink?`<g filter="url(#ink)" fill="none" stroke="${INK}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".72">${ink}</g>`+
         `<g filter="url(#ink2)" fill="none" stroke="${INK}" stroke-width=".6" stroke-linecap="round" opacity=".4" transform="translate(-.7 .5)">${ink}</g>`:'')+
+      (pen?`<g filter="url(#ink)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${pen}</g>`:'')+txt)}</svg>`}
+  return`<svg class="art ${cls}" aria-hidden="true" ${artCache[key]}`}
+
+/* Filters shared by every illustration.
+   wc: wobbly edges, paper grain, blotchy pigment and darker paint pooled at the edges. */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="artDefs">
+ <filter id="wc" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="t"/>
+  <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feMorphology in="d" operator="erode" radius="1.7" result="er"/>
+  <feComposite in="d" in2="er" operator="out" result="edge"/>
+  <feColorMatrix in="edge" type="matrix" values=".68 0 0 0 0  0 .64 0 0 0  0 0 .62 0 0  0 0 0 .6 0" result="edgeD"/>
+  <feGaussianBlur in="edgeD" stdDeviation=".6" result="edgeB"/>
