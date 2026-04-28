@@ -793,3 +793,12 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
   <feComposite in="d" in2="er" operator="out" result="edge"/>
   <feColorMatrix in="edge" type="matrix" values=".68 0 0 0 0  0 .64 0 0 0  0 0 .62 0 0  0 0 0 .6 0" result="edgeD"/>
   <feGaussianBlur in="edgeD" stdDeviation=".6" result="edgeB"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".014 .022" numOctaves="2" seed="13" result="bl"/>
+  <feColorMatrix in="bl" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.6" result="bla"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.8 1.22" result="ga"/>
+  <feComposite in="ga" in2="bla" operator="arithmetic" k1="1" result="mask"/>
+  <feComposite in="d" in2="mask" operator="in" result="tex"/><feGaussianBlur in="tex" stdDeviation=".35" result="soft"/>
+  <feMerge><feMergeNode in="soft"/><feMergeNode in="edgeB"/></feMerge></filter>
+ <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="ink2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
