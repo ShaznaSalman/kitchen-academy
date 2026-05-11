@@ -15,3 +15,11 @@ function closeModal(){$('#modal')?.remove()}
 const tapeOf=i=>TAPE_CYCLE[Math.abs(i)%TAPE_CYCLE.length];
 const coverOf=r=>(r.photos||[])[0];
 const swash=`<svg class="swash" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16 C60 4 120 22 180 12 S270 6 296 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M230 18 c10 -8 22 -8 30 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
+/* ---------- journal-wide settings ---------- */
+function applySettings(){const s=S.settings,b=document.body;b.className=b.className.replace(/\btable-\S+/g,'').trim();b.classList.add('table-'+s.table);
+  const R=document.documentElement.style;R.setProperty('--hand',`'${s.hand}'`);R.setProperty('--script',`'${s.script}'`);const[a,a2]=ACCENTS[s.accent]||ACCENTS.sage;R.setProperty('--acc',a);R.setProperty('--acc2',a2);
+  b.classList.toggle('notips',!s.tips);$('#brandT').textContent=s.title;$('#brandS').textContent=s.sub}
+function renderHeader(){$('#hCooked').textContent=Object.keys(S.cooked).length;$('#hLessons').textContent=Object.keys(S.lessons).length;$('#hXp').textContent=S.pts;
+  const n=S.list.filter(i=>!i.got).length;$('#listN').textContent=n||'';$('#listN').hidden=!n}
+$('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="tab tab${i}">${n}${v==='list'?' <b id="listN" class="tabn" hidden></b>':''}</a>`).join('');
