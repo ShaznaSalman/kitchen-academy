@@ -39,3 +39,11 @@ addEventListener('hashchange',route);
 let fCat='All',favOnly=false,query='',fDiff='',fCui='';
 const CUI_IC={Indian:'🪔','Sri Lankan':'🥥','Middle Eastern':'🧆','Fast food':'🍔',Japanese:'🍣',Korean:'🍚',Thai:'🍜',Spanish:'🥘',Greek:'🫒',Belgian:'🧇','Café':'🥑',Italian:'🍝',Chinese:'🥢',French:'🥐',Mexican:'🌮',American:'🥞','Home baking':'🍞'};const LVL_DOTS={Easy:'●○○',Medium:'●●○',Hard:'●●●'};
 function home(el){
+  const cats=['All',...new Set(allRecipes().map(r=>r.cat).filter(Boolean))];if(!cats.includes(fCat))fCat='All';
+  const cuis=[...new Set(allRecipes().map(r=>r.cuisine).filter(Boolean))];if(fCui&&!cuis.includes(fCui))fCui='';
+  const SE=coverSeason(),ca=SE?SE.art:['whisk','flowers','pancakes'],tp=SE?SE.tapes:['gingham','floral'];if(fCol&&!S.cols.some(c=>c.id===fCol))fCol='';
+  el.innerHTML=`<section class="cover paper paper-${S.settings.paper}${SE?' season s-'+SE.id:''}">
+    <span class="tape t-${tp[0]}" style="left:9%;--tr:-7deg"></span><span class="tape t-${tp[1]}" style="right:11%;--tr:6deg"></span>
+    <div class="cover-art ca1">${art(ca[0])}</div><div class="cover-art ca2">${art(ca[1])}</div><div class="cover-art ca3">${art(ca[2])}</div>
+    ${SE?SE.float.map((k,i)=>`<span class="sfloat" style="${['left:24%;top:9%','right:27%;top:7%','left:15%;top:52%','right:19%;bottom:10%','left:6%;bottom:7%','right:6%;bottom:30%'][i%6]};--r:${(i%2?1:-1)*(8+i*4)}deg;--d:${i*.6}s">${art(k)}</span>`).join(''):''}
+    ${SE?`<p class="hand seasonline">${SE.greet}</p>`:''}<p class="hand kicker">welcome to</p><h1 class="script ttl">${esc(S.settings.title)}</h1><p class="hand sub">${esc(S.settings.sub)} ♡</p>
