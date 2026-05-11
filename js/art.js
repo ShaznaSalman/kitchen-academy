@@ -807,3 +807,4 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
   <feTurbulence type="fractalNoise" baseFrequency="1.6 .28" numOctaves="2" seed="12" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.5" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
  <pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0 V4.5" stroke="${INK}" stroke-width=".7" opacity=".5"/></pattern>
+</defs></svg>`);
