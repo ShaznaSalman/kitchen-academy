@@ -23,3 +23,19 @@ function applySettings(){const s=S.settings,b=document.body;b.className=b.classN
 function renderHeader(){$('#hCooked').textContent=Object.keys(S.cooked).length;$('#hLessons').textContent=Object.keys(S.lessons).length;$('#hXp').textContent=S.pts;
   const n=S.list.filter(i=>!i.got).length;$('#listN').textContent=n||'';$('#listN').hidden=!n}
 $('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="tab tab${i}">${n}${v==='list'?' <b id="listN" class="tabn" hidden></b>':''}</a>`).join('');
+
+/* ---------- router ---------- */
+let leaving=[];const onLeave=f=>leaving.push(f);
+function route(){leaving.forEach(f=>{try{f()}catch(e){}});leaving=[];closeModal();closeCook();document.body.classList.remove('decorating');
+  const[v='',a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent),el=$('#app');el.className='';
+  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge}[v]||home)(el,a,b);
+  const tab=['r','new','edit'].includes(v)?'':v==='fridge'?'tools':v;$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
+  hydrate(el);window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* =========================================================
+   HOME — the journal cover and a table full of polaroids
+   ========================================================= */
+let fCat='All',favOnly=false,query='',fDiff='',fCui='';
+const CUI_IC={Indian:'🪔','Sri Lankan':'🥥','Middle Eastern':'🧆','Fast food':'🍔',Japanese:'🍣',Korean:'🍚',Thai:'🍜',Spanish:'🥘',Greek:'🫒',Belgian:'🧇','Café':'🥑',Italian:'🍝',Chinese:'🥢',French:'🥐',Mexican:'🌮',American:'🥞','Home baking':'🍞'};const LVL_DOTS={Easy:'●○○',Medium:'●●○',Hard:'●●●'};
+function home(el){
