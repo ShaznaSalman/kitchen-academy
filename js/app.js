@@ -47,3 +47,12 @@ function home(el){
     <div class="cover-art ca1">${art(ca[0])}</div><div class="cover-art ca2">${art(ca[1])}</div><div class="cover-art ca3">${art(ca[2])}</div>
     ${SE?SE.float.map((k,i)=>`<span class="sfloat" style="${['left:24%;top:9%','right:27%;top:7%','left:15%;top:52%','right:19%;bottom:10%','left:6%;bottom:7%','right:6%;bottom:30%'][i%6]};--r:${(i%2?1:-1)*(8+i*4)}deg;--d:${i*.6}s">${art(k)}</span>`).join(''):''}
     ${SE?`<p class="hand seasonline">${SE.greet}</p>`:''}<p class="hand kicker">welcome to</p><h1 class="script ttl">${esc(S.settings.title)}</h1><p class="hand sub">${esc(S.settings.sub)} ♡</p>
+    <div class="searchline"><span>⌕</span><input id="q" placeholder="search recipes, ingredients or tags…" value="${esc(query)}" aria-label="Search recipes"></div>
+  </section>
+  <section class="shelf paper" aria-label="Filter recipes">
+    <span class="tape t-kraft" style="left:46%;--tr:-3deg"></span>
+    <div class="shrow"><p class="shlbl hand"><b>✿</b>what’s cooking?</p>
+      <div class="cats">${cats.map((c,i)=>`<button class="washi t-${tapeOf(i)}${c===fCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="tagrack"><div class="lvlpick pickw" id="diff"><button class="tagbtn lvltag${fDiff?' on':''}" id="diffBtn" aria-haspopup="listbox" aria-expanded="false">${fDiff?LVL_DOTS[fDiff]+' '+fDiff.toLowerCase():'any level'} <i>▾</i></button>
+        <div class="lvlmenu paper" role="listbox" hidden><span class="tape t-gingham"></span>${[['','any level','✿'],...['Easy','Medium','Hard'].map(d=>[d,d.toLowerCase(),LVL_DOTS[d]])].map(([v,n,ic])=>`<button role="option" data-lv="${v}" class="${fDiff===v?'on':''}" aria-selected="${fDiff===v}"><b>${ic}</b>${n}</button>`).join('')}</div></div>
+      <span class="pickw"><button class="tagbtn favtag${favOnly?' on':''}" id="favOnly" aria-pressed="${favOnly}"><b class="hrt">${favOnly?'♥':'♡'}</b> favourites</button></span></div></div>
