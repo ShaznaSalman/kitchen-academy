@@ -56,3 +56,13 @@ function home(el){
       <div class="tagrack"><div class="lvlpick pickw" id="diff"><button class="tagbtn lvltag${fDiff?' on':''}" id="diffBtn" aria-haspopup="listbox" aria-expanded="false">${fDiff?LVL_DOTS[fDiff]+' '+fDiff.toLowerCase():'any level'} <i>▾</i></button>
         <div class="lvlmenu paper" role="listbox" hidden><span class="tape t-gingham"></span>${[['','any level','✿'],...['Easy','Medium','Hard'].map(d=>[d,d.toLowerCase(),LVL_DOTS[d]])].map(([v,n,ic])=>`<button role="option" data-lv="${v}" class="${fDiff===v?'on':''}" aria-selected="${fDiff===v}"><b>${ic}</b>${n}</button>`).join('')}</div></div>
       <span class="pickw"><button class="tagbtn favtag${favOnly?' on':''}" id="favOnly" aria-pressed="${favOnly}"><b class="hrt">${favOnly?'♥':'♡'}</b> favourites</button></span></div></div>
+    ${cuis.length?`<div class="shrow"><p class="shlbl hand"><b>✈</b>around the world</p>
+      <div class="stampwrap"><button class="stnav prev" aria-label="Scroll cuisines left">‹</button>
+      <div class="pstamps" id="stamps" role="group" aria-label="Cuisine from around the world">${['',...cuis].map((c,i)=>`<button class="stamp-c sc${i%6}${c===fCui?' on':''}" data-cu="${esc(c)}"><span><i>${c?CUI_IC[c]||'🍽':'🌍'}</i><em>${c?esc(c):'everywhere'}</em><small>${c?allRecipes().filter(r=>r.cuisine===c).length:allRecipes().length}</small></span></button>`).join('')}</div>
+      <button class="stnav next" aria-label="Scroll cuisines right">›</button></div></div>`:''}
+    <div class="shrow"><p class="shlbl hand"><b>🔖</b>my collections</p>
+      <div class="coltabs" id="colTabs">${colTabsHTML()}</div></div>
+    <a class="fridgelink" href="#/fridge"><span>🧺</span><b>What can I cook?</b><small>tick what’s in your fridge</small></a>
+  </section>
+  <div class="board" id="board"></div>`;
+  $$('.cats [data-c]',el).forEach(b=>b.onclick=()=>{fCat=b.dataset.c;$$('.cats [data-c]',el).forEach(x=>x.classList.toggle('on',x===b));drawBoard()});
