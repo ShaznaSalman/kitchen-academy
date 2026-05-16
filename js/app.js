@@ -66,3 +66,11 @@ function home(el){
   </section>
   <div class="board" id="board"></div>`;
   $$('.cats [data-c]',el).forEach(b=>b.onclick=()=>{fCat=b.dataset.c;$$('.cats [data-c]',el).forEach(x=>x.classList.toggle('on',x===b));drawBoard()});
+  $$('[data-cu]',el).forEach(b=>b.onclick=()=>{fCui=b.dataset.cu;$$('[data-cu]',el).forEach(x=>x.classList.toggle('on',x===b));drawBoard()});
+  {const st=$('#stamps',el);if(st){$$('.stnav',el).forEach(b=>b.onclick=()=>st.scrollBy({left:(b.classList.contains('next')?1:-1)*st.clientWidth*.7,behavior:'smooth'}));
+    const on=$('.on',st);if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2;
+    const ends=()=>{st.parentNode.classList.toggle('atL',st.scrollLeft<4);st.parentNode.classList.toggle('atR',st.scrollLeft+st.clientWidth>st.scrollWidth-4)};st.onscroll=ends;ends()}}
+  $('#q').oninput=e=>{query=e.target.value;drawBoard()};{const pk=$('#diff'),mn=$('.lvlmenu',pk),btn=$('#diffBtn'),shut=e=>{if(e&&pk.contains(e.target))return;mn.hidden=true;btn.setAttribute('aria-expanded','false');removeEventListener('pointerdown',shut)};
+    btn.onclick=()=>{if(!mn.hidden)return shut();mn.hidden=false;btn.setAttribute('aria-expanded','true');addEventListener('pointerdown',shut)};
+    pk.onkeydown=e=>{if(e.key==='Escape'){shut();btn.focus()}};
+    $$('[data-lv]',mn).forEach(b=>b.onclick=()=>{fDiff=b.dataset.lv;shut();btn.classList.toggle('on',!!fDiff);btn.innerHTML=`${fDiff?LVL_DOTS[fDiff]+' '+fDiff.toLowerCase():'any level'} <i>▾</i>`;
