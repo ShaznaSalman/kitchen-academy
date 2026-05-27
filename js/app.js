@@ -74,3 +74,12 @@ function home(el){
     btn.onclick=()=>{if(!mn.hidden)return shut();mn.hidden=false;btn.setAttribute('aria-expanded','true');addEventListener('pointerdown',shut)};
     pk.onkeydown=e=>{if(e.key==='Escape'){shut();btn.focus()}};
     $$('[data-lv]',mn).forEach(b=>b.onclick=()=>{fDiff=b.dataset.lv;shut();btn.classList.toggle('on',!!fDiff);btn.innerHTML=`${fDiff?LVL_DOTS[fDiff]+' '+fDiff.toLowerCase():'any level'} <i>▾</i>`;
+      $$('[data-lv]',mn).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});drawBoard()});onLeave(()=>removeEventListener('pointerdown',shut))}
+  bindColTabs(el);
+  $('#favOnly').onclick=e=>{favOnly=!favOnly;const b=e.currentTarget;b.classList.toggle('on',favOnly);b.setAttribute('aria-pressed',favOnly);b.innerHTML=`<b class="hrt">${favOnly?'♥':'♡'}</b> favourites`;drawBoard()};
+  drawBoard()}
+function polaroid(r,i,small){const h=hash(r.id),rot=((h%7)-3)*.9,c=coverOf(r),n=S.cooked[r.id],fav=S.fav.includes(r.id),np=(r.photos||[]).length;
+  return`<a class="polaroid card${small?' small':''}" href="#/r/${encodeURIComponent(r.id)}" style="--rot:${rot}deg">
+    <span class="tape t-${tapeOf(h)}" style="--tr:${(h%9)-4}deg"></span>
+    <div class="ph${c?'':' illus'}">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}${n?`<span class="madestamp">made ×${n}</span>`:''}${np>1&&!small?`<span class="phcount" title="${np} photos">📷 ${np}</span>`:''}</div>
+    ${small?'':`<button class="heart${fav?' on':''}" data-fav="${esc(r.id)}" aria-label="Favourite">${fav?'♥':'♡'}</button><button class="bmk${S.cols.some(c=>c.ids.includes(r.id))?' on':''}" data-bmk="${esc(r.id)}" title="Save to a collection" aria-label="Save ${esc(r.name)} to a collection">🔖</button>`}
