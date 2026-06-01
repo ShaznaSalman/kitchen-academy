@@ -83,3 +83,10 @@ function polaroid(r,i,small){const h=hash(r.id),rot=((h%7)-3)*.9,c=coverOf(r),n=
     <span class="tape t-${tapeOf(h)}" style="--tr:${(h%9)-4}deg"></span>
     <div class="ph${c?'':' illus'}">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}${n?`<span class="madestamp">made ×${n}</span>`:''}${np>1&&!small?`<span class="phcount" title="${np} photos">📷 ${np}</span>`:''}</div>
     ${small?'':`<button class="heart${fav?' on':''}" data-fav="${esc(r.id)}" aria-label="Favourite">${fav?'♥':'♡'}</button><button class="bmk${S.cols.some(c=>c.ids.includes(r.id))?' on':''}" data-bmk="${esc(r.id)}" title="Save to a collection" aria-label="Save ${esc(r.name)} to a collection">🔖</button>`}
+    <b class="cap">${esc(r.name)}</b>${small?'':`<small>${[fmtTime(r.time),r.serves?'serves '+r.serves:'',(r.diff||'').toLowerCase()].filter(Boolean).join(' · ')}</small>`}</a>`}
+function drawBoard(){const q=query.toLowerCase().trim();
+  const list=allRecipes().filter(r=>(fCat==='All'||r.cat===fCat)&&(!fCui||r.cuisine===fCui)&&(!fDiff||r.diff===fDiff)&&(!favOnly||S.fav.includes(r.id))&&(!fCol||(S.cols.find(c=>c.id===fCol)?.ids||[]).includes(r.id))&&
+    (!q||[r.name,r.tagline,r.cat,r.cuisine,r.from,...(r.skills||[]),...(r.ing||[]).map(i=>i[2])].join(' ').toLowerCase().includes(q)));
+  const b=$('#board');
+  b.innerHTML=`<a class="polaroid card addcard" href="#/new" style="--rot:-1.5deg"><span class="tape t-kraft" style="--tr:3deg"></span><div class="ph"><span class="plus">＋</span><span class="hand">write a new recipe</span></div><b class="cap">add your own</b><small>photos, notes & all</small></a>`+
+    (list.length?list.map(r=>polaroid(r)).join(''):`<p class="hand empty">No recipes match — try another word ♡</p>`);
