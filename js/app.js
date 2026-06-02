@@ -90,3 +90,14 @@ function drawBoard(){const q=query.toLowerCase().trim();
   const b=$('#board');
   b.innerHTML=`<a class="polaroid card addcard" href="#/new" style="--rot:-1.5deg"><span class="tape t-kraft" style="--tr:3deg"></span><div class="ph"><span class="plus">＋</span><span class="hand">write a new recipe</span></div><b class="cap">add your own</b><small>photos, notes & all</small></a>`+
     (list.length?list.map(r=>polaroid(r)).join(''):`<p class="hand empty">No recipes match — try another word ♡</p>`);
+  $$('[data-fav]',b).forEach(x=>x.onclick=e=>{e.preventDefault();toggleFav(x.dataset.fav);drawBoard()});
+  $$('[data-bmk]',b).forEach(x=>x.onclick=e=>{e.preventDefault();colPicker(getR(x.dataset.bmk),()=>{const box=$('#colTabs');if(box){box.innerHTML=colTabsHTML();bindColTabs($('#app'))}x.classList.toggle('on',S.cols.some(c=>c.ids.includes(x.dataset.bmk)))})});hydrate(b)}
+function toggleFav(id){const i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();checkBadges()}
+
+/* =========================================================
+   RECIPE — an open spiral-bound book
+   ========================================================= */
+let panK=1,panNote='',servings=1,got=new Set(),cur=null,decorating=false,selSt=-1;
+function recipePage(el,id){const r=getR(id);if(!r){el.innerHTML=`<div class="paper note-404"><h1 class="script">Oh no!</h1><p class="hand">This recipe isn’t in your journal any more. <a href="#/">Back to all recipes</a></p></div>`;return}
+  cur=r;servings=r.serves||1;panK=1;panNote='';got=new Set();decorating=false;selSt=-1;drawRecipe(el);
+  const key=e=>{if(!decorating||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const L=lookOf(cur),d=L.deco[selSt];if(!d)return;
