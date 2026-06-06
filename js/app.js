@@ -109,3 +109,13 @@ function ingHTML(r){const k=servings/(r.serves||1)*panK;return(r.ing||[]).map((i
 function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]||ACCENTS.sage,ph=r.photos||[],useArt=!!r.art||!ph.length;
   const heroPh=useArt?null:ph[0],sidePh=useArt?ph[0]:ph[1],gallery=ph.slice(useArt?1:2),fav=S.fav.includes(r.id);
   const pol=(ref,cls,i)=>`<figure class="polaroid photo ${cls}" data-ph="${esc(ref)}" style="--rot:${((hash(ref)%7)-3)*1.2}deg"><span class="tape t-${st.tape}" style="--tr:${(hash(ref)%9)-4}deg"></span><div class="ph"><img data-ref="${esc(ref)}" alt="Photo of ${esc(r.name)}"></div><figcaption class="pcap" contenteditable="plaintext-only" spellcheck="false" data-cap="${esc(ref)}" data-ph-text="✎ write on me" aria-label="Caption for this photo">${esc((r.captions||{})[ref]||'')}</figcaption></figure>`;
+  el.innerHTML=`<div class="rtools">
+    <a class="back hand" href="#/">← all recipes</a>
+    <div class="acts">
+      <button class="btn primary" id="cookBtn">👩‍🍳 Start cooking</button>
+      <button class="btn" id="favBtn" aria-pressed="${fav}">${fav?'♥ Loved':'♡ Love it'}</button>
+      <button class="btn" id="madeBtn">✓ I made this</button>
+      <label class="btn">📷 Add photos<input type="file" id="addPh" accept="image/*" multiple hidden></label>
+      <button class="btn" id="decoBtn">✿ Decorate</button>
+      <a class="btn" href="#/edit/${encodeURIComponent(r.id)}">✎ Edit</a>
+      <button class="btn" id="colBtn" title="Save to a collection">🔖 ${S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Save to collection'}</button>
