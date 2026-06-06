@@ -101,3 +101,11 @@ let panK=1,panNote='',servings=1,got=new Set(),cur=null,decorating=false,selSt=-
 function recipePage(el,id){const r=getR(id);if(!r){el.innerHTML=`<div class="paper note-404"><h1 class="script">Oh no!</h1><p class="hand">This recipe isn’t in your journal any more. <a href="#/">Back to all recipes</a></p></div>`;return}
   cur=r;servings=r.serves||1;panK=1;panNote='';got=new Set();decorating=false;selSt=-1;drawRecipe(el);
   const key=e=>{if(!decorating||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const L=lookOf(cur),d=L.deco[selSt];if(!d)return;
+    const mv={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,-.5],ArrowDown:[0,.5]}[e.key];if(mv){e.preventDefault();d.x+=mv[0];d.y+=mv[1];setLook(cur.id,{deco:L.deco});drawStickers();return}
+    if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();L.deco.splice(selSt,1);selSt=-1;setLook(cur.id,{deco:L.deco});drawStickers()}if(e.key==='Escape')toggleDecorate(false)};
+  addEventListener('keydown',key);onLeave(()=>{removeEventListener('keydown',key);$('#tray')?.remove()})}
+function ingHTML(r){const k=servings/(r.serves||1)*panK;return(r.ing||[]).map((i,n)=>{if(i[3])return`<li class="ihead">${esc(i[2])}</li>`;const[q,u]=convQ(i[0]!=null?i[0]*k:null,i[1],i[2]);
+  return`<li data-n="${n}" class="${got.has(n)?'got':''}"><span class="q">${esc([q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))}</span> <span class="nm">${esc(i[2])}</span></li>`}).join('')}
+function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]||ACCENTS.sage,ph=r.photos||[],useArt=!!r.art||!ph.length;
+  const heroPh=useArt?null:ph[0],sidePh=useArt?ph[0]:ph[1],gallery=ph.slice(useArt?1:2),fav=S.fav.includes(r.id);
+  const pol=(ref,cls,i)=>`<figure class="polaroid photo ${cls}" data-ph="${esc(ref)}" style="--rot:${((hash(ref)%7)-3)*1.2}deg"><span class="tape t-${st.tape}" style="--tr:${(hash(ref)%9)-4}deg"></span><div class="ph"><img data-ref="${esc(ref)}" alt="Photo of ${esc(r.name)}"></div><figcaption class="pcap" contenteditable="plaintext-only" spellcheck="false" data-cap="${esc(ref)}" data-ph-text="✎ write on me" aria-label="Caption for this photo">${esc((r.captions||{})[ref]||'')}</figcaption></figure>`;
