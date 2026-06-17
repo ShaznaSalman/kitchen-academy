@@ -119,3 +119,18 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
       <button class="btn" id="decoBtn">✿ Decorate</button>
       <a class="btn" href="#/edit/${encodeURIComponent(r.id)}">✎ Edit</a>
       <button class="btn" id="colBtn" title="Save to a collection">🔖 ${S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Save to collection'}</button>
+      <button class="btn" id="shareBtn" title="Share as a picture or PDF">📤</button>
+      <button class="btn" id="printBtn" title="Print this recipe">🖨</button>
+      <button class="btn" id="moreBtn" title="More">⋯</button>
+    </div></div>
+  <article class="book" id="book" style="--acc:${a1};--acc2:${a2};--tfont:'${st.font}'">
+    <section class="page left paper-${st.paper}" data-p="L">
+      ${cornerHTML(st)}
+      <header class="rhead"><div class="ttl">
+          <h1 class="rtitle">${esc(r.name)}</h1>${swash}
+          ${r.tagline?`<p class="tagline">${esc(r.tagline)}</p>`:''}${r.from?`<p class="from">from ${esc(r.from)}</p>`:''}
+          <p class="meta">${[r.time?'⏱ '+fmtTime(r.time):'',r.serves?'♨ serves '+r.serves:'',r.diff?'✿ '+r.diff.toLowerCase():'',r.cat?'❀ '+r.cat.toLowerCase():'',r.cuisine?'🌍 '+esc(r.cuisine):''].filter(Boolean).join('<i>·</i>')}</p>
+          ${(r.skills||[]).length?`<p class="skills">${r.skills.map((s,i)=>`<span class="washi small t-${tapeOf(i+2)}">${esc(s)}</span>`).join('')}</p>`:''}
+        </div>
+        <div class="hero">${heroPh?pol(heroPh,'big'):art(r.art||'dish','heroart',st.art)}</div></header>
+      ${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}
