@@ -134,3 +134,13 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
         </div>
         <div class="hero">${heroPh?pol(heroPh,'big'):art(r.art||'dish','heroart',st.art)}</div></header>
       ${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}
+      <h2 class="label">Ingredients</h2>
+      <div class="scaler">makes <button id="sM" aria-label="Fewer servings">−</button><b>${servings}</b><button id="sP" aria-label="More servings">+</button> serving${servings>1?'s':''}${servings!==(r.serves||1)?` <button class="reset" id="sR">reset</button>`:''}<span class="unitpick"><select id="uSys" aria-label="Measurements">${[['','as written'],['metric','metric (g, ml)'],['us','cups & ounces']].map(([v,n])=>`<option value="${v}"${(S.settings.units||'')===v?' selected':''}>${n}</option>`).join('')}</select><button class="reset" id="panBtn" title="Scale for a different pan">📏 ${panNote||'pan size'}</button></span></div>
+      <ul class="ing" id="ing">${ingHTML(r)||'<li class="hint">No ingredients written yet.</li>'}</ul>
+      <button class="btn sm" id="toList">🛒 add what I’m missing to my list</button>
+    </section>
+    <div class="rings" aria-hidden="true"></div>
+    <section class="page right paper-${st.paper}" data-p="R">${cornerHTML(st)}
+      <h2 class="label">Instructions</h2>
+      ${sidePh?pol(sidePh,'side'):''}
+      <ol class="steps">${(r.steps||[]).map((s,i)=>`<li><span class="n">${i+1}</span><div><p>${esc(s.t)}</p>${s.timer?`<button class="chip" data-tm="${s.timer}">⏱ ${fmtSec(s.timer)}</button>`:''}${s.w?`<p class="why">♡ ${esc(s.w)}</p>`:''}</div></li>`).join('')||'<li class="hint">No steps written yet — tap ✎ Edit to add them.</li>'}</ol>
