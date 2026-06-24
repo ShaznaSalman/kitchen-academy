@@ -154,3 +154,12 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
   $('#sM').onclick=()=>{if(servings>1){servings--;drawRecipe(el)}};$('#sP').onclick=()=>{if(servings<60){servings++;drawRecipe(el)}};$('#sR')&&($('#sR').onclick=()=>{servings=r.serves;drawRecipe(el)});
   $$('#ing li[data-n]').forEach(li=>li.onclick=()=>{const n=+li.dataset.n;got.has(n)?got.delete(n):got.add(n);li.classList.toggle('got')});
   $('#toList').onclick=()=>{const k=servings/(r.serves||1)*panK;let c=0;(r.ing||[]).forEach((i,n)=>{if(!i[3]&&!got.has(n)){S.list.push({t:[i[0]!=null?fmtQ(i[0]*k):'',i[1],i[2]].filter(Boolean).join(' '),from:r.name,got:false});c++}});save();toast(c?`${c} things added to your shopping list`:'You already have everything!','🛒')};
+  $('#favBtn').onclick=()=>{toggleFav(r.id);drawRecipe(el)};$('#madeBtn').onclick=()=>markCooked(r);$('#cookBtn').onclick=()=>openCook(r);
+  $('#printBtn').onclick=printBook;$('#shareBtn').onclick=()=>shareCard(r);$('#colBtn').onclick=()=>colPicker(r,()=>{const b=$('#colBtn');if(b)b.textContent='🔖 '+(S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Save to collection')});bindUnits(el,r);bindDiary(el,r);$('#moreBtn').onclick=()=>moreMenu(r);
+  $('#addPh').onchange=async e=>{const f=[...e.target.files];if(!f.length)return;const R=JSON.parse(JSON.stringify(r));R.photos=R.photos||[];
+    const here=location.hash;for(const x of f){try{R.photos.push(await saveImage(x))}catch(err){toast('That file isn’t a picture I can read','⚠️')}}putR(R);if(location.hash!==here)return;cur=R;drawRecipe(el);hydrate(el);toast('Photo added to the page','📷')};
+  $$('[data-tm]',book).forEach(b=>b.onclick=()=>addTimer(r.name,+b.dataset.tm));
+  $$('[data-ph]',book).forEach(f=>f.onclick=e=>{if(e.target.closest('[data-cap]'))return;if(!decorating)photoBox(r,f.dataset.ph,el)});
+  bindCaptions(book);
+  $('#decoBtn').onclick=()=>toggleDecorate(!decorating);
+  drawStickers();bindStickers(book);if(decorating){document.body.classList.add('decorating');$('#decoBtn').classList.add('on')}}
