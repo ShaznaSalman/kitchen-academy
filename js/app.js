@@ -144,3 +144,13 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
       <h2 class="label">Instructions</h2>
       ${sidePh?pol(sidePh,'side'):''}
       <ol class="steps">${(r.steps||[]).map((s,i)=>`<li><span class="n">${i+1}</span><div><p>${esc(s.t)}</p>${s.timer?`<button class="chip" data-tm="${s.timer}">⏱ ${fmtSec(s.timer)}</button>`:''}${s.w?`<p class="why">♡ ${esc(s.w)}</p>`:''}</div></li>`).join('')||'<li class="hint">No steps written yet — tap ✎ Edit to add them.</li>'}</ol>
+      ${r.notes?`<div class="notes"><h3>Notes</h3><p>${esc(r.notes).replace(/\n/g,'<br>')}</p></div>`:''}
+      ${gallery.length?`<div class="gallery">${gallery.map(g=>pol(g,'mini')).join('')}</div>`:''}
+      ${diaryHTML(r)}
+      <div class="enjoy">${art('enjoy')}</div>
+    </section>
+  </article>`;
+  const book=$('#book');
+  $('#sM').onclick=()=>{if(servings>1){servings--;drawRecipe(el)}};$('#sP').onclick=()=>{if(servings<60){servings++;drawRecipe(el)}};$('#sR')&&($('#sR').onclick=()=>{servings=r.serves;drawRecipe(el)});
+  $$('#ing li[data-n]').forEach(li=>li.onclick=()=>{const n=+li.dataset.n;got.has(n)?got.delete(n):got.add(n);li.classList.toggle('got')});
+  $('#toList').onclick=()=>{const k=servings/(r.serves||1)*panK;let c=0;(r.ing||[]).forEach((i,n)=>{if(!i[3]&&!got.has(n)){S.list.push({t:[i[0]!=null?fmtQ(i[0]*k):'',i[1],i[2]].filter(Boolean).join(' '),from:r.name,got:false});c++}});save();toast(c?`${c} things added to your shopping list`:'You already have everything!','🛒')};
