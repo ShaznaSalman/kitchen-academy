@@ -163,3 +163,12 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
   bindCaptions(book);
   $('#decoBtn').onclick=()=>toggleDecorate(!decorating);
   drawStickers();bindStickers(book);if(decorating){document.body.classList.add('decorating');$('#decoBtn').classList.add('on')}}
+/* type a caption right on the polaroid's white strip; it saves when you click away or press Enter */
+function bindCaptions(root){$$('[data-cap]',root).forEach(c=>{if(!c.isContentEditable)c.setAttribute('contenteditable','true');
+  c.onclick=e=>e.stopPropagation();
+  c.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();c.blur()}if(e.key==='Escape'){c.textContent=((cur&&cur.captions)||{})[c.dataset.cap]||'';c.blur()}if(c.textContent.length>=48&&e.key.length===1&&!getSelection().toString())e.preventDefault()};
+  c.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s+/g,' ').slice(0,48))};
+  let tm=0;c.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>c.onblur(true),700)};
+  c.onblur=quiet=>{clearTimeout(tm);if(!cur)return;const v=c.textContent.replace(/\s+/g,' ').trim().slice(0,48),ref=c.dataset.cap;if(quiet!==true)c.textContent=v;if(v===((cur.captions||{})[ref]||''))return;
+    const R=JSON.parse(JSON.stringify(cur));R.captions={...(R.captions||{})};if(v)R.captions[ref]=v;else delete R.captions[ref];putR(R);cur=R;
+    $$(`[data-cap="${CSS.escape(ref)}"]`).forEach(x=>{if(x!==c)x.textContent=v});if(quiet!==true)toast(v?'Caption saved':'Caption removed','✎')}})}
