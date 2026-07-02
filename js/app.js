@@ -172,3 +172,8 @@ function bindCaptions(root){$$('[data-cap]',root).forEach(c=>{if(!c.isContentEdi
   c.onblur=quiet=>{clearTimeout(tm);if(!cur)return;const v=c.textContent.replace(/\s+/g,' ').trim().slice(0,48),ref=c.dataset.cap;if(quiet!==true)c.textContent=v;if(v===((cur.captions||{})[ref]||''))return;
     const R=JSON.parse(JSON.stringify(cur));R.captions={...(R.captions||{})};if(v)R.captions[ref]=v;else delete R.captions[ref];putR(R);cur=R;
     $$(`[data-cap="${CSS.escape(ref)}"]`).forEach(x=>{if(x!==c)x.textContent=v});if(quiet!==true)toast(v?'Caption saved':'Caption removed','✎')}})}
+function photoBox(r,ref,el){const cap=(r.captions||{})[ref]||'',all=r.photos||[],at=all.indexOf(ref),N=all.length;
+  const m=modal(`${N>1?`<button class="lbnav prev" id="pbPrev" aria-label="Previous photo">‹</button><button class="lbnav next" id="pbNext" aria-label="Next photo">›</button><p class="lbcount hand">${at+1} / ${N}</p>`:''}<figure class="polaroid photo lbpol" style="--rot:${at%2?1.5:-1.5}deg"><div class="ph"><img data-ref="${esc(ref)}" alt=""></div><input class="pcapin" id="pbCap" maxlength="48" placeholder="write a caption…" value="${esc(cap)}" aria-label="Caption"></figure>
+    <div class="row"><button class="btn" id="pbCover">★ Use as main photo</button><button class="btn" id="pbDel">🗑 Remove from page</button><button class="btn primary" id="pbOk">✓ Done</button></div>`,'wide');hydrate(m);
+  const clone=()=>JSON.parse(JSON.stringify(r)),redraw=R=>{putR(R);r=cur=R;drawRecipe(el);hydrate(el)};
+  const saveCap=()=>{const v=$('#pbCap').value.trim();if(v===((r.captions||{})[ref]||''))return;const R=clone();R.captions={...(R.captions||{})};if(v)R.captions[ref]=v;else delete R.captions[ref];redraw(R)};
