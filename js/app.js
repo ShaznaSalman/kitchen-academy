@@ -177,3 +177,11 @@ function photoBox(r,ref,el){const cap=(r.captions||{})[ref]||'',all=r.photos||[]
     <div class="row"><button class="btn" id="pbCover">★ Use as main photo</button><button class="btn" id="pbDel">🗑 Remove from page</button><button class="btn primary" id="pbOk">✓ Done</button></div>`,'wide');hydrate(m);
   const clone=()=>JSON.parse(JSON.stringify(r)),redraw=R=>{putR(R);r=cur=R;drawRecipe(el);hydrate(el)};
   const saveCap=()=>{const v=$('#pbCap').value.trim();if(v===((r.captions||{})[ref]||''))return;const R=clone();R.captions={...(R.captions||{})};if(v)R.captions[ref]=v;else delete R.captions[ref];redraw(R)};
+  $('#pbCap').onkeydown=e=>{if(e.key==='Enter'){saveCap();closeModal()}};$('#pbCap').onchange=saveCap;
+  $('#pbOk').onclick=()=>{saveCap();closeModal()};
+  if(N>1){const go=d=>{saveCap();const R=cur,L=R.photos||[];if(!L.length)return;const nx=L[(Math.max(0,L.indexOf(ref))+d+L.length)%L.length];closeModal();photoBox(R,nx,el)};
+    $('#pbPrev').onclick=()=>go(-1);$('#pbNext').onclick=()=>go(1);
+    const key=e=>{if(!m.isConnected)return removeEventListener('keydown',key);if(e.target.id==='pbCap')return;if(e.key==='ArrowLeft'){removeEventListener('keydown',key);go(-1)}else if(e.key==='ArrowRight'){removeEventListener('keydown',key);go(1)}};
+    addEventListener('keydown',key)}
+  $('#pbCover').onclick=async()=>{saveCap();const R=clone();R.photos=[ref,...R.photos.filter(x=>x!==ref)];if(R.art&&!await ask('Show this photo instead of the drawing at the top of the page?',{ok:'Use the photo',ic:'📷'}))return;R.art=R.art?'':R.art;closeModal();redraw(R)};
+  $('#pbDel').onclick=()=>{const R=clone();R.photos=R.photos.filter(x=>x!==ref);if(R.captions)delete R.captions[ref];closeModal();redraw(R);if(!allRecipes().some(x=>(x.photos||[]).includes(ref)))dropImage(ref);toast('Photo removed','🗑')}}
