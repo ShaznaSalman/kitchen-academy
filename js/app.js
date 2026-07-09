@@ -197,3 +197,13 @@ function moreMenu(r){const mine=!isBuiltIn(r.id),edited=!!S.edits[r.id];
   $('#mmCopy').onclick=()=>{const R=JSON.parse(JSON.stringify(r));R.id=uid('my_');R.mine=true;R.name=r.name+' (my version)';S.mine.push(R);S.look[R.id]=JSON.parse(JSON.stringify(lookOf(r)));save();closeModal();location.hash='#/r/'+R.id;toast('Copy added to your journal','⧉')};
   $('#mmRestore')&&($('#mmRestore').onclick=async()=>{if(!await ask('Undo all your edits to this recipe?',{ok:'Restore it',ic:'↺'}))return;delete S.edits[r.id];save();closeModal();route()});
   $('#mmLook').onclick=()=>{delete S.look[r.id];save();closeModal();route()};
+  $('#mmDel').onclick=async()=>{if(!await ask(mine?`Delete “${r.name}” and its photos? This can’t be undone.`:`Remove “${r.name}” from your journal?`,{ok:mine?'Delete':'Remove',danger:true,ic:'🗑'}))return;
+    if(mine){S.mine=S.mine.filter(x=>x.id!==r.id);(r.photos||[]).forEach(dropImage);delete S.look[r.id]}else S.hidden.push(r.id);
+    S.fav=S.fav.filter(x=>x!==r.id);save();closeModal();location.hash='#/';toast(mine?'Recipe deleted':'Recipe removed','🗑')}}
+function markCooked(r){S.cooked[r.id]=(S.cooked[r.id]||0)+1;S.pts+=20;(S.diary[r.id]=S.diary[r.id]||[]).push({d:today(),s:0,n:''});save();petals();toast(`${r.name} — made! +20 points`,'🎉');checkBadges();refreshDiary(r);
+  const here=location.hash;setTimeout(()=>{if(location.hash===here&&!$('#modal'))diaryModal(r,S.diary[r.id].length-1,true)},350)}
+
+/* ---------- stickers & decorate mode ---------- */
+const isEmo=k=>k.startsWith('emo:'),isTxt=k=>k.startsWith('txt:'),isPen=k=>!!ART[k]?.stamp||isTxt(k);
+const PENS=['','#5b4636','#c8434b','#e0868f','#e3a33f','#6f9a5a','#55649a','#9b86c4','#fffaf0'];
+function stickerSVG(k,mode){if(k.startsWith('img_')||k.startsWith('http'))return`<img data-ref="${esc(k)}" alt="" draggable="false">`;
