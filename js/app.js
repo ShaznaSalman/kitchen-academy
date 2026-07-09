@@ -207,3 +207,10 @@ function markCooked(r){S.cooked[r.id]=(S.cooked[r.id]||0)+1;S.pts+=20;(S.diary[r
 const isEmo=k=>k.startsWith('emo:'),isTxt=k=>k.startsWith('txt:'),isPen=k=>!!ART[k]?.stamp||isTxt(k);
 const PENS=['','#5b4636','#c8434b','#e0868f','#e3a33f','#6f9a5a','#55649a','#9b86c4','#fffaf0'];
 function stickerSVG(k,mode){if(k.startsWith('img_')||k.startsWith('http'))return`<img data-ref="${esc(k)}" alt="" draggable="false">`;
+  if(isEmo(k))return`<svg class="art emo" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="57" font-size="78" text-anchor="middle" dominant-baseline="middle">${esc(k.slice(4))}</text></svg>`;
+  if(isTxt(k)){const t=k.slice(4),w=Math.max(70,[...t].length*19+28);return`<svg class="art wtxt" viewBox="0 0 ${w} 62" aria-hidden="true"><text x="${w/2}" y="42" font-size="36" text-anchor="middle" fill="currentColor" textLength="${w-24}" lengthAdjust="spacingAndGlyphs">${esc(t)}</text></svg>`}
+  return art(k,'',mode)}
+function drawStickers(){const book=$('#book');if(!book)return;$$('.stk',book).forEach(s=>s.remove());const L=lookOf(cur);
+  L.deco.forEach((d,i)=>{const pg=$(`.page[data-p="${d.p==='R'?'R':'L'}"]`,book);pg.insertAdjacentHTML('beforeend',`<div class="stk${isPen(d.k)?' stamp':''}${d.o?' cut':''}${i===selSt?' sel':''}" data-i="${i}" style="left:${d.x}%;top:${d.y}%;--s:${d.s};--r:${d.r||0}deg${d.c?';--stc:'+d.c:''}">${stickerSVG(d.k,L.style.art)}</div>`)});
+  hydrate(book);drawStkBar()}
+function drawStkBar(){$('#stkBar')?.remove();if(!decorating||selSt<0)return;const st=$(`.stk[data-i="${selSt}"]`);if(!st)return;
