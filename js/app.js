@@ -185,3 +185,15 @@ function photoBox(r,ref,el){const cap=(r.captions||{})[ref]||'',all=r.photos||[]
     addEventListener('keydown',key)}
   $('#pbCover').onclick=async()=>{saveCap();const R=clone();R.photos=[ref,...R.photos.filter(x=>x!==ref)];if(R.art&&!await ask('Show this photo instead of the drawing at the top of the page?',{ok:'Use the photo',ic:'📷'}))return;R.art=R.art?'':R.art;closeModal();redraw(R)};
   $('#pbDel').onclick=()=>{const R=clone();R.photos=R.photos.filter(x=>x!==ref);if(R.captions)delete R.captions[ref];closeModal();redraw(R);if(!allRecipes().some(x=>(x.photos||[]).includes(ref)))dropImage(ref);toast('Photo removed','🗑')}}
+function moreMenu(r){const mine=!isBuiltIn(r.id),edited=!!S.edits[r.id];
+  const m=modal(`<h2 class="script">${esc(r.name)}</h2><div class="stack">
+    <button class="btn" id="mmPlan">📅 Add to my meal plan</button>
+    <button class="btn" id="mmCopy">⧉ Make a copy to customise</button>
+    ${edited?'<button class="btn" id="mmRestore">↺ Restore the original recipe</button>':''}
+    <button class="btn" id="mmLook">✿ Reset page decorations</button>
+    <button class="btn danger" id="mmDel">🗑 ${mine?'Delete this recipe':'Remove from my journal'}</button></div>
+    ${mine?'':'<p class="hint">Removed recipes can be brought back from <b>My kitchen</b>.</p>'}`);
+  $('#mmPlan').onclick=()=>dayPicker(r);
+  $('#mmCopy').onclick=()=>{const R=JSON.parse(JSON.stringify(r));R.id=uid('my_');R.mine=true;R.name=r.name+' (my version)';S.mine.push(R);S.look[R.id]=JSON.parse(JSON.stringify(lookOf(r)));save();closeModal();location.hash='#/r/'+R.id;toast('Copy added to your journal','⧉')};
+  $('#mmRestore')&&($('#mmRestore').onclick=async()=>{if(!await ask('Undo all your edits to this recipe?',{ok:'Restore it',ic:'↺'}))return;delete S.edits[r.id];save();closeModal();route()});
+  $('#mmLook').onclick=()=>{delete S.look[r.id];save();closeModal();route()};
