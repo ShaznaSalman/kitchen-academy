@@ -228,3 +228,10 @@ function bindStickers(book){
       st.style.left=d.x+'%';st.style.top=d.y+'%'};
     const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);if(moved){setLook(cur.id,{deco:L.deco});S.decorated=1;save();checkBadges()}};
     addEventListener('pointermove',move);addEventListener('pointerup',up)})}
+function toggleDecorate(on){decorating=on;selSt=-1;document.body.classList.toggle('decorating',on);$('#decoBtn')?.classList.toggle('on',on);$('#tray')?.remove();drawStickers();
+  if(!on)return;const st=lookOf(cur).style;
+  document.body.insertAdjacentHTML('beforeend',`<aside class="tray paper" id="tray"><div class="tray-head"><div class="tabs2"><button class="on" data-t="stk">✿ Stickers</button><button data-t="sty">🎨 Page style</button></div>
+    <span class="hint">Drag a sticker onto the page (or click it) · drag to move · arrows nudge · Delete removes</span><button class="btn primary sm" id="trayDone">✓ Done</button></div>
+    <div class="tray-body" id="trayStk">${paletteChips()}<div id="stkPane" class="stkpane" data-art="${esc(lookOf(cur).style.art||'')}"></div></div>
+    <div class="tray-body" id="traySty" hidden>${styleHTML(st)}<div class="row"><button class="btn sm" id="clrStk">Remove all stickers</button><button class="btn sm" id="defStk">Reset to the original look</button></div></div></aside>`);
+  const tray=$('#tray');hydrate(tray);$('#tray').style.setProperty('--acc',getComputedStyle($('#book')).getPropertyValue('--acc'));
