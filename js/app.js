@@ -244,3 +244,13 @@ function toggleDecorate(on){decorating=on;selSt=-1;document.body.classList.toggl
 let trayGrp='doodle',dragJustEnded=false;
 /* the sticker palette, shared by the Decorate tray and the recipe editor; add(k, at) places a sticker, at = drop point */
 const paletteChips=()=>`<div class="chips2" role="tablist">${STICKER_GROUPS.map(([g,n])=>`<button type="button" data-g="${g}" class="${g===trayGrp?'on':''}">${n}</button>`).join('')}</div>`;
+function bindPalette(root,add){const pane=$('.stkpane',root),draw=()=>drawPane(pane,add);pane._draw=draw;draw();
+  $$('.chips2 button',root).forEach(b=>b.onclick=()=>{trayGrp=b.dataset.g;$$('.chips2 button',root).forEach(x=>x.classList.toggle('on',x===b));draw()});
+  pane.onclick=e=>{if(dragJustEnded)return;const b=e.target.closest('[data-k]');if(b)add(b.dataset.k)};
+  pane.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(b)dragNew(e,b.dataset.k,add)})}
+/* drag a new sticker out of the palette: a little ghost follows the pointer and it is placed where you let go */
+/* scroll the page while something is dragged near the top or bottom edge (the Decorate tray counts as the bottom) */
+function edgeScroll(){let y=-1;const t=setInterval(()=>{if(y<0)return;const bot=$('#tray')?.getBoundingClientRect().top||innerHeight;if(y<80)scrollBy(0,-14);else if(y>bot-60&&y<bot)scrollBy(0,14)},16);
+  return{at:v=>y=v,stop:()=>clearInterval(t)}}
+function dragNew(e,k,add){if(e.button>0)return;if(e.pointerType==='mouse')e.preventDefault();const sx=e.clientX,sy=e.clientY,col=getComputedStyle(e.target.closest('[data-k]')).color,es=edgeScroll();let gh=null;
+  const mv=ev=>{es.at(ev.clientY);if(!gh){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;gh=document.createElement('div');gh.className='stk-ghost'+(isPen(k)?' stamp':'');gh.style.color=col;gh.innerHTML=stickerSVG(k,document.querySelector('.stkpane')?.dataset.art);hydrate(gh);document.body.appendChild(gh);document.body.classList.add('dragging-stk')}
