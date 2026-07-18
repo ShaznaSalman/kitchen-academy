@@ -235,3 +235,12 @@ function toggleDecorate(on){decorating=on;selSt=-1;document.body.classList.toggl
     <div class="tray-body" id="trayStk">${paletteChips()}<div id="stkPane" class="stkpane" data-art="${esc(lookOf(cur).style.art||'')}"></div></div>
     <div class="tray-body" id="traySty" hidden>${styleHTML(st)}<div class="row"><button class="btn sm" id="clrStk">Remove all stickers</button><button class="btn sm" id="defStk">Reset to the original look</button></div></div></aside>`);
   const tray=$('#tray');hydrate(tray);$('#tray').style.setProperty('--acc',getComputedStyle($('#book')).getPropertyValue('--acc'));
+  $$('.tabs2 button',tray).forEach(b=>b.onclick=()=>{$$('.tabs2 button',tray).forEach(x=>x.classList.toggle('on',x===b));$('#trayStk').hidden=b.dataset.t!=='stk';$('#traySty').hidden=b.dataset.t!=='sty'});
+  $('#trayDone').onclick=()=>toggleDecorate(false);
+  bindPalette($('#trayStk'),addSticker);
+  bindStyle($('#traySty'),st,ns=>{setLook(cur.id,{style:ns});{const pp=$('#stkPane');if(pp){pp.dataset.art=ns.art||'';pp._draw&&pp._draw()}}S.decorated=1;save();const keep=decorating;drawRecipe($('#app'));hydrate($('#app'));if(keep){decorating=true;document.body.classList.add('decorating');$('#decoBtn').classList.add('on')}});
+  $('#clrStk').onclick=()=>{setLook(cur.id,{deco:[]});selSt=-1;drawStickers()};
+  $('#defStk').onclick=()=>{delete S.look[cur.id];save();toggleDecorate(false);drawRecipe($('#app'));hydrate($('#app'));toggleDecorate(true)}}
+let trayGrp='doodle',dragJustEnded=false;
+/* the sticker palette, shared by the Decorate tray and the recipe editor; add(k, at) places a sticker, at = drop point */
+const paletteChips=()=>`<div class="chips2" role="tablist">${STICKER_GROUPS.map(([g,n])=>`<button type="button" data-g="${g}" class="${g===trayGrp?'on':''}">${n}</button>`).join('')}</div>`;
