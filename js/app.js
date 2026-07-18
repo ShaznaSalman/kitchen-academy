@@ -219,3 +219,12 @@ function drawStkBar(){$('#stkBar')?.remove();if(!decorating||selSt<0)return;cons
     ({rl:()=>d.r=(d.r||0)-12,rr:()=>d.r=(d.r||0)+12,dn:()=>d.s=Math.max(.2,+(d.s*.85).toFixed(2)),up:()=>d.s=Math.min(4,+(d.s*1.15).toFixed(2)),
       fr:()=>{L.deco.splice(selSt,1);L.deco.push(d);selSt=L.deco.length-1},ol:()=>{d.o=d.o?0:1},cl:()=>{d.c=PENS[(PENS.indexOf(d.c||'')+1)%PENS.length]},cp:()=>{L.deco.push({...d,x:d.x+4,y:d.y+3});selSt=L.deco.length-1},rm:()=>{L.deco.splice(selSt,1);selSt=-1}})[b.dataset.a]();
     setLook(cur.id,{deco:L.deco});S.decorated=1;save();drawStickers()}})}
+function bindStickers(book){
+  book.addEventListener('pointerdown',e=>{if(!decorating)return;const st=e.target.closest('.stk');if(!st){if(!e.target.closest('.stkbar')){selSt=-1;drawStickers()}return}
+    e.preventDefault();const i=+st.dataset.i;if(i!==selSt){selSt=i;$$('.stk.sel',book).forEach(x=>x.classList.remove('sel'));st.classList.add('sel');drawStkBar()}
+    const L=lookOf(cur),d=L.deco[i],pg0=st.parentElement.getBoundingClientRect(),ox=e.clientX-(pg0.left+d.x/100*pg0.width),oy=e.clientY-(pg0.top+d.y/100*pg0.height);let moved=false;
+    const move=ev=>{moved=true;const pages=$$('.page',book),pg=pages.find(p=>{const b=p.getBoundingClientRect();return ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom})||st.parentElement;
+      if(pg!==st.parentElement)pg.appendChild(st);const b=pg.getBoundingClientRect();d.p=pg.dataset.p;d.x=+((ev.clientX-ox-b.left)/b.width*100).toFixed(1);d.y=+((ev.clientY-oy-b.top)/b.height*100).toFixed(1);
+      st.style.left=d.x+'%';st.style.top=d.y+'%'};
+    const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);if(moved){setLook(cur.id,{deco:L.deco});S.decorated=1;save();checkBadges()}};
+    addEventListener('pointermove',move);addEventListener('pointerup',up)})}
