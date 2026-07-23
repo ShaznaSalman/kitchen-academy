@@ -261,3 +261,9 @@ function dragNew(e,k,add){if(e.button>0)return;if(e.pointerType==='mouse')e.prev
 function drawPane(pane=$('#stkPane'),add=addSticker){if(!pane)return;const g=STICKER_GROUPS.find(x=>x[0]===trayGrp)||STICKER_GROUPS[0];
   const btn=k=>`<button type="button" data-k="${k}" title="${esc(ART[k].n)}" class="${ART[k].stamp?'stamp':''}">${art(k,'',pane.dataset.art)}</button>`;
   const inp=(id,ph,lbl)=>`<div class="stkadd"><input id="${id}" placeholder="${ph}" maxlength="${id==='emoIn'?12:40}"><button type="button" class="btn sm" data-add="${id}">${lbl}</button></div>`;
+  pane.innerHTML=g[0]==='emoji'?inp('emoIn','type or paste any emoji…','+ Add')+`<div class="stkgrid emos">${EMOJI.map(e=>`<button type="button" data-k="emo:${e}" title="${e}">${e}</button>`).join('')}</div>`
+    :g[0]==='words'?inp('txtIn','write your own words… e.g. Nana’s secret!','+ Add words')+`<div class="stkgrid wide">${g[2].map(btn).join('')}</div>`
+    :g[0]==='mine'?`<div class="stkgrid">${S.stickers.map(k=>`<button type="button" data-k="${k}" class="mine-stk"><img data-ref="${k}" alt="" draggable="false"></button>`).join('')}<label class="upstk" title="Upload your own sticker (PNG with a transparent background works best)">⬆<small>upload a picture</small><input type="file" accept="image/*" hidden id="stkUp"></label></div><p class="hint">Tip: cut-out PNGs (transparent background) look like real stickers. Turn on the white edge with ◌.</p>`
+    :`<div class="stkgrid">${g[2].map(btn).join('')}</div>`;
+  hydrate(pane);
+  $$('[data-add]',pane).forEach(b=>{const i=$('#'+b.dataset.add),go=()=>{const v=i.value.trim();if(!v)return i.focus();add((b.dataset.add==='emoIn'?'emo:':'txt:')+v);i.value=''};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});
