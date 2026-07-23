@@ -254,3 +254,10 @@ function edgeScroll(){let y=-1;const t=setInterval(()=>{if(y<0)return;const bot=
   return{at:v=>y=v,stop:()=>clearInterval(t)}}
 function dragNew(e,k,add){if(e.button>0)return;if(e.pointerType==='mouse')e.preventDefault();const sx=e.clientX,sy=e.clientY,col=getComputedStyle(e.target.closest('[data-k]')).color,es=edgeScroll();let gh=null;
   const mv=ev=>{es.at(ev.clientY);if(!gh){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;gh=document.createElement('div');gh.className='stk-ghost'+(isPen(k)?' stamp':'');gh.style.color=col;gh.innerHTML=stickerSVG(k,document.querySelector('.stkpane')?.dataset.art);hydrate(gh);document.body.appendChild(gh);document.body.classList.add('dragging-stk')}
+    gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px'};
+  const end=()=>{es.stop();removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',cancel);gh&&gh.remove();document.body.classList.remove('dragging-stk')},cancel=()=>{end();gh=null};
+  const up=ev=>{end();if(!gh)return;dragJustEnded=true;setTimeout(()=>dragJustEnded=false,60);add(k,{x:ev.clientX,y:ev.clientY})};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',cancel)}
+function drawPane(pane=$('#stkPane'),add=addSticker){if(!pane)return;const g=STICKER_GROUPS.find(x=>x[0]===trayGrp)||STICKER_GROUPS[0];
+  const btn=k=>`<button type="button" data-k="${k}" title="${esc(ART[k].n)}" class="${ART[k].stamp?'stamp':''}">${art(k,'',pane.dataset.art)}</button>`;
+  const inp=(id,ph,lbl)=>`<div class="stkadd"><input id="${id}" placeholder="${ph}" maxlength="${id==='emoIn'?12:40}"><button type="button" class="btn sm" data-add="${id}">${lbl}</button></div>`;
