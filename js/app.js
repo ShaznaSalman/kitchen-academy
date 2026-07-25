@@ -274,3 +274,11 @@ function dropPos(at,box,s,widthPct){const w=s*widthPct;return{x:+Math.max(-w/2,M
 const inBox=(at,b)=>at.x>=b.left&&at.x<=b.right&&at.y>=b.top&&at.y<=b.bottom;
 function addSticker(k,at){const book=$('#book'),cy=innerHeight/2,pages=$$('.page',book),s=defSize(k),L=lookOf(cur),extra={r:Math.round((Math.random()-.5)*16),...(isEmo(k)?{o:1}:{})};
   if(at){const pg=pages.find(p=>inBox(at,p.getBoundingClientRect()));if(!pg)return toast('Drop it onto the recipe page','✿');
+    L.deco.push({k,p:pg.dataset.p,...dropPos(at,pg.getBoundingClientRect(),s,15),s,...extra})}
+  else{let pg=pages.find(p=>{const b=p.getBoundingClientRect();return cy>=b.top&&cy<=b.bottom&&b.left+b.width/2>innerWidth/2-1})||pages.find(p=>{const b=p.getBoundingClientRect();return cy>=b.top&&cy<=b.bottom})||pages[0];
+    const b=pg.getBoundingClientRect();L.deco.push({k,p:pg.dataset.p,x:40+Math.random()*16,y:Math.max(2,Math.min(90,(cy-b.top)/b.height*100-6)),s,...extra})}
+  selSt=L.deco.length-1;setLook(cur.id,{deco:L.deco});S.decorated=1;save();drawStickers();checkBadges()}
+/* shared paper / colour / tape pickers */
+function styleHTML(st){return`<div class="stygrid">
+  <div><h4>Paper</h4><div class="sw">${Object.entries(PAPERS).map(([k,n])=>`<button data-sty="paper" data-v="${k}" class="pap paper-${k}${st.paper===k?' on':''}" title="${n}"><span>${n}</span></button>`).join('')}</div></div>
+  <div><h4>Colour</h4><div class="sw">${Object.entries(ACCENTS).map(([k,[a,b]])=>`<button data-sty="accent" data-v="${k}" class="dot${st.accent===k?' on':''}" title="${k}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('')}</div></div>
