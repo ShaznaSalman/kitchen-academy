@@ -267,3 +267,10 @@ function drawPane(pane=$('#stkPane'),add=addSticker){if(!pane)return;const g=STI
     :`<div class="stkgrid">${g[2].map(btn).join('')}</div>`;
   hydrate(pane);
   $$('[data-add]',pane).forEach(b=>{const i=$('#'+b.dataset.add),go=()=>{const v=i.value.trim();if(!v)return i.focus();add((b.dataset.add==='emoIn'?'emo:':'txt:')+v);i.value=''};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});
+  $('#stkUp',pane)&&($('#stkUp',pane).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const id=await saveImage(f,{max:600,alpha:true});S.stickers.push(id);save();drawPane(pane,add);add(id)}catch(err){toast('That file isn’t a picture I can read','⚠️')}})}
+const defSize=k=>ART[k]?.food?1.3:ART[k]?.stamp?1.1:isTxt(k)?+Math.min(3.2,.8+[...k].length*.09).toFixed(2):isEmo(k)?.55:.8;
+/* where a dropped sticker goes, in % of a surface; the sticker is centred on the drop point */
+function dropPos(at,box,s,widthPct){const w=s*widthPct;return{x:+Math.max(-w/2,Math.min(100-w/2,(at.x-box.left)/box.width*100-w/2)).toFixed(1),y:+Math.max(-4,Math.min(98,(at.y-box.top)/box.height*100-w*box.width/box.height/2)).toFixed(1)}}
+const inBox=(at,b)=>at.x>=b.left&&at.x<=b.right&&at.y>=b.top&&at.y<=b.bottom;
+function addSticker(k,at){const book=$('#book'),cy=innerHeight/2,pages=$$('.page',book),s=defSize(k),L=lookOf(cur),extra={r:Math.round((Math.random()-.5)*16),...(isEmo(k)?{o:1}:{})};
+  if(at){const pg=pages.find(p=>inBox(at,p.getBoundingClientRect()));if(!pg)return toast('Drop it onto the recipe page','✿');
