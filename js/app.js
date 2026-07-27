@@ -286,3 +286,13 @@ function styleHTML(st){return`<div class="stygrid">
   <div><h4>Title lettering</h4><div class="sw">${TITLE_FONTS.map(f=>`<button data-sty="font" data-v="${f}" class="fnt${st.font===f?' on':''}" style="font-family:'${f}'">Aa</button>`).join('')}</div></div>
   <div class="wide"><h4>Drawing style</h4><div class="sw">${[['','Journal default'],...ART_STYLES].map(([k,n])=>`<button data-sty="art" data-v="${k}" class="artsw${(st.art||'').split(':')[0]===k?' on':''}" title="${n}">${k?art('strawberry','',(st.art||'').split(':')[0]===k?st.art:k):'<b>✿</b>'}<span>${k?n:'Same as journal'}</span></button>`).join('')}</div>${duoHTML((st.art||'').startsWith('block:')?st.art.slice(6):curDuo(),(st.art||artStyle()).startsWith('block'))}${inkHTML((st.art||'').startsWith('blueink:')?st.art.slice(8):curInk(),(st.art||artStyle()).startsWith('blueink'))}</div>
   <div><h4>Page corner</h4><div class="sw">${Object.entries(CORNERS).map(([k,n])=>`<button data-sty="corner" data-v="${k}" class="cnr${st.corner===k?' on':''}" title="${n}"><i class="cprev">${k==='none'?'':`<span class="corner c-${k}${k==='lace'?' lace':''}"></span>`}</i><span>${n}</span></button>`).join('')}</div></div></div>`}
+function bindStyle(root,st,cb){const row=$('.duorow:not(.inkrow)',root),irow=$('.inkrow',root);
+  $$('[data-sty]',root).forEach(b=>b.onclick=e=>{e.preventDefault();let v=b.dataset.v;if(b.dataset.sty==='art'&&v==='block'&&row)v='block:'+row._duo();
+    if(b.dataset.sty==='art'&&v==='blueink'&&irow)v='blueink:'+irow._ink();
+    st[b.dataset.sty]=v;$$(`[data-sty="${b.dataset.sty}"]`,root).forEach(x=>x.classList.toggle('on',x===b));
+    if(b.dataset.sty==='art'){const ef=v||artStyle();if(row)row.hidden=!ef.startsWith('block');if(irow)irow.hidden=!ef.startsWith('blueink')}cb({...st})});
+  /* the pen colour of the ink doodle */
+  irow&&bindInk(irow,c=>{st.art='blueink:'+c;$$('[data-sty="art"]',root).forEach(x=>x.classList.toggle('on',x.dataset.v==='blueink'));
+    const bb=$('[data-sty="art"][data-v="blueink"]',root);if(bb)bb.firstElementChild.outerHTML=art('strawberry','',st.art);cb({...st})});
+  /* the two inks of the two-tone print */
+  row&&bindDuo(row,d=>{st.art='block:'+d;$$('[data-sty="art"]',root).forEach(x=>x.classList.toggle('on',x.dataset.v==='block'));
