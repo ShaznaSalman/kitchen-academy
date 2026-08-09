@@ -296,3 +296,14 @@ function bindStyle(root,st,cb){const row=$('.duorow:not(.inkrow)',root),irow=$('
     const bb=$('[data-sty="art"][data-v="blueink"]',root);if(bb)bb.firstElementChild.outerHTML=art('strawberry','',st.art);cb({...st})});
   /* the two inks of the two-tone print */
   row&&bindDuo(row,d=>{st.art='block:'+d;$$('[data-sty="art"]',root).forEach(x=>x.classList.toggle('on',x.dataset.v==='block'));
+    const bb=$('[data-sty="art"][data-v="block"]',root);if(bb)bb.firstElementChild.outerHTML=art('strawberry','',st.art);cb({...st})})}
+/* Ink doodle: preset pen colours plus a colour picker */
+function inkHTML(c,show){c=hexOf(c)||BLUE;
+  return`<div class="duorow inkrow"${show?'':' hidden'}><h5>Pen colour <small>any ink you like</small></h5><div class="sw">${INKS.map(([x,n])=>`<button type="button" class="duo ink${x===c?' on':''}" data-ink="${x}" title="${n}"><i style="background:${x}"></i></button>`).join('')}
+    <label class="duopick" title="Mix your own ink"><input type="color" class="inkC" value="${c}"><span>mix my own</span></label></div></div>`}
+function bindInk(row,set){const I=$('.inkC',row);let tm=0;row._ink=()=>I.value.toLowerCase();
+  const mark=()=>$$('[data-ink]',row).forEach(x=>x.classList.toggle('on',x.dataset.ink===row._ink()));
+  $$('[data-ink]',row).forEach(b=>b.onclick=e=>{e.preventDefault();I.value=b.dataset.ink;mark();set(row._ink())});
+  I.oninput=()=>{mark();clearTimeout(tm);tm=setTimeout(()=>set(row._ink()),140)}}
+/* Two-tone print: preset ink pairs plus two colour pickers */
+function duoHTML(duo,show){const[a,b]=(duoOf(duo)||DUO_DEF).split(':');
