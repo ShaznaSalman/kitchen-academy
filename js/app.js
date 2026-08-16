@@ -307,3 +307,13 @@ function bindInk(row,set){const I=$('.inkC',row);let tm=0;row._ink=()=>I.value.t
   I.oninput=()=>{mark();clearTimeout(tm);tm=setTimeout(()=>set(row._ink()),140)}}
 /* Two-tone print: preset ink pairs plus two colour pickers */
 function duoHTML(duo,show){const[a,b]=(duoOf(duo)||DUO_DEF).split(':');
+  return`<div class="duorow"${show?'':' hidden'}><h5>Two-tone inks <small>pick a pair, or mix your own</small></h5><div class="sw">${DUOS.map(([d,n])=>{const[x,y]=d.split(':');return`<button type="button" class="duo${d===a+':'+b?' on':''}" data-duo="${d}" title="${n}"><i style="background:${x}"></i><i style="background:${y}"></i></button>`}).join('')}
+    <label class="duopick" title="Bright ink"><input type="color" class="duoA" value="${a}"><span>bright</span></label><label class="duopick" title="Dark ink"><input type="color" class="duoB" value="${b}"><span>dark</span></label></div></div>`}
+function bindDuo(row,set){const A=$('.duoA',row),B=$('.duoB',row);let tm=0;
+  row._duo=()=>A.value.toLowerCase()+':'+B.value.toLowerCase();
+  const mark=()=>{const d=row._duo();$$('[data-duo]',row).forEach(x=>x.classList.toggle('on',x.dataset.duo===d))};
+  $$('[data-duo]',row).forEach(b=>b.onclick=e=>{e.preventDefault();[A.value,B.value]=b.dataset.duo.split(':');mark();set(row._duo())});
+  [A,B].forEach(i=>i.oninput=()=>{mark();clearTimeout(tm);tm=setTimeout(()=>set(row._duo()),140)})}
+
+/* ---------- printing: each page fitted to its own A4 sheet, photos included ---------- */
+const SHEET=[786,1114];/* A4 in CSS px, less a hair so rounding never spills onto a second sheet */
