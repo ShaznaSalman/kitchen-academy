@@ -317,3 +317,16 @@ function bindDuo(row,set){const A=$('.duoA',row),B=$('.duoB',row);let tm=0;
 
 /* ---------- printing: each page fitted to its own A4 sheet, photos included ---------- */
 const SHEET=[786,1114];/* A4 in CSS px, less a hair so rounding never spills onto a second sheet */
+const pdfName=r=>`${r.name} – recipe from ${S.settings.title}`;
+let titleBefore='';
+addEventListener('beforeprint',()=>{if(cur&&$('#book')&&location.hash.startsWith('#/r/')){titleBefore=document.title;document.title=pdfName(cur)}});
+addEventListener('afterprint',()=>{if(titleBefore){document.title=titleBefore;titleBefore=''}});
+async function printBook(){const book=$('#book');if(book){hydrate(book);const t0=Date.now();
+    /* wait for photos still being read from storage */
+    while(Date.now()-t0<4000&&$$('img',book).some(im=>!im.src||!im.complete))await new Promise(r=>setTimeout(r,80))}
+  print()}
+/* Every printed page is one full A4 sheet, whatever is written on it. All pages of a recipe share one zoom,
+   set by whichever page needs the most room; shorter pages simply have more paper at the bottom. */
+addEventListener('beforeprint',()=>{const b=$('#book');if(!b)return;const pg=$$('.page',b);if(!pg.length)return;
+  const W=Math.max(...pg.map(p=>p.offsetWidth)),z=Math.min(SHEET[0]/W,...pg.map(p=>SHEET[1]/p.offsetHeight));
+  pg.forEach(p=>{p.style.setProperty('--pw',Math.floor(SHEET[0]/z)+'px');p.style.setProperty('--pz',z.toFixed(4));p.style.setProperty('--ph',Math.floor(SHEET[1]/z)+'px')})});
