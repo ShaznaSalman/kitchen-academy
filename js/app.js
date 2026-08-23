@@ -330,3 +330,15 @@ async function printBook(){const book=$('#book');if(book){hydrate(book);const t0
 addEventListener('beforeprint',()=>{const b=$('#book');if(!b)return;const pg=$$('.page',b);if(!pg.length)return;
   const W=Math.max(...pg.map(p=>p.offsetWidth)),z=Math.min(SHEET[0]/W,...pg.map(p=>SHEET[1]/p.offsetHeight));
   pg.forEach(p=>{p.style.setProperty('--pw',Math.floor(SHEET[0]/z)+'px');p.style.setProperty('--pz',z.toFixed(4));p.style.setProperty('--ph',Math.floor(SHEET[1]/z)+'px')})});
+addEventListener('afterprint',()=>$$('#book .page').forEach(p=>['--pw','--pz','--ph'].forEach(k=>p.style.removeProperty(k))));
+
+/* =========================================================
+   EDITOR — a blank recipe card
+   ========================================================= */
+const cornerHTML=st=>!st.corner||st.corner==='none'||!CORNERS[st.corner]?'':`<span class="corner c-${st.corner}${st.corner==='lace'?' lace':''}" aria-hidden="true"></span>`;
+/* The editor is the notebook spread itself: you write straight onto the pages, and the tray below holds stickers, drawings, photos and page style. */
+function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='#/';return}
+  const D=base?JSON.parse(JSON.stringify(base)):{id:uid('my_'),mine:true,name:'',tagline:'',from:'',cat:'',diff:'Easy',time:30,serves:4,ing:[],steps:[],skills:[],notes:'',photos:[],art:''};
+  D.photos=D.photos||[];D.diff=D.diff||'Easy';const style={...lookOf(D).style},added=[],removed=[];let saved=false,eSel=-1;
+  const edDeco=base?lookOf(D).deco.map(d=>({...d,p:d.p==='R'?'R':'L'})):[];
+  const cats=[...new Set([...allRecipes().map(r=>r.cat),'Breakfast','Mains','Baking','Desserts','Snacks','Drinks','Soups','Salads'].filter(Boolean))];
