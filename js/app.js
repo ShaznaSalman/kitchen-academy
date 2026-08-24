@@ -342,3 +342,12 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   D.photos=D.photos||[];D.diff=D.diff||'Easy';const style={...lookOf(D).style},added=[],removed=[];let saved=false,eSel=-1;
   const edDeco=base?lookOf(D).deco.map(d=>({...d,p:d.p==='R'?'R':'L'})):[];
   const cats=[...new Set([...allRecipes().map(r=>r.cat),'Breakfast','Mains','Baking','Desserts','Snacks','Drinks','Soups','Salads'].filter(Boolean))];
+  const cuisines=[...new Set([...Object.keys(CUI_IC),...allRecipes().map(r=>r.cuisine)].filter(Boolean))].sort();
+  const back=base?'#/r/'+encodeURIComponent(D.id):'#/',[a1,a2]=ACCENTS[style.accent]||ACCENTS.sage;
+  el.innerHTML=`<div class="rtools"><a class="back hand" href="${back}">← ${base?'back to the recipe':'all recipes'}</a>
+    <div class="acts"><span class="edhint hand">✎ ${base?'editing':'a new recipe'} — click anything on the page to write on it</span><a class="btn" href="${back}">Cancel</a><button class="btn primary" id="edSave">✓ Save recipe</button></div></div>
+  <article class="book edbook" id="ed" style="--acc:${a1};--acc2:${a2};--tfont:'${style.font}'">
+    <section class="page left paper-${style.paper}" data-p="L">${cornerHTML(style)}
+      <header class="rhead"><div class="ttl">
+        <textarea class="rtitle ein" id="fName" rows="1" placeholder="Recipe name…" aria-label="Recipe name" spellcheck="false">${esc(D.name)}</textarea>${swash}
+        <input class="tagline ein" id="fTag" value="${esc(D.tagline||'')}" placeholder="a little description ♡" aria-label="A little description">
