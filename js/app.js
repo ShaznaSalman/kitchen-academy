@@ -351,3 +351,10 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       <header class="rhead"><div class="ttl">
         <textarea class="rtitle ein" id="fName" rows="1" placeholder="Recipe name…" aria-label="Recipe name" spellcheck="false">${esc(D.name)}</textarea>${swash}
         <input class="tagline ein" id="fTag" value="${esc(D.tagline||'')}" placeholder="a little description ♡" aria-label="A little description">
+        <p class="from">from <input class="ein" id="fFrom" value="${esc(D.from||'')}" placeholder="grandma’s kitchen, a cookbook, a friend…" aria-label="Recipe from"></p>
+        <p class="meta emeta">⏱ <input class="ein num" id="fTime" type="number" min="0" value="${D.time||''}" aria-label="Time in minutes"> min<i>·</i>♨ serves <input class="ein num" id="fServes" type="number" min="1" value="${D.serves||''}" aria-label="Serves"><i>·</i>
+          <span class="lvls" id="fDiff" role="radiogroup" aria-label="Level">${['Easy','Medium','Hard'].map(d=>`<button type="button" role="radio" data-d="${d}" class="${D.diff===d?'on':''}" aria-checked="${D.diff===d}">${LVL_DOTS[d]} ${d.toLowerCase()}</button>`).join('')}</span><i>·</i>
+          ❀ <input class="ein cat" id="fCat" list="catList" value="${esc(D.cat||'')}" placeholder="category" aria-label="Category"><datalist id="catList">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></p>
+        <p class="etags"><input class="ein" id="fTags" value="${esc((D.skills||[]).join(', '))}" placeholder="tags: comfort food, make-ahead, folding batter…" aria-label="Tags"></p>
+      </div>
+      <div class="hero ehero" id="eHero" role="button" tabindex="0" title="Choose a drawing or photo"></div></header>
