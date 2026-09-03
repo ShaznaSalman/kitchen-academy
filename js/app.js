@@ -381,3 +381,10 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
     <span class="hint">drag stickers onto either page · click one on the page to turn, resize or remove it</span><button type="button" class="btn sm" id="trayMin" title="Hide or show the tray">▾ hide</button></div>
     <div class="tray-body edpal" id="edPal" data-t="stk">${paletteChips()}<div class="stkpane" data-art="${esc(style.art||'')}"></div></div>
     <div class="tray-body" data-t="art" hidden><div class="artpick" id="artpick"><button type="button" data-a="" class="none${!D.art?' on':''}">no drawing<br><small>use my photo</small></button>${FOOD_ART.map(k=>`<button type="button" data-a="${k}" class="${D.art===k?'on':''}" title="${esc(ART[k].n)}">${art(k,'',style.art)}</button>`).join('')}</div></div>
+    <div class="tray-body" data-t="ph" hidden><label class="drop" id="drop"><input type="file" id="edPh" accept="image/*" multiple hidden><b>＋ add photos</b><small>add as many as you like — click to choose, drag them here, or paste</small></label>
+      <div class="urlrow"><input id="edUrl" placeholder="…or paste a picture link (https://…)" aria-label="Picture link"><button type="button" class="btn sm" id="edUrlAdd">add</button></div></div>
+    <div class="tray-body" data-t="sty" id="edSty" hidden>${styleHTML(style)}</div></aside>`);
+  const ed=$('#ed'),tray=$('#tray'),pages=()=>$$('.page',ed);
+  const tab=t=>{$$('.tabs2 button',tray).forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tray-body',tray).forEach(b=>b.hidden=b.dataset.t!==t);tray.classList.remove('mini');$('#trayMin').textContent='▾ hide'};
+  $$('.tabs2 button',tray).forEach(b=>b.onclick=()=>tab(b.dataset.t));
+  $('#trayMin').onclick=()=>{const m=tray.classList.toggle('mini');$('#trayMin').textContent=m?'▴ show':'▾ hide';document.body.classList.toggle('traymini',m)};
