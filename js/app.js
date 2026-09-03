@@ -358,3 +358,16 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
         <p class="etags"><input class="ein" id="fTags" value="${esc((D.skills||[]).join(', '))}" placeholder="tags: comfort food, make-ahead, folding batter…" aria-label="Tags"></p>
       </div>
       <div class="hero ehero" id="eHero" role="button" tabindex="0" title="Choose a drawing or photo"></div></header>
+      <div class="ecui" role="group" aria-label="Cuisine"><span class="hand">🌍 cuisine:</span>${cuisines.map(c=>`<button type="button" class="cui${D.cuisine===c?' on':''}" data-cu="${esc(c)}"><i>${CUI_IC[c]||'🍽'}</i>${esc(c)}</button>`).join('')}
+          <input class="ein cuiin" id="fCui" value="${esc(D.cuisine||'')}" placeholder="＋ or type another…" aria-label="Cuisine, e.g. Sri Lankan"></div>
+      <h2 class="label">Ingredients</h2>
+      <p class="ehint">one per line · amounts like “1 ½ cups” scale by themselves · end a line with “:” for a little heading</p>
+      <ul class="ing eing" id="fIng"></ul>
+      <button type="button" class="addline" id="addIng">＋ add an ingredient</button>
+    </section>
+    <div class="rings" aria-hidden="true"></div>
+    <section class="page right paper-${style.paper}" data-p="R">${cornerHTML(style)}
+      <h2 class="label">Instructions</h2>
+      <p class="ehint">press Enter for the next step · times like “10 minutes” become timers</p>
+      <ol class="steps esteps" id="fSteps"></ol>
+      <button type="button" class="addline" id="addStep">＋ add a step</button>
