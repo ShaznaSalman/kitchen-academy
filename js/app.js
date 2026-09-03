@@ -371,3 +371,13 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       <p class="ehint">press Enter for the next step · times like “10 minutes” become timers</p>
       <ol class="steps esteps" id="fSteps"></ol>
       <button type="button" class="addline" id="addStep">＋ add a step</button>
+      <div class="notes"><h3>Notes</h3><textarea class="ein" id="fNotes" rows="2" placeholder="Swaps, memories, what to try next time…" aria-label="Notes">${esc(D.notes||'')}</textarea></div>
+      <div class="ephotos" id="thumbs"></div>
+    </section>
+  </article>`;
+  document.body.classList.add('decorating','editing');
+  document.body.insertAdjacentHTML('beforeend',`<aside class="tray paper edtray" id="tray" style="--acc:${a1};--acc2:${a2}"><div class="tray-head"><div class="tabs2">
+      <button type="button" class="on" data-t="stk">✿ Stickers</button><button type="button" data-t="art">🖼 Drawing</button><button type="button" data-t="ph">📷 Photos</button><button type="button" data-t="sty">🎨 Page style</button></div>
+    <span class="hint">drag stickers onto either page · click one on the page to turn, resize or remove it</span><button type="button" class="btn sm" id="trayMin" title="Hide or show the tray">▾ hide</button></div>
+    <div class="tray-body edpal" id="edPal" data-t="stk">${paletteChips()}<div class="stkpane" data-art="${esc(style.art||'')}"></div></div>
+    <div class="tray-body" data-t="art" hidden><div class="artpick" id="artpick"><button type="button" data-a="" class="none${!D.art?' on':''}">no drawing<br><small>use my photo</small></button>${FOOD_ART.map(k=>`<button type="button" data-a="${k}" class="${D.art===k?'on':''}" title="${esc(ART[k].n)}">${art(k,'',style.art)}</button>`).join('')}</div></div>
