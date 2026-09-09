@@ -48,3 +48,43 @@ create table public.shares (
 );
 create index shares_user_idx on public.shares (user_id, created_at desc);
 
+-- ---------- server-side bookkeeping ----------------------------------
+
+-- the server, not the device, decides updated_at; device clocks may not be
+-- pushed more than five minutes into the future
+create function public.stamp_row() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_at := now();
+  if tg_table_name = 'recipes' then
+    new.client_updated_at := least(new.client_updated_at, now() + interval '5 minutes');
+    if new.deleted then new.data := null; end if;
+  end if;
+  return new;
+end $$;
+
+create trigger journals_stamp before insert or update on public.journals
+  for each row execute function public.stamp_row();
+create trigger recipes_stamp before insert or update on public.recipes
+  for each row execute function public.stamp_row();
+
+-- a generous cap per person, so one account cannot fill the database
+create function public.enforce_quota() returns trigger
+language plpgsql set search_path = '' as $$
+declare n int;
+begin
+  if tg_table_name = 'recipes' then
+    select count(*) into n from public.recipes where user_id = new.user_id;
+    if n >= 5000 then raise exception 'recipe limit reached' using errcode = '54000'; end if;
+  else
+    select count(*) into n from public.shares where user_id = new.user_id;
+    if n >= 500 then raise exception 'share link limit reached' using errcode = '54000'; end if;
+  end if;
+  return new;
+end $$;
+
+create trigger recipes_quota before insert on public.recipes
+  for each row execute function public.enforce_quota();
+create trigger shares_quota before insert on public.shares
+  for each row execute function public.enforce_quota();
+
