@@ -388,3 +388,19 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   const tab=t=>{$$('.tabs2 button',tray).forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tray-body',tray).forEach(b=>b.hidden=b.dataset.t!==t);tray.classList.remove('mini');$('#trayMin').textContent='▾ hide'};
   $$('.tabs2 button',tray).forEach(b=>b.onclick=()=>tab(b.dataset.t));
   $('#trayMin').onclick=()=>{const m=tray.classList.toggle('mini');$('#trayMin').textContent=m?'▴ show':'▾ hide';document.body.classList.toggle('traymini',m)};
+
+  /* ----- growing text boxes ----- */
+  const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+  ed.addEventListener('input',e=>{if(e.target.matches('textarea.ein'))fit(e.target)});
+  $('#fName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#fTag').focus()}});
+
+  /* ----- cuisine: tap a chip or type your own ----- */
+  const cuiSync=()=>{const v=$('#fCui').value.trim().toLowerCase();$$('.ecui [data-cu]').forEach(b=>b.classList.toggle('on',b.dataset.cu.toLowerCase()===v))};
+  $$('.ecui [data-cu]').forEach(b=>b.onclick=()=>{const on=b.classList.contains('on');$('#fCui').value=on?'':b.dataset.cu;cuiSync()});
+  $('#fCui').oninput=cuiSync;
+  /* ----- level ----- */
+  $$('#fDiff button').forEach(b=>b.onclick=()=>{D.diff=b.dataset.d;$$('#fDiff button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});
+
+  /* ----- ingredients: one line each ----- */
+  const ingUl=$('#fIng');
+  const ingRow=v=>`<li class="${/:\s*$/.test(v)?'ihead':''}"><input class="ein" value="${esc(v)}" placeholder="e.g. 2 cups flour" aria-label="Ingredient"></li>`;
