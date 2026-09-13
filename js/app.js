@@ -404,3 +404,12 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   /* ----- ingredients: one line each ----- */
   const ingUl=$('#fIng');
   const ingRow=v=>`<li class="${/:\s*$/.test(v)?'ihead':''}"><input class="ein" value="${esc(v)}" placeholder="e.g. 2 cups flour" aria-label="Ingredient"></li>`;
+  ingUl.setLines=(lines,at)=>{const rows=$$('li',ingUl);const html=lines.map(ingRow).join('');if(at)at.insertAdjacentHTML('afterend',html);else ingUl.innerHTML=html||ingRow('');};
+  ingUl.setLines((D.ing||[]).map(ingLine).concat(D.ing?.length?[]:['','','']));
+  const ingInputs=()=>$$('input',ingUl);
+  ingUl.addEventListener('input',e=>e.target.closest('li').classList.toggle('ihead',/:\s*$/.test(e.target.value)));
+  ingUl.addEventListener('keydown',e=>{const t=e.target,li=t.closest('li'),all=ingInputs(),i=all.indexOf(t);
+    if(e.key==='Enter'){e.preventDefault();const tail=t.value.slice(t.selectionEnd);t.value=t.value.slice(0,t.selectionStart);li.insertAdjacentHTML('afterend',ingRow(tail));const n=li.nextElementSibling.firstChild;n.focus();n.setSelectionRange(0,0)}
+    else if(e.key==='Backspace'&&!t.value&&all.length>1){e.preventDefault();li.remove();const p=all[Math.max(0,i-1)];p.focus();p.setSelectionRange(p.value.length,p.value.length)}
+    else if(e.key==='ArrowDown'&&all[i+1]){e.preventDefault();all[i+1].focus()}else if(e.key==='ArrowUp'&&all[i-1]){e.preventDefault();all[i-1].focus()}});
+  ingUl.addEventListener('paste',e=>{const tx=e.clipboardData?.getData('text')||'';if(!tx.includes('\n'))return;e.preventDefault();const L=tx.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),t=e.target,li=t.closest('li');
