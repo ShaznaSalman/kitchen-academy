@@ -88,3 +88,27 @@ create trigger recipes_quota before insert on public.recipes
 create trigger shares_quota before insert on public.shares
   for each row execute function public.enforce_quota();
 
+-- ---------- row level security ----------------------------------------
+
+alter table public.journals enable row level security;
+alter table public.recipes  enable row level security;
+alter table public.shares   enable row level security;
+
+create policy "journals: own row" on public.journals for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+create policy "recipes: own rows" on public.recipes for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+create policy "shares: read own" on public.shares for select to authenticated
+  using ((select auth.uid()) = user_id);
+create policy "shares: create own" on public.shares for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+create policy "shares: delete own" on public.shares for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- nobody without an account touches the tables directly
+revoke all on public.journals, public.recipes, public.shares from anon;
+-- shares are snapshots: they can be made and removed, never edited
+revoke update on public.shares from authenticated;
+
