@@ -413,3 +413,13 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
     else if(e.key==='Backspace'&&!t.value&&all.length>1){e.preventDefault();li.remove();const p=all[Math.max(0,i-1)];p.focus();p.setSelectionRange(p.value.length,p.value.length)}
     else if(e.key==='ArrowDown'&&all[i+1]){e.preventDefault();all[i+1].focus()}else if(e.key==='ArrowUp'&&all[i-1]){e.preventDefault();all[i-1].focus()}});
   ingUl.addEventListener('paste',e=>{const tx=e.clipboardData?.getData('text')||'';if(!tx.includes('\n'))return;e.preventDefault();const L=tx.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),t=e.target,li=t.closest('li');
+    t.value=(t.value.slice(0,t.selectionStart)+L.shift()+t.value.slice(t.selectionEnd)).trim();if(L.length)ingUl.setLines(L,li)});
+  $('#addIng').onclick=()=>{ingUl.insertAdjacentHTML('beforeend',ingRow(''));ingUl.lastElementChild.firstChild.focus()};
+
+  /* ----- steps: numbered, with an optional tip ----- */
+  const stOl=$('#fSteps');
+  const tmOf=t=>{const p=t.trim()&&parseSteps(t)[0];return p&&p.timer?`⏱ ${fmtSec(p.timer)}`:''};
+  const stepRow=s=>`<li><span class="n"></span><div><textarea class="ein st" rows="1" placeholder="What to do…" aria-label="Step">${esc(s.t||'')}</textarea><span class="chip tmprev"${tmOf(s.t||'')?'':' hidden'}>${tmOf(s.t||'')}</span>
+      <textarea class="ein why" rows="1" placeholder="♡ a tip, or why it works (optional)" aria-label="Tip">${esc(s.w||'')}</textarea></div><button type="button" class="rmstep" title="Remove this step" aria-label="Remove this step">✕</button></li>`;
+  const renum=()=>$$('li',stOl).forEach((li,i)=>$('.n',li).textContent=i+1);
+  stOl.setText=text=>{const out=[];text.split('\n').map(s=>s.trim()).filter(Boolean).forEach(l=>{const m=/^tip:\s*(.*)$/i.exec(l);if(m&&out.length)out[out.length-1].w=m[1];else out.push({t:l,w:''})});
