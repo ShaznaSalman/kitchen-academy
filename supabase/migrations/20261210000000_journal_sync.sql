@@ -112,3 +112,63 @@ revoke all on public.journals, public.recipes, public.shares from anon;
 -- shares are snapshots: they can be made and removed, never edited
 revoke update on public.shares from authenticated;
 
+-- ---------- sync functions (run as the caller, so RLS still applies) ----
+
+-- Save a batch of recipes. For each one the newest device edit wins:
+-- an older edit arriving late is ignored. Returns what the server now holds
+-- for those recipes, so the device can take the winner straight away.
+create function public.sync_push_recipes(p_rows jsonb)
+returns table (id text, data jsonb, deleted boolean, client_updated_at timestamptz, updated_at timestamptz)
+language plpgsql security invoker set search_path = '' as $$
+#variable_conflict use_column
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'not signed in' using errcode = '28000'; end if;
+  if jsonb_typeof(p_rows) is distinct from 'array' or jsonb_array_length(p_rows) > 200 then
+    raise exception 'a batch is a list of at most 200 recipes' using errcode = '22023';
+  end if;
+
+  insert into public.recipes as r (user_id, id, data, deleted, client_updated_at)
+  select distinct on (x.id) uid, x.id, x.data, coalesce(x.deleted, false),
+         least(coalesce(x.client_updated_at, now()), now() + interval '5 minutes')
+  from jsonb_to_recordset(p_rows) as x (id text, data jsonb, deleted boolean, client_updated_at timestamptz)
+  order by x.id, x.client_updated_at desc nulls last
+  on conflict (user_id, id) do update
+    set data = excluded.data, deleted = excluded.deleted, client_updated_at = excluded.client_updated_at
+    where r.client_updated_at <= excluded.client_updated_at;
+
+  return query
+    select r.id, r.data, r.deleted, r.client_updated_at, r.updated_at
+    from public.recipes r
+    where r.user_id = uid and r.id in (select x.id from jsonb_to_recordset(p_rows) as x (id text));
+end $$;
+
+-- Save the journal. p_base is the updated_at the device last saw; if someone
+-- else saved in between, nothing is written and the newer journal comes back
+-- (applied = false) so the device can merge the two and try again.
+create function public.sync_push_journal(p_data jsonb, p_base timestamptz)
+returns table (data jsonb, updated_at timestamptz, applied boolean)
+language plpgsql security invoker set search_path = '' as $$
+#variable_conflict use_column
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'not signed in' using errcode = '28000'; end if;
+
+  if p_base is not null then
+    update public.journals j set data = p_data where j.user_id = uid and j.updated_at = p_base;
+    if found then
+      return query select j.data, j.updated_at, true from public.journals j where j.user_id = uid;
+      return;
+    end if;
+  end if;
+
+  insert into public.journals as j (user_id, data) values (uid, p_data)
+  on conflict (user_id) do nothing;
+  if found then
+    return query select j.data, j.updated_at, true from public.journals j where j.user_id = uid;
+    return;
+  end if;
+
+  return query select j.data, j.updated_at, false from public.journals j where j.user_id = uid;
+end $$;
+
