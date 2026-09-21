@@ -423,3 +423,11 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       <textarea class="ein why" rows="1" placeholder="♡ a tip, or why it works (optional)" aria-label="Tip">${esc(s.w||'')}</textarea></div><button type="button" class="rmstep" title="Remove this step" aria-label="Remove this step">✕</button></li>`;
   const renum=()=>$$('li',stOl).forEach((li,i)=>$('.n',li).textContent=i+1);
   stOl.setText=text=>{const out=[];text.split('\n').map(s=>s.trim()).filter(Boolean).forEach(l=>{const m=/^tip:\s*(.*)$/i.exec(l);if(m&&out.length)out[out.length-1].w=m[1];else out.push({t:l,w:''})});
+    stOl.innerHTML=(out.length?out:[{t:''}]).map(stepRow).join('');renum();$$('textarea',stOl).forEach(fit)};
+  stOl.innerHTML=((D.steps||[]).length?D.steps:[{t:''},{t:''}]).map(stepRow).join('');renum();
+  stOl.addEventListener('input',e=>{if(e.target.matches('.st')){const c=e.target.parentNode.querySelector('.tmprev'),v=tmOf(e.target.value);c.textContent=v;c.hidden=!v}});
+  stOl.addEventListener('keydown',e=>{const t=e.target,li=t.closest('li');if(!li)return;
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();li.insertAdjacentHTML('afterend',stepRow({t:''}));renum();$('.st',li.nextElementSibling).focus()}
+    else if(e.key==='Backspace'&&t.matches('.st')&&!t.value&&!$('.why',li).value&&$$('li',stOl).length>1){e.preventDefault();const p=li.previousElementSibling||li.nextElementSibling;li.remove();renum();const pt=$('.st',p);pt.focus();pt.setSelectionRange(pt.value.length,pt.value.length)}});
+  stOl.addEventListener('paste',e=>{if(!e.target.matches('.st'))return;const tx=e.clipboardData?.getData('text')||'';if(!tx.includes('\n'))return;e.preventDefault();
+    const L=tx.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),li=e.target.closest('li');e.target.value=L.shift();fit(e.target);li.insertAdjacentHTML('afterend',L.map(t=>stepRow({t})).join(''));renum();$$('textarea',stOl).forEach(fit)});
