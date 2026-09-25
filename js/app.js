@@ -438,3 +438,11 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   const drawHero=()=>{const h=$('#eHero');h.innerHTML=D.art?art(D.art,'heroart',style.art):D.photos.length?`<figure class="polaroid photo big" style="--rot:-2deg"><span class="tape t-${style.tape}"></span><div class="ph"><img data-ref="${esc(D.photos[0])}" alt=""></div></figure>`:
       `<span class="heroempty"><b>＋</b>choose a drawing<br>or add a photo</span>`;h.insertAdjacentHTML('beforeend','<span class="herochg">✎ change</span>');hydrate(h)};
   const heroOpen=()=>tab(D.art||!D.photos.length?'art':'ph');$('#eHero').onclick=heroOpen;$('#eHero').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();heroOpen()}};
+  $$('#artpick button').forEach(b=>b.onclick=()=>{D.art=b.dataset.a;$$('#artpick button').forEach(x=>x.classList.toggle('on',x===b));drawHero()});
+
+  /* ----- photos (shown as polaroids on the right-hand page) ----- */
+  const drawThumbs=()=>{const T=$('#thumbs');if(!T)return;T.innerHTML=D.photos.map((p,i)=>`<figure class="thumb polaroid photo" style="--rot:${[-3,2,-1.5,3][i%4]}deg"><div class="ph"><img data-ref="${esc(p)}" alt=""></div><input class="thcap" data-capi="${esc(p)}" value="${esc((D.captions||{})[p]||'')}" placeholder="✎ caption" maxlength="48" aria-label="Caption for this photo">
+      <div class="phbar">${i===0?'<span class="cv">main photo</span>':`<button type="button" data-cv="${i}" title="Make this the main photo">★ main</button>`}<button type="button" data-rm="${i}" title="Remove" class="rm">✕</button></div></figure>`).join('')+
+      `<label class="addph polaroid" for="edPh" title="Add photos"><b>＋</b><span>add photos</span></label>`;
+    hydrate(T);$$('[data-capi]',T).forEach(x=>x.oninput=()=>{D.captions={...(D.captions||{})};const v=x.value.trim();if(v)D.captions[x.dataset.capi]=v;else delete D.captions[x.dataset.capi]});
+    $$('[data-rm]',T).forEach(b=>b.onclick=()=>{const[x]=D.photos.splice(+b.dataset.rm,1);removed.push(x);drawThumbs();drawHero()});
