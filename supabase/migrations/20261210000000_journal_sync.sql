@@ -172,3 +172,58 @@ begin
   return query select j.data, j.updated_at, false from public.journals j where j.user_id = uid;
 end $$;
 
+-- ---------- share links -----------------------------------------------
+
+-- Anyone with the link may read the snapshot — and only the snapshot:
+-- never who made it, nor any other row.
+create function public.get_shared_recipe(p_slug text)
+returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select s.snapshot from public.shares s
+  where p_slug ~ '^[a-f0-9]{20}$' and s.slug = p_slug;
+$$;
+
+-- ---------- leaving -----------------------------------------------------
+
+-- Deletes the caller's account; journals, recipes and shares go with it
+-- (on delete cascade). The app removes the photos first through the
+-- storage API, because storage files cannot be deleted from SQL.
+create function public.delete_my_account()
+returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'not signed in' using errcode = '28000'; end if;
+  delete from auth.users where id = uid;
+end $$;
+
+-- Supabase lets everyone run new functions by default: lock each one down.
+revoke execute on function public.stamp_row()                        from public, anon, authenticated;
+revoke execute on function public.enforce_quota()                    from public, anon, authenticated;
+revoke execute on function public.sync_push_recipes(jsonb)           from public, anon;
+revoke execute on function public.sync_push_journal(jsonb, timestamptz) from public, anon;
+revoke execute on function public.delete_my_account()                from public, anon;
+revoke execute on function public.get_shared_recipe(text)            from public;
+grant  execute on function public.sync_push_recipes(jsonb)           to authenticated;
+grant  execute on function public.sync_push_journal(jsonb, timestamptz) to authenticated;
+grant  execute on function public.delete_my_account()                to authenticated;
+grant  execute on function public.get_shared_recipe(text)            to anon, authenticated;
+
+-- ---------- photos ------------------------------------------------------
+
+-- private bucket: no public URLs; pictures only, at most 5 MB each
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('photos', 'photos', false, 5242880, array['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+on conflict (id) do update
+  set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- each person may only touch files inside the folder named after their own id
+create policy "photos: read own" on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "photos: add own" on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "photos: replace own" on storage.objects for update to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "photos: remove own" on storage.objects for delete to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
