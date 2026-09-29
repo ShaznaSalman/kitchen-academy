@@ -446,3 +446,12 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       `<label class="addph polaroid" for="edPh" title="Add photos"><b>＋</b><span>add photos</span></label>`;
     hydrate(T);$$('[data-capi]',T).forEach(x=>x.oninput=()=>{D.captions={...(D.captions||{})};const v=x.value.trim();if(v)D.captions[x.dataset.capi]=v;else delete D.captions[x.dataset.capi]});
     $$('[data-rm]',T).forEach(b=>b.onclick=()=>{const[x]=D.photos.splice(+b.dataset.rm,1);removed.push(x);drawThumbs();drawHero()});
+    $$('[data-cv]',T).forEach(b=>b.onclick=()=>{const[x]=D.photos.splice(+b.dataset.cv,1);D.photos.unshift(x);drawThumbs();drawHero()});
+    const ap=$('.addph',T);['dragenter','dragover'].forEach(t=>ap.addEventListener(t,e=>{e.preventDefault();ap.classList.add('over')}));['dragleave','drop'].forEach(t=>ap.addEventListener(t,()=>ap.classList.remove('over')));
+    ap.addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])})};
+  const addFiles=async files=>{let n=0;for(const f of files){if(!/^image\//.test(f.type))continue;try{const id=await saveImage(f);D.photos.push(id);added.push(id);n++}catch(e){}}
+    if(!$('#thumbs')){if(!saved)added.forEach(dropImage);return}
+    if(n){if(!base&&D.art==='')$$('#artpick button').forEach(b=>b.classList.toggle('on',b.dataset.a===''));drawThumbs();drawHero();toast(n>1?n+' photos added':'Photo added','📷')}else toast('Those files aren’t pictures I can read','⚠️')};
+  drawThumbs();drawHero();
+  $('#edPh').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+  const drop=$('#drop');['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
