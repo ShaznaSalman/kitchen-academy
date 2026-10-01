@@ -464,3 +464,9 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
     pages().forEach(p=>{p.className=p.className.replace(/paper-\S+/,'paper-'+ns.paper);$('.corner',p)?.remove();p.insertAdjacentHTML('afterbegin',cornerHTML(ns))});
     [ed,tray].forEach(x=>{x.style.setProperty('--acc',x1);x.style.setProperty('--acc2',x2)});ed.style.setProperty('--tfont',`'${ns.font}'`);
     drawHero();drawEd();drawThumbs();$$('#artpick [data-a]').forEach(b=>{if(b.dataset.a)b.innerHTML=art(b.dataset.a,'',ns.art)});const pp=$('#edPal .stkpane');if(pp){pp.dataset.art=ns.art||'';pp._draw&&pp._draw()}});
+
+  /* ----- stickers, placed on the pages exactly as they will appear ----- */
+  const drawEd=()=>{$$('.page>.stk',ed).forEach(x=>x.remove());edDeco.forEach((d,i)=>$(`.page[data-p="${d.p}"]`,ed).insertAdjacentHTML('beforeend',`<div class="stk${isPen(d.k)?' stamp':''}${d.o?' cut':''}${i===eSel?' sel':''}" data-i="${i}" style="left:${d.x}%;top:${d.y}%;--s:${d.s};--r:${d.r||0}deg${d.c?';--stc:'+d.c:''}">${stickerSVG(d.k,style.art)}${i===eSel?
+      `<div class="stkbar">${[['rl','⟲','Rotate left'],['rr','⟳','Rotate right'],['dn','−','Smaller'],['up','+','Bigger'],['fr','⤒','Bring to front'],['ol','◌','White sticker edge on/off'],...(isPen(d.k)?[['cl','🎨','Change colour']]:[]),['cp','⧉','Duplicate'],['rm','🗑','Remove']].map(([a,t,n])=>`<button type="button" data-ea="${a}" title="${n}">${t}</button>`).join('')}</div>`:''}</div>`));
+    hydrate(ed);$$('[data-ea]',ed).forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();const d=edDeco[eSel];
+      ({rl:()=>d.r=(d.r||0)-12,rr:()=>d.r=(d.r||0)+12,dn:()=>d.s=Math.max(.2,+(d.s*.85).toFixed(2)),up:()=>d.s=Math.min(4,+(d.s*1.15).toFixed(2)),ol:()=>d.o=d.o?0:1,
