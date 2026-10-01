@@ -455,3 +455,12 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   drawThumbs();drawHero();
   $('#edPh').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
   const drop=$('#drop');['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+  drop.addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
+  const paste=e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addFiles(f)}};addEventListener('paste',paste);
+  $('#edUrlAdd').onclick=()=>{const u=$('#edUrl').value.trim();if(!/^https?:\/\/\S+$/.test(u))return toast('Paste a link that starts with https://','🔗');D.photos.push(u);$('#edUrl').value='';drawThumbs();drawHero()};
+
+  /* ----- page style ----- */
+  bindStyle($('#edSty'),style,ns=>{Object.assign(style,ns);const[x1,x2]=ACCENTS[ns.accent]||ACCENTS.sage;
+    pages().forEach(p=>{p.className=p.className.replace(/paper-\S+/,'paper-'+ns.paper);$('.corner',p)?.remove();p.insertAdjacentHTML('afterbegin',cornerHTML(ns))});
+    [ed,tray].forEach(x=>{x.style.setProperty('--acc',x1);x.style.setProperty('--acc2',x2)});ed.style.setProperty('--tfont',`'${ns.font}'`);
+    drawHero();drawEd();drawThumbs();$$('#artpick [data-a]').forEach(b=>{if(b.dataset.a)b.innerHTML=art(b.dataset.a,'',ns.art)});const pp=$('#edPal .stkpane');if(pp){pp.dataset.art=ns.art||'';pp._draw&&pp._draw()}});
