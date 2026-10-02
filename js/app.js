@@ -470,3 +470,13 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       `<div class="stkbar">${[['rl','⟲','Rotate left'],['rr','⟳','Rotate right'],['dn','−','Smaller'],['up','+','Bigger'],['fr','⤒','Bring to front'],['ol','◌','White sticker edge on/off'],...(isPen(d.k)?[['cl','🎨','Change colour']]:[]),['cp','⧉','Duplicate'],['rm','🗑','Remove']].map(([a,t,n])=>`<button type="button" data-ea="${a}" title="${n}">${t}</button>`).join('')}</div>`:''}</div>`));
     hydrate(ed);$$('[data-ea]',ed).forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();const d=edDeco[eSel];
       ({rl:()=>d.r=(d.r||0)-12,rr:()=>d.r=(d.r||0)+12,dn:()=>d.s=Math.max(.2,+(d.s*.85).toFixed(2)),up:()=>d.s=Math.min(4,+(d.s*1.15).toFixed(2)),ol:()=>d.o=d.o?0:1,
+        fr:()=>{edDeco.splice(eSel,1);edDeco.push(d);eSel=edDeco.length-1},cp:()=>{edDeco.push({...d,x:d.x+4,y:d.y+3});eSel=edDeco.length-1},
+        cl:()=>d.c=PENS[(PENS.indexOf(d.c||'')+1)%PENS.length],rm:()=>{edDeco.splice(eSel,1);eSel=-1}})[b.dataset.ea]();drawEd()}})};
+  const pageAt=at=>pages().find(p=>inBox(at,p.getBoundingClientRect()));
+  const edAdd=(k,at)=>{const s=defSize(k),extra={r:Math.round((Math.random()-.5)*16),...(isEmo(k)?{o:1}:{})};
+    if(at){const pg=pageAt(at);if(!pg)return toast('Drop it onto one of the pages','✿');edDeco.push({k,p:pg.dataset.p,s,...extra,...dropPos(at,pg.getBoundingClientRect(),s,15)})}
+    else{const cy=Math.min(innerHeight/2,(tray.getBoundingClientRect().top||innerHeight)-80),pg=pages().find(p=>{const b=p.getBoundingClientRect();return cy>=b.top&&cy<=b.bottom&&b.left+b.width/2>innerWidth/2-1})||pages()[1]||pages()[0],b=pg.getBoundingClientRect();
+      edDeco.push({k,p:pg.dataset.p,x:+(40+Math.random()*16).toFixed(1),y:+Math.max(2,Math.min(90,(cy-b.top)/b.height*100-6)).toFixed(1),s,...extra})}
+    eSel=edDeco.length-1;drawEd()};
+  bindPalette($('#edPal'),edAdd);drawEd();
+  ed.addEventListener('pointerdown',e=>{const st=e.target.closest('.stk');if(!st||!ed.contains(st)){if(eSel>=0&&!e.target.closest('.stkbar')){eSel=-1;drawEd()}return}
