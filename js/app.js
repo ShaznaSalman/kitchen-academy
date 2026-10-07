@@ -487,3 +487,13 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       if(pg&&pg!==pg0){const b=pg.getBoundingClientRect();d.p=pg.dataset.p;d.x=+((ev.clientX-ox-b.left)/b.width*100).toFixed(1);d.y=+((ev.clientY-oy-b.top)/b.height*100).toFixed(1);drawEd()}};
     addEventListener('pointermove',mv);addEventListener('pointerup',up)});
   const key=e=>{if(eSel<0||e.target.closest('input,textarea'))return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();edDeco.splice(eSel,1);eSel=-1;drawEd()}else if(e.key==='Escape'){eSel=-1;drawEd()}};
+  addEventListener('keydown',key);
+
+  /* ----- save ----- */
+  $('#edSave').onclick=()=>{const name=$('#fName').value.replace(/\s+/g,' ').trim();if(!name){$('#fName').focus();$('#fName').classList.add('need');return toast('Give your recipe a name first','✎')}
+    const stepsTxt=$$('li',stOl).map(li=>{const t=$('.st',li).value.replace(/\s+/g,' ').trim(),w=$('.why',li).value.trim();return t?t+(w?'\nTip: '+w:''):''}).filter(Boolean).join('\n');
+    Object.assign(D,{name,tagline:$('#fTag').value.trim(),from:$('#fFrom').value.trim(),cat:$('#fCat').value.trim()||'Other',cuisine:$('#fCui').value.trim().replace(/^./,c=>c.toUpperCase()),time:+$('#fTime').value||0,serves:Math.max(1,+$('#fServes').value||1),
+      ing:ingInputs().map(i=>i.value).map(parseIng).filter(Boolean),steps:parseSteps(stepsTxt,(base?.steps||[]).map(s=>({...s,w:''}))),notes:$('#fNotes').value.trim(),skills:$('#fTags').value.split(',').map(s=>s.trim()).filter(Boolean)});
+    if(!D.art&&!D.photos.length)D.art='dish';
+    const deco=edDeco.map(({...d})=>d);
+    const isNew=!base;putR(D);setLook(D.id,{style:{...style},deco});if(deco.length&&isNew)S.decorated=1;saved=true;
