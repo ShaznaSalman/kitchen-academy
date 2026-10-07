@@ -516,3 +516,13 @@ function openCook(r){cookR=r;cstep=0;const k=servings/(r.serves||1)*panK;
   $('#cook').style.setProperty('--cz',S.settings.cookSize||1);wakeOn();
   $('#cSm').onclick=()=>cookSize(-.12);$('#cLg').onclick=()=>cookSize(.12);
   $('#cSay').onclick=e=>{S.settings.readAloud=!S.settings.readAloud;save();e.currentTarget.classList.toggle('on',S.settings.readAloud);if(S.settings.readAloud)sayStep();else speechSynthesis?.cancel()};
+  $('#cT').onclick=()=>$('#cNext').click();
+  document.body.style.overflow='hidden';$$('#cook .cook-ing li:not(.ihead)').forEach(li=>li.onclick=()=>li.classList.toggle('got'));
+  $('#cookX').onclick=closeCook;$('#cPrev').onclick=()=>{if(cstep>0){cstep--;drawStep()}};
+  $('#cNext').onclick=()=>{if(cstep<(cookR.steps||[]).length-1){cstep++;drawStep()}else{closeCook();markCooked(cookR)}};drawStep()}
+function drawStep(){const st=cookR.steps||[],s=st[cstep]||{t:'No steps written yet.'},n=st.length;
+  $('#cDots').innerHTML=st.map((_,i)=>`<i class="${i<cstep?'done':i===cstep?'cur':''}"></i>`).join('');$('#cN').textContent=n?`step ${cstep+1} of ${n}`:'';$('#cT').textContent=s.t;
+  $('#cW').innerHTML=s.w?`<b>why it works</b>${esc(s.w)}`:'';$('#cW').hidden=!s.w||!S.settings.tips;
+  $('#cTm').innerHTML=s.timer?`<button class="btn" id="cTmB">⏱ start a ${fmtSec(s.timer)} timer</button>`:'';
+  if(s.timer)$('#cTmB').onclick=e=>{addTimer(`${cookR.name} · step ${cstep+1}`,s.timer);e.target.textContent='✓ timer running';e.target.disabled=true};
+  $('#cPrev').style.visibility=cstep?'visible':'hidden';$('#cNext').textContent=cstep>=n-1?'🎉 all done!':'next step →';if(S.settings.readAloud)sayStep()}
