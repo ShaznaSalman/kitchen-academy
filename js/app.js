@@ -510,3 +510,9 @@ let cstep=0,cookR=null;
 function openCook(r){cookR=r;cstep=0;const k=servings/(r.serves||1)*panK;
   document.body.insertAdjacentHTML('beforeend',`<div class="cook" id="cook"><div class="cook-in">
     <aside class="cook-ing paper paper-ruled"><h3>Ingredients</h3><ul>${(r.ing||[]).map(i=>i[3]?`<li class="ihead">${esc(i[2])}</li>`:`<li><span class="q">${esc((([q,u])=>[q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))(convQ(i[0]!=null?i[0]*k:null,i[1],i[2])))}</span> ${esc(i[2])}</li>`).join('')}</ul></aside>
+    <section class="cook-page paper"><button class="mx" id="cookX" title="Close (Esc)">✕</button>
+      <div class="cookbar"><span class="awake" id="cAwake" hidden>☀ screen stays on</span><button class="cbtn" id="cSm" title="Smaller text">A−</button><button class="cbtn" id="cLg" title="Bigger text">A+</button><button class="cbtn${S.settings.readAloud?' on':''}" id="cSay" title="Read each step aloud">🔊 read aloud</button></div><div class="cdots" id="cDots"></div><p class="cstep" id="cN"></p><p class="ctext" id="cT"></p><div id="cTm"></div><div class="postit" id="cW"></div>
+      <div class="cnav"><button class="btn" id="cPrev">← back</button><button class="btn primary" id="cNext">next step →</button></div><p class="hint">← → or space for the next step · tap the big text to go on</p></section></div></div>`);
+  $('#cook').style.setProperty('--cz',S.settings.cookSize||1);wakeOn();
+  $('#cSm').onclick=()=>cookSize(-.12);$('#cLg').onclick=()=>cookSize(.12);
+  $('#cSay').onclick=e=>{S.settings.readAloud=!S.settings.readAloud;save();e.currentTarget.classList.toggle('on',S.settings.readAloud);if(S.settings.readAloud)sayStep();else speechSynthesis?.cancel()};
