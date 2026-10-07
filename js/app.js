@@ -497,3 +497,16 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
     if(!D.art&&!D.photos.length)D.art='dish';
     const deco=edDeco.map(({...d})=>d);
     const isNew=!base;putR(D);setLook(D.id,{style:{...style},deco});if(deco.length&&isNew)S.decorated=1;saved=true;
+    removed.forEach(x=>{if(!allRecipes().some(r=>(r.photos||[]).includes(x)))dropImage(x)});
+    if(isNew){S.pts+=10;save();checkBadges();petals(40);toast('Your recipe is in the journal! +10 points','✎')}else toast('Recipe saved','✓');
+    location.hash='#/r/'+encodeURIComponent(D.id)};
+  requestAnimationFrame(()=>{$$('textarea.ein',ed).forEach(fit);if(!base)$('#fName').focus()});document.fonts?.ready.then(()=>$$('textarea.ein',ed).forEach(fit));
+  onLeave(()=>{removeEventListener('paste',paste);removeEventListener('keydown',key);$('#tray')?.remove();document.body.classList.remove('editing','decorating','traymini');if(!saved)added.forEach(dropImage)})}
+
+/* =========================================================
+   COOK MODE
+   ========================================================= */
+let cstep=0,cookR=null;
+function openCook(r){cookR=r;cstep=0;const k=servings/(r.serves||1)*panK;
+  document.body.insertAdjacentHTML('beforeend',`<div class="cook" id="cook"><div class="cook-in">
+    <aside class="cook-ing paper paper-ruled"><h3>Ingredients</h3><ul>${(r.ing||[]).map(i=>i[3]?`<li class="ihead">${esc(i[2])}</li>`:`<li><span class="q">${esc((([q,u])=>[q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))(convQ(i[0]!=null?i[0]*k:null,i[1],i[2])))}</span> ${esc(i[2])}</li>`).join('')}</ul></aside>
