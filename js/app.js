@@ -537,3 +537,13 @@ function addTimer(label,sec){timers.push({id:++tid,label,end:Date.now()+sec*1000
 function drawTimers(){$('#dock').innerHTML=timers.map(t=>{const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));
   return`<div class="tmr${t.done?' done':''}"><b>${t.done?'ding!':String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}</b><small>${esc(t.label)}</small><button data-x="${t.id}" aria-label="Remove timer">✕</button></div>`}).join('');
   $$('#dock [data-x]').forEach(b=>b.onclick=()=>{timers=timers.filter(t=>t.id!=b.dataset.x);drawTimers()})}
+setInterval(()=>{if(!timers.length)return;timers.forEach(t=>{if(!t.done&&Date.now()>=t.end){t.done=true;t.rang=0;toast(t.label+' is ready!','⏰')}if(t.done&&t.rang<3&&(!t.last||Date.now()-t.last>3500)){t.rang++;t.last=Date.now();chime()}});drawTimers()},1000);
+
+/* =========================================================
+   COOKING SCHOOL
+   ========================================================= */
+function learn(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Cooking school</h1><p class="hand sub">little lessons on the why behind good food — pass each quiz to earn a stamp</p></div>
+  <div class="cards">${LESSONS.map((l,i)=>`<article class="indexcard${S.lessons[l.id]?' done':''}" style="--rot:${(i%3-1)*1.2}deg"><span class="pin"></span>
+    <div class="ic">${l.ic}</div><h2>${l.t}</h2><ul>${l.p.map(p=>`<li>${p}</li>`).join('')}</ul>
+    ${S.lessons[l.id]?'<span class="passed">passed ✓</span>':''}<button class="btn ${S.lessons[l.id]?'':'primary'}" data-l="${l.id}">${S.lessons[l.id]?'retake the quiz':'take the quiz'}</button></article>`).join('')}</div>`;
+  $$('[data-l]',el).forEach(b=>b.onclick=()=>quiz(LESSONS.find(l=>l.id===b.dataset.l)))}
