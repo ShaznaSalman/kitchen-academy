@@ -547,3 +547,12 @@ function learn(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Cookin
     <div class="ic">${l.ic}</div><h2>${l.t}</h2><ul>${l.p.map(p=>`<li>${p}</li>`).join('')}</ul>
     ${S.lessons[l.id]?'<span class="passed">passed ✓</span>':''}<button class="btn ${S.lessons[l.id]?'':'primary'}" data-l="${l.id}">${S.lessons[l.id]?'retake the quiz':'take the quiz'}</button></article>`).join('')}</div>`;
   $$('[data-l]',el).forEach(b=>b.onclick=()=>quiz(LESSONS.find(l=>l.id===b.dataset.l)))}
+function quiz(l){let right=0,done=0;const m=modal(`<h2 class="script">${l.ic} ${l.t}</h2>${l.q.map((q,i)=>`<div class="qq"><p><b>${i+1}.</b> ${q.q}</p><div class="qopts">${q.o.map((o,j)=>`<button class="btn" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('')}<p class="hand qres" id="qres"></p>`);
+  $$('.qopts button',m).forEach(b=>b.onclick=()=>{const q=l.q[b.dataset.i],grp=$$(`.qopts button[data-i="${b.dataset.i}"]`,m);if(grp.some(x=>x.disabled))return;grp.forEach(x=>x.disabled=true);grp[q.a].classList.add('right');
+    if(+b.dataset.j===q.a)right++;else b.classList.add('wrong');
+    if(++done===l.q.length){if(right===l.q.length){const first=!S.lessons[l.id];S.lessons[l.id]=1;if(first){S.pts+=15;petals()}save();checkBadges();$('#qres').textContent=`Perfect! ${first?'Stamp earned, +15 points ♡':'Still a pro ♡'}`;$('#qres').className='hand qres ok'}
+      else $('#qres').textContent=`${right} of ${l.q.length} — read the card again and have another go!`;
+      setTimeout(()=>{if(location.hash.startsWith('#/learn'))learn($('#app'))},50)}})}
+
+/* =========================================================
+   KITCHEN TOOLS
