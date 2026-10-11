@@ -526,3 +526,14 @@ function drawStep(){const st=cookR.steps||[],s=st[cstep]||{t:'No steps written y
   $('#cTm').innerHTML=s.timer?`<button class="btn" id="cTmB">⏱ start a ${fmtSec(s.timer)} timer</button>`:'';
   if(s.timer)$('#cTmB').onclick=e=>{addTimer(`${cookR.name} · step ${cstep+1}`,s.timer);e.target.textContent='✓ timer running';e.target.disabled=true};
   $('#cPrev').style.visibility=cstep?'visible':'hidden';$('#cNext').textContent=cstep>=n-1?'🎉 all done!':'next step →';if(S.settings.readAloud)sayStep()}
+function closeCook(){if($('#cook')){try{speechSynthesis.cancel()}catch(e){}wakeOff()}$('#cook')?.remove();document.body.style.overflow=''}
+addEventListener('keydown',e=>{if(!$('#cook'))return;if(e.key==='ArrowRight')$('#cNext').click();if(e.key==='ArrowLeft')$('#cPrev').click();if(e.key===' '&&!/BUTTON|INPUT/.test(e.target.tagName)){e.preventDefault();$('#cNext').click()}if(e.key==='Escape')closeCook()});
+
+/* =========================================================
+   TIMERS (keep running while you browse)
+   ========================================================= */
+let timers=[],tid=0;
+function addTimer(label,sec){timers.push({id:++tid,label,end:Date.now()+sec*1000,done:false});drawTimers();toast('Timer started: '+fmtSec(sec),'⏱')}
+function drawTimers(){$('#dock').innerHTML=timers.map(t=>{const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));
+  return`<div class="tmr${t.done?' done':''}"><b>${t.done?'ding!':String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}</b><small>${esc(t.label)}</small><button data-x="${t.id}" aria-label="Remove timer">✕</button></div>`}).join('');
+  $$('#dock [data-x]').forEach(b=>b.onclick=()=>{timers=timers.filter(t=>t.id!=b.dataset.x);drawTimers()})}
