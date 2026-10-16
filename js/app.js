@@ -556,3 +556,11 @@ function quiz(l){let right=0,done=0;const m=modal(`<h2 class="script">${l.ic} ${
 
 /* =========================================================
    KITCHEN TOOLS
+   ========================================================= */
+function tools(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Kitchen tools</h1><p class="hand sub">converters, timers and clever swaps for when you’re missing something</p></div>
+  <div class="cards tools">
+    <article class="note paper-grid" style="--rot:-1deg"><span class="tape t-gingham" style="--tr:-4deg"></span><h2>⚖️ Unit converter</h2>
+      <div class="conv"><input type="number" id="cVal" value="1" step="any" aria-label="Amount"><select id="cFrom" aria-label="From"></select><span>→</span><select id="cTo" aria-label="To"></select></div><p class="big" id="cRes"></p><p class="hint" id="cNote"></p></article>
+    <article class="note paper-kraft" style="--rot:1.2deg"><span class="tape t-dots" style="--tr:5deg"></span><h2>🌡️ Oven temperature</h2>
+      <div class="conv"><input type="number" id="tVal" value="180" aria-label="Temperature"><select id="tUnit" aria-label="Direction"><option value="C">°C → °F</option><option value="F">°F → °C</option></select></div><p class="big" id="tRes"></p><p class="hint">Fan ovens: about 20 °C / 25 °F lower.</p></article>
+    <article class="note postitbg" style="--rot:-1.6deg"><h2>⏱️ Kitchen timers</h2>
