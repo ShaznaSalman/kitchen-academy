@@ -1,0 +1,74 @@
+/* =========================================================
+   CLOUD — the only code that talks to the backend (Supabase):
+   signing in, saving and loading the journal, photos and share
+   links. Everything here returns plain data or throws an Error.
+   With no settings in config.js the app simply stays offline.
+   ========================================================= */
+const Cloud=(()=>{
+  const C=typeof CLOUD_CONFIG!=='undefined'?CLOUD_CONFIG:{};
+  const ready=!!(C.url&&C.anonKey&&typeof supabase!=='undefined'&&supabase.createClient);
+  const BUCKET='photos',PAGE=500;
+  let sb=null,user=null;const subs=new Set();
+
+  function client(){
+    if(!ready)throw Error('Cloud sync isn’t set up');
+    /* pkce: sign-in links come back as ?code=…, which leaves the #/ routes alone */
+    return sb||(sb=supabase.createClient(C.url,C.anonKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'kitchenAcademyAuth'}}))}
+  /* turn a Supabase {data,error} answer into data, or a thrown Error */
+  function ok({data,error}){if(error)throw Object.assign(Error(error.message||'The cloud didn’t answer'),{code:error.code,status:error.status||error.statusCode});return data}
+  const me=()=>{if(!user)throw Object.assign(Error('not signed in'),{status:401});return user.id};
+  /* the page to come back to after a sign-in link (none when opened as a file) */
+  const backTo=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname:undefined;
+
+  async function init(){
+    if(!ready)return null;const c=client();
+    c.auth.onAuthStateChange((ev,session)=>{const u=session?.user||null,changed=(u&&u.id)!==(user&&user.id);user=u;
+      /* run listeners outside the auth callback, as Supabase recommends */
+      if(changed)setTimeout(()=>subs.forEach(f=>f(user,ev)),0)});
+    const{data}=await c.auth.getSession();user=data.session?.user||null;
+    if(/[?&](code|error|error_description)=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+    return user}
+
+  return{
+    ready,google:ready&&!!C.google,siteUrl:C.siteUrl||'',
+    get user(){return user},
+    onUser:f=>subs.add(f),
+    init,
+
+    /* ---------- signing in: a 6-digit code (or link) by email, or Google ---------- */
+    sendCode:async email=>ok(await client().auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:backTo()}})),
+    verifyCode:async(email,token)=>ok(await client().auth.verifyOtp({email,token,type:'email'})),
+    googleSignIn:async()=>ok(await client().auth.signInWithOAuth({provider:'google',options:{redirectTo:backTo()}})),
+    signOut:async()=>ok(await client().auth.signOut({scope:'local'})),
+
+    /* ---------- recipes: one row each, pulled in pages, pushed in batches ---------- */
+    async pullRecipes(since){const out=[];for(let from=0;;from+=PAGE){
+        let q=client().from('recipes').select('id,data,deleted,client_updated_at,updated_at').eq('user_id',me());
+        if(since)q=q.gt('updated_at',since);
+        const rows=ok(await q.order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+PAGE-1));
+        out.push(...rows);if(rows.length<PAGE)return out}},
+    async countRecipes(){const{count,error}=await client().from('recipes').select('id',{count:'exact',head:true}).eq('user_id',me()).eq('deleted',false);ok({error});return count||0},
+    pushRecipes:async rows=>ok(await client().rpc('sync_push_recipes',{p_rows:rows})),
+
+    /* ---------- the journal: one row, saved only over the version last seen ---------- */
+    pullJournal:async()=>ok(await client().from('journals').select('data,updated_at').eq('user_id',me()).maybeSingle()),
+    pushJournal:async(data,base)=>(ok(await client().rpc('sync_push_journal',{p_data:data,p_base:base||null}))||[])[0],
+
+    /* ---------- photos: private files in photos/<user id>/<ref> ---------- */
+    uploadPhoto:async(ref,blob)=>ok(await client().storage.from(BUCKET).upload(`${me()}/${ref}`,blob,{contentType:blob.type||'image/jpeg',upsert:true,cacheControl:'31536000'})),
+    downloadPhoto:async ref=>ok(await client().storage.from(BUCKET).download(`${me()}/${ref}`)),
+    async listPhotos(){const out=[];for(let offset=0;;offset+=1000){
+        const rows=ok(await client().storage.from(BUCKET).list(me(),{limit:1000,offset,sortBy:{column:'name',order:'asc'}}));
+        out.push(...rows.filter(r=>r.id));if(rows.length<1000)return out}},
+    async removePhotos(refs){for(let i=0;i<refs.length;i+=100)ok(await client().storage.from(BUCKET).remove(refs.slice(i,i+100).map(r=>`${me()}/${r}`)))},
+
+    /* ---------- share links ---------- */
+    createShare:async(recipeId,snapshot)=>ok(await client().from('shares').insert({recipe_id:recipeId,snapshot}).select('slug').single()).slug,
+    myShares:async()=>ok(await client().from('shares').select('slug,recipe_id,created_at,name:snapshot->>name').eq('user_id',me()).order('created_at',{ascending:false})),
+    deleteShare:async slug=>ok(await client().from('shares').delete().eq('slug',slug).eq('user_id',me())),
+    getShare:async slug=>ok(await client().rpc('get_shared_recipe',{p_slug:slug})),
+
+    /* ---------- leaving: photos first (storage can’t be emptied from SQL), then the account ---------- */
+    async deleteAccount(){const files=await this.listPhotos();if(files.length)await this.removePhotos(files.map(f=>f.name));
+      ok(await client().rpc('delete_my_account'));try{await client().auth.signOut({scope:'local'})}catch(e){}user=null;subs.forEach(f=>f(null,'SIGNED_OUT'))}
+  }})();
