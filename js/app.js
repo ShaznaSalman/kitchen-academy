@@ -570,3 +570,10 @@ function tools(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Kitche
     <section class="swapsec wide"><h2 class="script">🔄 Ingredient swaps</h2>
       <input class="lined" id="subQ" placeholder="missing something? e.g. buttermilk" aria-label="Search swaps"><div class="swapgrid" id="subs"></div></section></div>`;
   $('#cFrom').innerHTML=$('#cTo').innerHTML=Object.entries(UNITS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#cFrom').value='cup';$('#cTo').value='ml';
+  const dens=['cflour','csugar','cbutter'],conv=()=>{const v=parseFloat($('#cVal').value)||0,fk=$('#cFrom').value,tk=$('#cTo').value,f=UNITS[fk],t=UNITS[tk];
+    if(f[2]!==t[2]&&!dens.includes(fk)&&!dens.includes(tk)){$('#cRes').textContent='—';$('#cNote').textContent='Volume ↔ weight depends on the ingredient. Try “Cups of flour/sugar/butter”.';return}
+    const x=v*f[1]/t[1];$('#cRes').textContent=`${+x.toFixed(x<10?2:0)} ${t[0].replace(/\s*\(.*\)/,'').toLowerCase()}`;$('#cNote').textContent=f[2]!==t[2]?'Using typical densities for that ingredient.':''};
+  ['cVal','cFrom','cTo'].forEach(i=>$('#'+i).oninput=conv);conv();
+  const tc=()=>{const v=parseFloat($('#tVal').value)||0;$('#tRes').textContent=$('#tUnit').value==='C'?Math.round(v*9/5+32)+' °F':Math.round((v-32)*5/9)+' °C'};$('#tVal').oninput=$('#tUnit').onchange=tc;tc();
+  $('#tmAdd').onclick=()=>{const m=parseFloat($('#tmMin').value);if(m>0)addTimer($('#tmName').value||'Timer',Math.round(m*60))};
+  $$('[data-qt]',el).forEach(b=>b.onclick=()=>{const[n,s]=b.dataset.qt.split('|');addTimer(n,+s)});
