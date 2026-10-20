@@ -577,3 +577,13 @@ function tools(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Kitche
   const tc=()=>{const v=parseFloat($('#tVal').value)||0;$('#tRes').textContent=$('#tUnit').value==='C'?Math.round(v*9/5+32)+' °F':Math.round((v-32)*5/9)+' °C'};$('#tVal').oninput=$('#tUnit').onchange=tc;tc();
   $('#tmAdd').onclick=()=>{const m=parseFloat($('#tmMin').value);if(m>0)addTimer($('#tmName').value||'Timer',Math.round(m*60))};
   $$('[data-qt]',el).forEach(b=>b.onclick=()=>{const[n,s]=b.dataset.qt.split('|');addTimer(n,+s)});
+  const subs=()=>{const q=$('#subQ').value.toLowerCase();$('#subs').innerHTML=SUBS.map((s,i)=>[s,i]).filter(([s])=>!q||s.join(' ').toLowerCase().includes(q)).map(([s,i])=>`<div class="swapcard sw${i%5}" style="--rot:${((i*37)%5-2)*.8}deg"><span class="tape t-${tapeOf(i+1)}" style="--tr:${(i%3-1)*4}deg"></span><i class="swic">${s[2]||'🔄'}</i><b>${s[0]}</b><span class="swfor">swap for</span><p>${s[1]}</p></div>`).join('')||'<p class="hint">No swap found — try another word.</p>'};$('#subQ').oninput=subs;subs()}
+
+/* =========================================================
+   SHOPPING LIST
+   ========================================================= */
+function shopList(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Shopping list</h1><p class="hand sub">tick things off as they go in the basket</p></div>
+  <div class="notepad"><div class="np-top"></div><div class="np-body paper-ruled">
+    <div class="addrow"><input id="addItem" placeholder="add something…" aria-label="Add an item"><button class="btn primary sm" id="addBtn">add</button></div>
+    <ul class="slist" id="slist"></ul>
+    <div class="row"><button class="btn sm" id="clrGot">remove ticked</button><button class="btn sm" id="clrAll">clear all</button><button class="btn sm" id="cpy">copy list</button></div></div></div>`;
