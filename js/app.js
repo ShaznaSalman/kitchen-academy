@@ -564,3 +564,9 @@ function tools(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Kitche
     <article class="note paper-kraft" style="--rot:1.2deg"><span class="tape t-dots" style="--tr:5deg"></span><h2>🌡️ Oven temperature</h2>
       <div class="conv"><input type="number" id="tVal" value="180" aria-label="Temperature"><select id="tUnit" aria-label="Direction"><option value="C">°C → °F</option><option value="F">°F → °C</option></select></div><p class="big" id="tRes"></p><p class="hint">Fan ovens: about 20 °C / 25 °F lower.</p></article>
     <article class="note postitbg" style="--rot:-1.6deg"><h2>⏱️ Kitchen timers</h2>
+      <div class="conv"><input id="tmName" placeholder="what’s cooking?" aria-label="Timer label"><input type="number" id="tmMin" value="5" min="0" step="any" style="width:80px" aria-label="Minutes"> min <button class="btn primary sm" id="tmAdd">start</button></div>
+      <div class="conv"><button class="btn sm" data-qt="Soft egg|360">🥚 soft egg</button><button class="btn sm" data-qt="Pasta|600">🍝 pasta</button><button class="btn sm" data-qt="Tea|180">☕ tea</button></div><p class="hint">Timers keep ticking in the corner while you browse.</p></article>
+    <a class="note fridgecard" href="#/fridge" style="--rot:1deg"><span class="tape t-mintstripe" style="--tr:4deg"></span><h2>🧺 What can I cook?</h2><p class="hand">Tick what’s in your fridge and cupboard — I’ll find the recipes you can make with the fewest things missing.</p><span class="btn primary sm">open my fridge →</span></a>
+    <section class="swapsec wide"><h2 class="script">🔄 Ingredient swaps</h2>
+      <input class="lined" id="subQ" placeholder="missing something? e.g. buttermilk" aria-label="Search swaps"><div class="swapgrid" id="subs"></div></section></div>`;
+  $('#cFrom').innerHTML=$('#cTo').innerHTML=Object.entries(UNITS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#cFrom').value='cup';$('#cTo').value='ml';
