@@ -587,3 +587,8 @@ function shopList(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Sho
     <div class="addrow"><input id="addItem" placeholder="add something…" aria-label="Add an item"><button class="btn primary sm" id="addBtn">add</button></div>
     <ul class="slist" id="slist"></ul>
     <div class="row"><button class="btn sm" id="clrGot">remove ticked</button><button class="btn sm" id="clrAll">clear all</button><button class="btn sm" id="cpy">copy list</button></div></div></div>`;
+  const draw=()=>{$('#slist').innerHTML=S.list.length?S.list.map((it,i)=>`<li class="${it.got?'got':''}"><label><input type="checkbox" data-i="${i}" ${it.got?'checked':''}><span class="bx"></span><span class="t">${esc(it.t)}</span></label>${it.from?`<small>${esc(it.from)}</small>`:''}</li>`).join(''):'<li class="hint">Your list is empty — open a recipe and tap “add what I’m missing”.</li>';
+    $$('#slist input').forEach(c=>c.onchange=()=>{S.list[c.dataset.i].got=c.checked;save();draw()})};draw();
+  $('#addBtn').onclick=()=>{const v=$('#addItem').value.trim();if(v){S.list.push({t:v,from:'',got:false});$('#addItem').value='';save();draw()}};$('#addItem').onkeydown=e=>{if(e.key==='Enter')$('#addBtn').click()};
+  $('#clrGot').onclick=()=>{S.list=S.list.filter(i=>!i.got);save();draw()};$('#clrAll').onclick=async()=>{if(S.list.length&&await ask('Clear the whole shopping list?',{ok:'Clear it',danger:true,ic:'🛒'})){S.list=[];save();draw()}};
+  $('#cpy').onclick=()=>{navigator.clipboard?.writeText(S.list.filter(i=>!i.got).map(i=>'• '+i.t).join('\n')).then(()=>toast('List copied','📋'),()=>toast('Couldn’t copy in this browser','⚠️'))}}
