@@ -602,3 +602,17 @@ function ask(msg,{ok='Yes',no='Cancel',danger=false,ic='✿'}={}){return new Pro
   const back=document.activeElement;document.body.appendChild(w);
   const done=v=>{w.classList.add('out');removeEventListener('keydown',k,true);setTimeout(()=>w.remove(),160);back&&back.focus&&back.focus();res(v)};
   const k=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}else if(e.key==='Tab'){const bs=$$('button',w),i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?bs.length-1:1))%bs.length].focus()}};
+  addEventListener('keydown',k,true);w.onclick=e=>{const b=e.target.closest('[data-a]');if(b)done(b.dataset.a==='1');else if(e.target===w)done(false)};
+  setTimeout(()=>$('[data-a="1"]',w).focus(),40)})}
+const BADGES=[
+ {ic:'🍳',t:'First Dish',d:'Cook any recipe',ok:()=>Object.keys(S.cooked).length>=1},
+ {ic:'👩‍🍳',t:'Home Chef',d:'Cook 5 different recipes',ok:()=>Object.keys(S.cooked).length>=5},
+ {ic:'🏆',t:'Master Chef',d:'Cook every original recipe',ok:()=>RECIPES.every(r=>S.cooked[r.id])},
+ {ic:'🥐',t:'Baker',d:'Cook all the baking recipes',ok:()=>RECIPES.filter(r=>r.cat==='Baking').every(r=>S.cooked[r.id])},
+ {ic:'✎',t:'Recipe Writer',d:'Add your own recipe',ok:()=>S.mine.length>=1},
+ {ic:'✿',t:'Scrapbooker',d:'Decorate a recipe page',ok:()=>!!S.decorated},
+ {ic:'📚',t:'Student',d:'Pass your first lesson',ok:()=>Object.keys(S.lessons).length>=1},
+ {ic:'🎓',t:'Graduate',d:'Pass every lesson',ok:()=>Object.keys(S.lessons).length>=LESSONS.length},
+ {ic:'♥',t:'Collector',d:'Love 3 recipes',ok:()=>S.fav.length>=3},
+ {ic:'★',t:'Century',d:'Earn 100 points',ok:()=>S.pts>=100},
+ {ic:'🌍',t:'Globetrotter',d:'Cook dishes from 5 cuisines',ok:()=>new Set(allRecipes().filter(r=>S.cooked[r.id]&&r.cuisine).map(r=>r.cuisine)).size>=5},
