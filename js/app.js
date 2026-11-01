@@ -592,3 +592,13 @@ function shopList(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Sho
   $('#addBtn').onclick=()=>{const v=$('#addItem').value.trim();if(v){S.list.push({t:v,from:'',got:false});$('#addItem').value='';save();draw()}};$('#addItem').onkeydown=e=>{if(e.key==='Enter')$('#addBtn').click()};
   $('#clrGot').onclick=()=>{S.list=S.list.filter(i=>!i.got);save();draw()};$('#clrAll').onclick=async()=>{if(S.list.length&&await ask('Clear the whole shopping list?',{ok:'Clear it',danger:true,ic:'🛒'})){S.list=[];save();draw()}};
   $('#cpy').onclick=()=>{navigator.clipboard?.writeText(S.list.filter(i=>!i.got).map(i=>'• '+i.t).join('\n')).then(()=>toast('List copied','📋'),()=>toast('Couldn’t copy in this browser','⚠️'))}}
+
+/* =========================================================
+   MY KITCHEN — progress, stamps, customising and backups
+   ========================================================= */
+/* A friendly yes/no question on a scrap of notebook paper, instead of the browser's own "this page says" box. */
+function ask(msg,{ok='Yes',no='Cancel',danger=false,ic='✿'}={}){return new Promise(res=>{const w=document.createElement('div');w.className='askwrap';
+  w.innerHTML=`<div class="askbox paper" role="alertdialog" aria-modal="true" aria-label="${esc(msg)}"><span class="tape t-gingham"></span><div class="askic">${ic}</div><p>${esc(msg)}</p><div class="row"><button class="btn" data-a="0">${esc(no)}</button><button class="btn ${danger?'danger':'primary'}" data-a="1">${esc(ok)}</button></div></div>`;
+  const back=document.activeElement;document.body.appendChild(w);
+  const done=v=>{w.classList.add('out');removeEventListener('keydown',k,true);setTimeout(()=>w.remove(),160);back&&back.focus&&back.focus();res(v)};
+  const k=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}else if(e.key==='Tab'){const bs=$$('button',w),i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?bs.length-1:1))%bs.length].focus()}};
