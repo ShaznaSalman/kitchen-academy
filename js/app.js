@@ -616,3 +616,12 @@ const BADGES=[
  {ic:'♥',t:'Collector',d:'Love 3 recipes',ok:()=>S.fav.length>=3},
  {ic:'★',t:'Century',d:'Earn 100 points',ok:()=>S.pts>=100},
  {ic:'🌍',t:'Globetrotter',d:'Cook dishes from 5 cuisines',ok:()=>new Set(allRecipes().filter(r=>S.cooked[r.id]&&r.cuisine).map(r=>r.cuisine)).size>=5},
+ {ic:'🍰',t:'Sweet Tooth',d:'Cook 3 desserts',ok:()=>allRecipes().filter(r=>S.cooked[r.id]&&r.cat==='Desserts').length>=3},
+ {ic:'🥥',t:'Island Cook',d:'Cook 3 Sri Lankan dishes',ok:()=>allRecipes().filter(r=>S.cooked[r.id]&&r.cuisine==='Sri Lankan').length>=3},
+ {ic:'📷',t:'Photographer',d:'Add a photo of your cooking',ok:()=>allRecipes().some(r=>(r.photos||[]).length)},
+ {ic:'🎨',t:'Stylist',d:'Try a new drawing style',ok:()=>(S.settings.artStyle||'painted')!=='painted'}];
+function checkBadges(){BADGES.forEach(b=>{if(b.ok()&&!S.badges.includes(b.t)){S.badges.push(b.t);save();setTimeout(()=>toast(`New stamp: ${b.t}!`,'🏅'),900)}})}
+const PREV_ART=['biryani','hoppers','hummus','burger','pancakes','rosemary','shiitake','chilipowder'];
+function artPreview(){return PREV_ART.filter(k=>ART[k]).map((k,i)=>`<figure style="--d:${i*45}ms">${art(k)}<figcaption>${esc(ART[k].n||k)}</figcaption></figure>`).join('')}
+function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.id)),hidden=RECIPES.filter(r=>S.hidden.includes(r.id));
+  el.innerHTML=`<div class="pagehead"><h1 class="script">My kitchen</h1><p class="hand sub">your progress, stamps and how your journal looks</p></div>
