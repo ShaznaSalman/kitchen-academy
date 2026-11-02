@@ -631,3 +631,9 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
       return`<div class="stampprog"><p class="hand">stamps collected <b>${got.length}</b> of ${BADGES.length}</p><div class="pbar"><i style="width:${pc}%"></i></div></div>
       ${next?`<div class="nextstamp"><span class="ns-ic">${next.ic}</span><div><small>next stamp to earn</small><b>${next.t}</b><p>${next.d}</p></div></div>`:'<p class="hand nextstamp done">Every stamp collected — what a chef! ✿</p>'}`})()}
       ${(()=>{const pool=allRecipes().filter(r=>!S.cooked[r.id]);if(!pool.length)return'';const r=pool[(new Date().getDate()*7)%pool.length],c=coverOf(r);
+        return`<a class="trynext" href="#/r/${encodeURIComponent(r.id)}"><span class="tn-pic">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}</span><span><small>try this next</small><b>${esc(r.name)}</b><em>${[r.cuisine,r.time?fmtTime(r.time):''].filter(Boolean).join(' · ')} — cook it →</em></span></a>`})()}</article>
+    <article class="note paper-cream stampsnote"><span class="tape t-floral" style="--tr:3deg"></span><h2>Stamps <small class="hand">${BADGES.filter(b=>b.ok()).length} / ${BADGES.length}</small></h2><div class="stamps">${BADGES.map(b=>`<div class="bstamp${b.ok()?' got':''}" title="${b.d}"><span>${b.ic}</span><b>${b.t}</b><small>${b.d}</small></div>`).join('')}</div></article>
+    <article class="note paper-cream wide"><span class="tape t-dots" style="--tr:-2deg"></span><h2>♥ Loved recipes</h2>${favs.length?`<div class="board mini">${favs.map(r=>polaroid(r,0,true)).join('')}</div>`:'<p class="hint">Tap ♡ on any recipe to keep it here.</p>'}</article>
+    <article class="note paper-cream wide" id="custom"><span class="tape t-stripes" style="--tr:2deg"></span><h2>✿ Make it yours</h2>
+      <div class="setgrid">
+        <label class="field"><span>Journal title</span><input id="sT" value="${esc(s.title)}"></label>
