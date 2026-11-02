@@ -625,3 +625,9 @@ const PREV_ART=['biryani','hoppers','hummus','burger','pancakes','rosemary','shi
 function artPreview(){return PREV_ART.filter(k=>ART[k]).map((k,i)=>`<figure style="--d:${i*45}ms">${art(k)}<figcaption>${esc(ART[k].n||k)}</figcaption></figure>`).join('')}
 function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.id)),hidden=RECIPES.filter(r=>S.hidden.includes(r.id));
   el.innerHTML=`<div class="pagehead"><h1 class="script">My kitchen</h1><p class="hand sub">your progress, stamps and how your journal looks</p></div>
+  <div class="mekit">
+    <article class="note paper-cream statsnote"><span class="tape t-gingham" style="--tr:-3deg"></span><h2>This journal</h2><div class="kpis">
+      <div><b>${allRecipes().length}</b><small>recipes</small></div><div><b>${S.mine.length}</b><small>written by you</small></div><div><b>${Object.keys(S.cooked).length}</b><small>dishes made</small></div><div><b>${S.pts}</b><small>points</small></div></div>${(()=>{const got=BADGES.filter(b=>b.ok()),next=BADGES.find(b=>!b.ok()),pc=Math.round(got.length/BADGES.length*100);
+      return`<div class="stampprog"><p class="hand">stamps collected <b>${got.length}</b> of ${BADGES.length}</p><div class="pbar"><i style="width:${pc}%"></i></div></div>
+      ${next?`<div class="nextstamp"><span class="ns-ic">${next.ic}</span><div><small>next stamp to earn</small><b>${next.t}</b><p>${next.d}</p></div></div>`:'<p class="hand nextstamp done">Every stamp collected — what a chef! ✿</p>'}`})()}
+      ${(()=>{const pool=allRecipes().filter(r=>!S.cooked[r.id]);if(!pool.length)return'';const r=pool[(new Date().getDate()*7)%pool.length],c=coverOf(r);
