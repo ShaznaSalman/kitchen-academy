@@ -637,3 +637,9 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
     <article class="note paper-cream wide" id="custom"><span class="tape t-stripes" style="--tr:2deg"></span><h2>✿ Make it yours</h2>
       <div class="setgrid">
         <label class="field"><span>Journal title</span><input id="sT" value="${esc(s.title)}"></label>
+        <label class="field"><span>Little subtitle</span><input id="sS" value="${esc(s.sub)}"></label>
+        <div><h4>Table</h4><div class="sw">${Object.entries(TABLES).map(([k,n])=>`<button data-set="table" data-v="${k}" class="tbl table-${k}${s.table===k?' on':''}"><span>${n}</span></button>`).join('')}</div></div>
+        <div><h4>Handwriting</h4><div class="sw">${HAND_FONTS.map(f=>`<button data-set="hand" data-v="${f}" class="fnt wide${s.hand===f?' on':''}" style="font-family:'${f}'">${f}</button>`).join('')}</div></div>
+        <div><h4>Titles</h4><div class="sw">${TITLE_FONTS.map(f=>`<button data-set="script" data-v="${f}" class="fnt${s.script===f?' on':''}" style="font-family:'${f}'">Recipes</button>`).join('')}</div></div>
+        <div><h4>Main colour</h4><div class="sw">${Object.entries(ACCENTS).map(([k,[a,b]])=>`<button data-set="accent" data-v="${k}" class="dot${s.accent===k?' on':''}" title="${k}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('')}</div></div>
+        <div class="wide"><h4>Drawing style</h4><div class="sw">${ART_STYLES.map(([k,n])=>`<button data-set="artStyle" data-v="${k}" class="artsw${(s.artStyle||'painted')===k?' on':''}" title="${n}">${art('strawberry','',k)}<span>${n}</span></button>`).join('')}</div>${duoHTML(curDuo(),s.artStyle==='block')}${inkHTML(curInk(),s.artStyle==='blueink')}<div class="artprev" id="artPrev" aria-live="polite">${artPreview()}</div></div>
