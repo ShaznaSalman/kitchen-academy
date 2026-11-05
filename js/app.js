@@ -647,3 +647,10 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
         <label class="check"><input type="checkbox" id="sTips" ${s.tips?'checked':''}> show the “why it works” notes under each step</label>
         <div class="wide"><h4>Cover theme</h4><p class="hint">The front page can dress up for the season. Leave it on <b>follow the calendar</b> to change by itself each month, or pick one you love.</p>
           <div class="sw seasons">${[['auto','🗓','follow the calendar',`now: ${seasonOf(new Date()).name}`],['off','✿','everyday cover','no theme'],...SEASON_PICK.map(k=>{const t=seasonTheme(k);return[k,[...SEASONS[k][1]][0],t.name,t.edited?'✎ your version':'']})].map(([k,ic,n,sub])=>`<button class="seasw${seasonMode()===k?' on':''}" data-season="${k}"><i>${ic}</i><b>${n}</b>${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>
+          <h4 class="seh2">Your own themes</h4><div class="sw seasons mine">${myThemes().map(t=>`<button class="seasw own${seasonMode()===t.id?' on':''}" data-season="${t.id}"><i>${esc([...(t.greet||'✿')][0])}</i><b>${esc(t.name)}</b><small>${esc(themeWhen(t))}</small></button>`).join('')}<button class="seasw add" id="seasNew"><i>＋</i><b>make your own theme</b><small>birthdays, anniversaries…</small></button></div>
+          <div class="seasedit" id="seasEditRow"></div></div>
+      </div><p class="hint">Each recipe page can also have its own paper, colours and stickers — open a recipe and tap <b>✿ Decorate</b>.</p></article>
+    <article class="note paper-kraft wide"><h2>📦 Keep your journal safe</h2>
+      <p class="hint">Your recipes and photos live in this browser on this device. Save a backup file now and then — you can open it on another computer too.</p>
+      <div class="row"><button class="btn primary" id="exp">⬇ Save a backup</button><label class="btn">⬆ Open a backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
+      ${hidden.length?`<button class="btn" id="unhide">↺ Bring back ${hidden.length} removed recipe${hidden.length>1?'s':''}</button>`:''}<button class="btn danger" id="wipe">Start a fresh journal</button></div></article>
