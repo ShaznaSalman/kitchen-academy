@@ -654,3 +654,10 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
       <p class="hint">Your recipes and photos live in this browser on this device. Save a backup file now and then — you can open it on another computer too.</p>
       <div class="row"><button class="btn primary" id="exp">⬇ Save a backup</button><label class="btn">⬆ Open a backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
       ${hidden.length?`<button class="btn" id="unhide">↺ Bring back ${hidden.length} removed recipe${hidden.length>1?'s':''}</button>`:''}<button class="btn danger" id="wipe">Start a fresh journal</button></div></article>
+  </div>`;
+  hydrate(el);
+  $('#sT').oninput=e=>{s.title=e.target.value||DEF_SET.title;save();applySettings()};$('#sS').oninput=e=>{s.sub=e.target.value;save();applySettings()};
+  $$('[data-set]',el).forEach(b=>b.onclick=()=>{s[b.dataset.set]=b.dataset.v;$$(`[data-set="${b.dataset.set}"]`,el).forEach(x=>x.classList.toggle('on',x===b));save();applySettings();
+    if(b.dataset.set==='artStyle'){$('.duorow:not(.inkrow)',el).hidden=b.dataset.v!=='block';$('.inkrow',el).hidden=b.dataset.v!=='blueink';const pv=$('#artPrev');pv.innerHTML=artPreview();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');toast(`Every drawing is now ${(ART_STYLES.find(x=>x[0]===b.dataset.v)||['',''])[1].toLowerCase()} ♡`,'🎨')}});
+  bindInk($('.inkrow',el),c=>{s.inkc=c;save();const bb=$('[data-set="artStyle"][data-v="blueink"]',el);bb.firstElementChild.outerHTML=art('strawberry','','blueink');$('#artPrev').innerHTML=artPreview()});
+  bindDuo($('.duorow:not(.inkrow)',el),d=>{s.duo=d;save();const bb=$('[data-set="artStyle"][data-v="block"]',el);bb.firstElementChild.outerHTML=art('strawberry','','block');$('#artPrev').innerHTML=artPreview()});
