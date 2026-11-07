@@ -673,3 +673,15 @@ async function exportJournal(){toast('Packing up your journal…','📦');const 
   for(const r of refs){let b=memImg.get(r);if(!b)try{b=await IDB.get(r)}catch(e){}if(b)images[r]=typeof b==='string'?b:await blobToDataURL(b)}
   const blob=new Blob([JSON.stringify({app:'kitchen-academy',v:2,saved:new Date().toISOString(),state:S,images})],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`recipe-journal-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup saved','⬇')}
+async function importJournal(file){try{const d=JSON.parse(await file.text());if(d.app!=='kitchen-academy'||!d.state)throw Error();
+    if(!await ask('Replace this journal with the one in the backup file?',{ok:'Replace it',ic:'📦'}))return;
+    for(const[k,v]of Object.entries(d.images||{})){const b=await(await fetch(v)).blob();try{await IDB.put(k,b)}catch(e){memImg.set(k,b)}urlCache.delete(k)}
+    localStorage.setItem(KEY,JSON.stringify(d.state));location.hash='#/';location.reload()}catch(e){toast('That doesn’t look like a journal backup','⚠️')}}
+
+/* =========================================================
+   SEASONAL COVER — the front page dresses up for the month
+   ========================================================= */
+/* every built-in theme: [name, greeting, two washi tapes, three big drawings, floating stickers] */
+const SEASONS={
+  newyear:['New Year','✦ Happy New Year — new recipes to try!',['confetti','stars'],['cake','goldsparkle','cupcake'],['stars','goldsparkle','burst','dhearts','sparkle']],
+  pongal:['Thai Pongal','🌾 Happy Thai Pongal — sweet pongal & sugar cane',['rainbow','leaves'],['sugarcane','pongalpot','kolam'],['sun','kolam','sparkle','rangoli']],
