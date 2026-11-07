@@ -666,3 +666,10 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
   $$('[data-season]',el).forEach(b=>b.onclick=()=>{s.season=b.dataset.season;delete s.seasonal;save();$$('[data-season]',el).forEach(x=>x.classList.toggle('on',x===b));
     drawSeasEdit();toast(s.season==='auto'?'The cover will follow the calendar 🗓':s.season==='off'?'Back to the everyday cover':`Cover theme: ${b.querySelector('b').textContent} — have a look on Recipes`,'✿')});
   $('#exp').onclick=exportJournal;$('#imp').onchange=e=>e.target.files[0]&&importJournal(e.target.files[0]);
+  $('#unhide')&&($('#unhide').onclick=()=>{S.hidden=[];save();me(el);toast('Recipes are back in your journal','↺')});
+  $('#wipe').onclick=async()=>{if(!await ask('Erase all your recipes, photos, progress and settings? Save a backup first if you might want them.',{ok:'Erase everything',danger:true,ic:'⚠️'}))return;
+    try{for(const k of await IDB.keys())await IDB.del(k)}catch(e){}localStorage.removeItem(KEY);location.hash='#/';location.reload()}}
+async function exportJournal(){toast('Packing up your journal…','📦');const refs=new Set([...allRecipes().flatMap(r=>r.photos||[]),...S.stickers,...Object.values(S.look).flatMap(l=>(l.deco||[]).map(d=>d.k))].filter(r=>r.startsWith('img_'))),images={};
+  for(const r of refs){let b=memImg.get(r);if(!b)try{b=await IDB.get(r)}catch(e){}if(b)images[r]=typeof b==='string'?b:await blobToDataURL(b)}
+  const blob=new Blob([JSON.stringify({app:'kitchen-academy',v:2,saved:new Date().toISOString(),state:S,images})],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`recipe-journal-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup saved','⬇')}
