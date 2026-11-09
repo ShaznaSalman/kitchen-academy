@@ -685,3 +685,10 @@ async function importJournal(file){try{const d=JSON.parse(await file.text());if(
 const SEASONS={
   newyear:['New Year','✦ Happy New Year — new recipes to try!',['confetti','stars'],['cake','goldsparkle','cupcake'],['stars','goldsparkle','burst','dhearts','sparkle']],
   pongal:['Thai Pongal','🌾 Happy Thai Pongal — sweet pongal & sugar cane',['rainbow','leaves'],['sugarcane','pongalpot','kolam'],['sun','kolam','sparkle','rangoli']],
+  winter:['Winter','❄ Cosy winter kitchen — soups & warm drinks',['denim','stars'],['soup','mug','teapot'],['snowflake','snowflakes','cloud','sparkle','snowflake']],
+  cny:['Lunar New Year','🏮 Happy Lunar New Year — dumplings & good luck',['confetti','checker'],['redlantern','dumplings','orangeslice'],['goldsparkle','redlantern','stars','burst']],
+  valentine:['Valentine’s','♡ A little love in every bite',['hearts','lace'],['cupcake','strawberry','macarons'],['heart','dhearts','bow','sparkle']],
+  ramadan:['Ramadan','🌙 Ramadan Kareem — gentle suhoor & iftar cooking',['stars','lace'],['lantern','dates','moon'],['moon','stars','lantern','sparkle']],
+  eid:['Eid','✦ Eid Mubarak — sweet treats for everyone',['stars','confetti'],['dates','lantern','baklava'],['moon','sparkle','stars','crown']],
+  spring:['Spring','🌷 Spring is here — fresh herbs & berries',['floral','leaves'],['tulip','daisy','strawberry'],['sakura','butterfly','bee','tinyflowers']],
+  easter:['Easter','🐣 Happy Easter — hot cross buns & painted eggs',['floral','gingham'],['easteregg','tulip','cupcake'],['butterfly','tinyflowers','bee','dhearts']],
