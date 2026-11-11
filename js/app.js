@@ -700,3 +700,12 @@ const SEASONS={
   summer:['Summer','☀ Sunny summer kitchen — cool drinks & fruit',['lemons','mintstripe'],['watermelon','icecream','lemonslice'],['sun','lemonslice','butterfly','sparkle']],
   autumn:['Autumn','🍂 Cosy autumn — pumpkins, pears & spice',['leaves','kraft'],['pumpkin','pear','mushrooms'],['leaves','fern','cinnamon','staranise']],
   halloween:['Halloween','🎃 Spooky season snacks',['checker','stars'],['pumpkin','moon','popcorn'],['moon','stars','sparkle']],
+  deepavali:['Deepavali','🪔 Happy Deepavali — lamps, kolam & sweets',['confetti','stars'],['oillamp','rangoli','kolam'],['oillamp','goldsparkle','rangoli','sparkle','burst']],
+  christmas:['Christmas','🎄 Merry Christmas & happy baking',['stars','cherries'],['holly','gingerbread','mistletoe'],['snowflake','goldsparkle','holly','bow','snowflakes','star']]};
+const SEASON_PICK=Object.keys(SEASONS);
+/* festivals that move each year (dates are approximate, as month*100+day) */
+const FEAST={cny:{2025:129,2026:217,2027:206,2028:126,2029:213,2030:203},adha:{2025:606,2026:527,2027:516,2028:505,2029:424,2030:413},
+  deepavali:{2025:1020,2026:1108,2027:1029,2028:1017,2029:1105,2030:1026},poson:{2025:610,2026:629,2027:618,2028:606,2029:626,2030:615},
+  /* Ramadan moves about 11 days earlier each year: [first day, last day] */
+  ramadan:{2025:[301,330],2026:[218,319],2027:[208,309],2028:[128,226],2029:[116,214],2030:[105,203]}};
+function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)}
