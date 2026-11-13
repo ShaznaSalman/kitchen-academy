@@ -722,3 +722,22 @@ function seasonId(d){const y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate(),md
   if(near('adha',-1,3))return'adha';
   if(near('deepavali',-5,1))return'deepavali';
   if(m===4&&day>=10&&day<=20)return'avurudu';
+  const ea=Math.round((new Date(y,m-1,day)-easterOf(y))/864e5);if(ea>=-7&&ea<=1)return'easter';
+  if(md>=1227||md<=107)return'newyear';
+  if(m===1&&day>=12&&day<=17)return'pongal';
+  if(m===12)return'christmas';
+  if(m===2&&day<=14)return'valentine';
+  if(m<=2)return'winter';
+  if(m===4&&day<=20)return'avurudu';
+  const sun=1+(7-new Date(y,4,1).getDay())%7+7;/* Mother's Day: the second Sunday of May */
+  if(m===5&&day>=sun-4&&day<=sun)return'mothers';
+  if(m===5)return'vesak';
+  if(near('poson',-5,1))return'poson';
+  if(m<=4)return'spring';
+  if(m<=8)return'summer';
+  if(m===10&&day>=25)return'halloween';
+  return'autumn'}
+function seasonTheme(id){const ok=k=>ART[k]?k:'flowers',my=myThemes().find(t=>t.id===id);
+  if(my)return{id,name:my.name,greet:my.greet,tapes:my.tapes,art:my.art.map(ok),float:my.float.filter(k=>ART[k]),base:my,mine:true,edited:false};
+  const[name,greet,tapes,art,float]=SEASONS[id]||SEASONS.autumn,E=((typeof S!=='undefined'&&S.settings.seasonEdits)||{})[id]||{};
+  return{id:SEASONS[id]?id:'autumn',name,greet:E.greet||greet,tapes:E.tapes||tapes,art:(E.art||art).map(ok),float:(E.float||float).filter(k=>ART[k]),base:{greet,tapes,art,float},edited:!!Object.keys(E).length}}
