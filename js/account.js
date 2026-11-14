@@ -70,3 +70,44 @@ async function drawShares(){const box=$('#acShares');if(!box)return;
     $$('[data-unshare]',box).forEach(b=>b.onclick=async()=>{if(!await ask('Stop sharing? The link will stop working for everyone.',{ok:'Stop sharing',danger:true,ic:'🔗'}))return;try{await Cloud.deleteShare(b.dataset.unshare);toast('That link no longer works','🔗');drawShares()}catch(x){toast(x.message,'⚠️')}})}
   catch(x){box.innerHTML=`<p class="hint">Couldn’t load your links (${esc(x.message)}).</p>`}}
 
+/* ---------- share links ---------- */
+const shareURL=slug=>(/^https?:$/.test(location.protocol)?location.origin+location.pathname:Cloud.siteUrl)+'#/s/'+slug;
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Link copied — paste it anywhere','🔗')}catch(e){prompt('Copy this link:',t)}}
+/* only the recipe's own words and drawing go into a share: never photos, the diary or the rest of the journal */
+function cleanRecipe(x){if(!x||typeof x!=='object')return null;
+  const s=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d},arr=v=>Array.isArray(v)?v:[];
+  const ing=arr(x.ing).slice(0,100).filter(Array.isArray).map(i=>{const o=[i[0]==null||i[0]===''?null:num(i[0],0,1e6,null),s(i[1],24),s(i[2],240)];if(i[3])o.push(1);return o}).filter(i=>i[2]);
+  const steps=arr(x.steps).slice(0,80).map(t=>({t:s(t&&t.t,1200),w:s(t&&t.w,800),timer:Math.round(num(t&&t.timer,0,86400,0))})).filter(t=>t.t);
+  return{name:s(x.name,120).trim()||'A shared recipe',tagline:s(x.tagline,200),desc:s(x.desc,600),from:s(x.from,120),cat:s(x.cat,30),cuisine:s(x.cuisine,40),
+    diff:['Easy','Medium','Hard'].includes(x.diff)?x.diff:'Easy',time:Math.round(num(x.time,0,10000,0)),serves:Math.round(num(x.serves,1,100,4)),ing,steps,
+    skills:arr(x.skills).slice(0,12).map(v=>s(v,60)).filter(Boolean),notes:s(x.notes,4000),
+    art:typeof x.art==='string'&&Object.prototype.hasOwnProperty.call(ART,x.art)?x.art:'',by:s(x.by,80)}}
+async function shareLink(r){if(!Cloud.user){signInModal(()=>shareLink(r));return}
+  if(!await ask(`Make a link to “${r.name}”? Anyone with the link can read the recipe — its ingredients, steps, notes and drawing. Your photos, diary and the rest of your journal stay private.`,{ok:'Make the link',ic:'🔗'}))return;
+  try{const slug=await Cloud.createShare(r.id,{...cleanRecipe(r),by:S.settings.title}),url=shareURL(slug);
+    const m=modal(`<h2 class="script">🔗 Your link is ready</h2><p class="hint">Send it to anyone. They can read it, and save a copy into their own journal.</p>
+      <div class="row shareurl"><input readonly id="shU" value="${esc(url)}" aria-label="Share link"><button class="btn primary" id="shC">Copy</button></div>
+      <p class="hint">You can stop sharing any time from <b>My kitchen</b>.</p>`,'sharelink');
+    $('#shU',m).onfocus=e=>e.target.select();$('#shC',m).onclick=()=>copyText(url)}
+  catch(x){toast('Couldn’t make the link: '+x.message,'⚠️')}}
+
+/* ---------- the page a share link opens (#/s/<code>) ---------- */
+async function sharedPage(el,slug){
+  el.innerHTML=`<div class="sharedwrap"><article class="paper sharedpage"><p class="hand">Opening the recipe…</p></article></div>`;
+  const fail=t=>{el.innerHTML=`<div class="sharedwrap"><article class="paper sharedpage"><h1 class="script">Oh no!</h1><p class="hand">${t}</p><a class="btn" href="#/">Back to the recipes</a></article></div>`};
+  if(!cloudOn())return fail('Share links need cloud sync, which isn’t set up in this copy of the journal.');
+  if(!/^[a-f0-9]{20}$/.test(slug||''))return fail('That link isn’t quite right — check it was copied in full.');
+  let r;try{r=cleanRecipe(await Cloud.getShare(slug))}catch(x){return fail('Couldn’t open the link. Check your connection and try again.')}
+  if(!r)return fail('This link doesn’t work any more — its owner may have stopped sharing it.');
+  if(location.hash!=='#/s/'+slug)return;
+  el.innerHTML=`<div class="sharedwrap"><article class="paper sharedpage"><span class="tape t-gingham" style="--tr:-4deg"></span>
+    <p class="hand shby">a recipe shared from <b>${esc(r.by||'someone’s journal')}</b></p>
+    <div class="shhero">${art(r.art||'flowers')}</div><h1 class="script">${esc(r.name)}</h1>${r.tagline?`<p class="tagline">${esc(r.tagline)}</p>`:''}
+    <p class="meta">${[r.time?'⏱ '+fmtTime(r.time):'','🍽 serves '+r.serves,r.diff,r.cuisine].filter(Boolean).map(esc).join(' · ')}</p>
+    ${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}
+    <div class="shcols"><section><h3>Ingredients</h3><ul>${r.ing.map(i=>i[3]?`<li class="ihead">${esc(i[2])}</li>`:`<li>${esc(ingLine(i))}</li>`).join('')}</ul></section>
+      <section><h3>Method</h3><ol>${r.steps.map(t=>`<li>${esc(t.t)}${t.w?`<small class="why">${esc(t.w)}</small>`:''}</li>`).join('')}</ol></section></div>
+    ${r.notes?`<div class="notes"><h3>Notes</h3><p>${esc(r.notes).replace(/\n/g,'<br>')}</p></div>`:''}
+    <div class="row"><button class="btn primary" id="shSave">＋ Save to my journal</button><a class="btn" href="#/">See my recipes</a></div></article></div>`;
+  $('#shSave',el).onclick=()=>{const{by,...rest}=r,R={...rest,id:uid('my_'),mine:true,photos:[],from:r.from||(by?'shared from '+by:'a shared link')};
+    S.mine.push(R);save();toast(`“${R.name}” is in your journal`,'♡');location.hash='#/r/'+R.id}}
