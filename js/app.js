@@ -741,3 +741,14 @@ function seasonTheme(id){const ok=k=>ART[k]?k:'flowers',my=myThemes().find(t=>t.
   if(my)return{id,name:my.name,greet:my.greet,tapes:my.tapes,art:my.art.map(ok),float:my.float.filter(k=>ART[k]),base:my,mine:true,edited:false};
   const[name,greet,tapes,art,float]=SEASONS[id]||SEASONS.autumn,E=((typeof S!=='undefined'&&S.settings.seasonEdits)||{})[id]||{};
   return{id:SEASONS[id]?id:'autumn',name,greet:E.greet||greet,tapes:E.tapes||tapes,art:(E.art||art).map(ok),float:(E.float||float).filter(k=>ART[k]),base:{greet,tapes,art,float},edited:!!Object.keys(E).length}}
+const seasonOf=d=>seasonTheme(seasonId(d));
+/* the cover theme: 'auto' follows the calendar, 'off' is the everyday cover, or one theme picked by hand */
+const seasonMode=()=>{const v=S.settings.season||(S.settings.seasonal===false?'off':'auto');return v==='auto'||v==='off'||SEASONS[v]||myThemes().some(t=>t.id===v)?v:'auto'};
+function coverSeason(){const v=seasonMode();return v==='off'?null:v==='auto'?seasonOf(new Date()):seasonTheme(v)}
+const fmtMD=(iso,yr)=>iso?new Date(iso+'T12:00').toLocaleDateString(undefined,yr?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}):'';
+const themeWhen=t=>{const a=fmtMD(t.from,!t.yearly),b=t.to&&t.to!==t.from?fmtMD(t.to,!t.yearly):'';return(b?`${a} – ${b}`:a)+(t.yearly?' · every year':'')};
+
+/* the theme editor: greeting, the three big drawings, little floating stickers and two washi tapes.
+   id is a built-in season, one of your own themes, or 'new' to make one from scratch */
+function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some(t=>t.id===id),t=isNew?null:seasonTheme(id),td=isoDay(new Date()),
+    W=isNew?{name:'',greet:'',art:['cake','flowers','goldsparkle'],float:['sparkle','dhearts'],tapes:['floral','hearts'],from:td,to:isoDay(new Date(Date.now()+2*864e5)),yearly:true}
