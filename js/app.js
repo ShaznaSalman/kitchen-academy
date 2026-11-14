@@ -752,3 +752,11 @@ const themeWhen=t=>{const a=fmtMD(t.from,!t.yearly),b=t.to&&t.to!==t.from?fmtMD(
    id is a built-in season, one of your own themes, or 'new' to make one from scratch */
 function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some(t=>t.id===id),t=isNew?null:seasonTheme(id),td=isoDay(new Date()),
     W=isNew?{name:'',greet:'',art:['cake','flowers','goldsparkle'],float:['sparkle','dhearts'],tapes:['floral','hearts'],from:td,to:isoDay(new Date(Date.now()+2*864e5)),yearly:true}
+      :{name:t.name,greet:t.greet,art:[...t.art],float:[...t.float],tapes:[...t.tapes],...(own?{from:t.base.from,to:t.base.to||t.base.from,yearly:!!t.base.yearly}:{})};
+  let target='a0',q='';const title=isNew?'a new theme':t.name;
+  const FEST=(STICKER_GROUPS.find(g=>g[0]==='festive')||[,,[]])[2],keys=[...new Set([...FEST,...Object.keys(ART).filter(k=>!ART[k].stamp||ART[k].doodle)])];
+  const m=modal(`<h2 class="script">✎ ${isNew?'Make your own theme':esc(t.name)+' theme'}</h2><p class="hint">${own?'Dress the cover up for a day that matters to you — a birthday, an anniversary, exam week… It shows by itself on the dates you choose.':`Make the cover your own for ${esc(t.name)}. Changes show on the Recipes page.`}</p>
+    <div class="secprev" id="sePrev"></div>
+    ${own?`<div class="sewhen"><label class="fl">Theme name<input id="seN" maxlength="30" placeholder="e.g. Amma’s birthday" value="${esc(W.name)}"></label>
+      <label class="fl">From<input type="date" id="seFrom" value="${W.from||td}"></label><label class="fl">To<input type="date" id="seTo" value="${W.to||W.from||td}"></label>
+      <label class="check"><input type="checkbox" id="seYr" ${W.yearly?'checked':''}> every year</label></div>`:''}
