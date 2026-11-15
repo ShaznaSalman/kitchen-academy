@@ -760,3 +760,9 @@ function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some
     ${own?`<div class="sewhen"><label class="fl">Theme name<input id="seN" maxlength="30" placeholder="e.g. Amma’s birthday" value="${esc(W.name)}"></label>
       <label class="fl">From<input type="date" id="seFrom" value="${W.from||td}"></label><label class="fl">To<input type="date" id="seTo" value="${W.to||W.from||td}"></label>
       <label class="check"><input type="checkbox" id="seYr" ${W.yearly?'checked':''}> every year</label></div>`:''}
+    <label class="fl">Greeting<input id="seG" maxlength="80" placeholder="${own?'e.g. 🎂 Happy birthday, Amma!':''}" value="${esc(W.greet)}"></label>
+    <h4 class="seh">Big drawings <small>tap one, then pick a new drawing below</small></h4><div class="seslots" id="seSlots"></div>
+    <h4 class="seh">Little floating stickers <small>up to 6 · tap one to take it off</small></h4><div class="sefloats" id="seFl"></div>
+    <div class="segal"><input id="seQ" class="lined" placeholder="search drawings… e.g. holly, snow, sparkle, cake" aria-label="Search drawings"><div class="segrid" id="seGrid"></div></div>
+    <h4 class="seh">Washi tapes</h4><div class="setapes">${[0,1].map(n=>`<div class="sw">${Object.entries(TAPES).map(([k,nm])=>`<button type="button" class="tp" data-tape="${n}:${k}" title="${nm}"><span class="tape t-${k}"></span></button>`).join('')}</div>`).join('')}</div>
+    <div class="row">${own?(isNew?'':'<button class="btn danger" id="seDel">🗑 Delete this theme</button>'):'<button class="btn" id="seReset">↺ back to the original</button>'}<button class="btn primary" id="seSave">${isNew?'＋ Make my theme':'Save my theme'}</button></div>`,'wide seasoncard');
