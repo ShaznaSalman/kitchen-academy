@@ -780,3 +780,11 @@ function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some
   $('#seQ',m).oninput=e=>{q=e.target.value.toLowerCase().trim();draw()};
   $$('[data-tape]',m).forEach(b=>b.onclick=()=>{const[n,k]=b.dataset.tape.split(':');W.tapes[+n]=k;draw()});
   if(own){$('#seN',m).oninput=e=>W.name=e.target.value;$('#seYr',m).onchange=e=>W.yearly=e.target.checked;
+    $('#seFrom',m).onchange=e=>{W.from=e.target.value;if(!W.to||W.to<W.from){W.to=W.from;$('#seTo',m).value=W.from}};$('#seTo',m).onchange=e=>W.to=e.target.value}
+  $('#seReset',m)&&($('#seReset',m).onclick=()=>{const E={...(S.settings.seasonEdits||{})};delete E[id];S.settings.seasonEdits=E;save();closeModal();toast(`${t.name} is back to the original`,'↺');done&&done()});
+  $('#seDel',m)&&($('#seDel',m).onclick=async()=>{const nm=t.name;closeModal();if(!await ask(`Delete your “${nm}” theme?`,{ok:'Delete it',danger:true,ic:'🗑'})){seasonEditor(id,done);return}
+    S.settings.myThemes=myThemes().filter(x=>x.id!==id);if(S.settings.season===id)S.settings.season='auto';save();toast(`“${nm}” is deleted`,'🗑');done&&done()});
+  $('#seSave',m).onclick=()=>{
+    if(own){const name=W.name.trim();if(!name){toast('Give your theme a name first','✎');$('#seN',m).focus();return}if(!W.from){toast('Pick the day it starts','📅');return}
+      const rec={id:isNew?'my'+Date.now().toString(36):id,name,greet:W.greet.trim()||`✿ ${name}`,art:W.art,float:W.float,tapes:W.tapes,from:W.from,to:W.to&&W.to>=W.from?W.to:W.from,yearly:W.yearly};
+      S.settings.myThemes=isNew?[...myThemes(),rec]:myThemes().map(x=>x.id===id?rec:x);if(isNew)S.settings.season=rec.id;save();closeModal();
