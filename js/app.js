@@ -770,3 +770,13 @@ function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some
     $('#sePrev',m).innerHTML=`<span class="tape t-${W.tapes[0]}" style="left:8%;--tr:-6deg"></span><span class="tape t-${W.tapes[1]}" style="right:8%;--tr:5deg"></span><div class="sp-a sp1">${art(W.art[0])}</div><div class="sp-a sp2">${art(W.art[1])}</div><div class="sp-a sp3">${art(W.art[2])}</div>${W.float.map((k,i)=>`<span class="sp-f" style="${['left:30%;top:10%','right:30%;top:12%','left:22%;bottom:12%','right:24%;bottom:10%','left:42%;bottom:6%','right:42%;top:4%'][i%6]}">${art(k)}</span>`).join('')}<p class="hand seasonline">${esc(W.greet||'your greeting goes here')}</p><p class="script sp-t">${esc(S.settings.title)}</p>`;
     $('#seSlots',m).innerHTML=W.art.map((k,i)=>`<button type="button" class="seslot${target==='a'+i?' on':''}" data-slot="a${i}" title="${esc(ART[k]?.n||k)}">${art(k)}<small>${['left','bottom left','right'][i]}</small></button>`).join('');
     $('#seFl',m).innerHTML=W.float.map((k,i)=>`<button type="button" class="sefl" data-rmf="${i}" title="Take off ${esc(ART[k]?.n||k)}">${art(k)}<i>✕</i></button>`).join('')+(W.float.length<6?`<button type="button" class="sefl add${target==='f'?' on':''}" data-slot="f">＋</button>`:'');
+    const L=keys.filter(k=>!q||(k+' '+(ART[k].n||'')).toLowerCase().includes(q));
+    $('#seGrid',m).innerHTML=L.map(k=>`<button type="button" data-pick="${k}" title="${esc(ART[k].n||k)}">${art(k)}</button>`).join('')||'<p class="hint">No drawing by that name.</p>';
+    $$('.setapes .sw',m).forEach((sw,n)=>$$('[data-tape]',sw).forEach(b=>b.classList.toggle('on',b.dataset.tape===n+':'+W.tapes[n])));
+    $$('[data-slot]',m).forEach(b=>b.onclick=()=>{target=b.dataset.slot;draw()});
+    $$('[data-rmf]',m).forEach(b=>b.onclick=()=>{W.float.splice(+b.dataset.rmf,1);draw()});
+    $$('[data-pick]',m).forEach(b=>b.onclick=()=>{const k=b.dataset.pick;if(target==='f'){if(W.float.length<6)W.float.push(k)}else{W.art[+target.slice(1)]=k;target=target==='a2'?'a0':'a'+(+target.slice(1)+1)}draw()})};
+  $('#seG',m).oninput=e=>{W.greet=e.target.value;$('#sePrev .seasonline',m).textContent=W.greet||'your greeting goes here'};
+  $('#seQ',m).oninput=e=>{q=e.target.value.toLowerCase().trim();draw()};
+  $$('[data-tape]',m).forEach(b=>b.onclick=()=>{const[n,k]=b.dataset.tape.split(':');W.tapes[+n]=k;draw()});
+  if(own){$('#seN',m).oninput=e=>W.name=e.target.value;$('#seYr',m).onchange=e=>W.yearly=e.target.checked;
