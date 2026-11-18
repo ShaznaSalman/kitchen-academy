@@ -788,3 +788,15 @@ function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some
     if(own){const name=W.name.trim();if(!name){toast('Give your theme a name first','✎');$('#seN',m).focus();return}if(!W.from){toast('Pick the day it starts','📅');return}
       const rec={id:isNew?'my'+Date.now().toString(36):id,name,greet:W.greet.trim()||`✿ ${name}`,art:W.art,float:W.float,tapes:W.tapes,from:W.from,to:W.to&&W.to>=W.from?W.to:W.from,yearly:W.yearly};
       S.settings.myThemes=isNew?[...myThemes(),rec]:myThemes().map(x=>x.id===id?rec:x);if(isNew)S.settings.season=rec.id;save();closeModal();
+      toast(isNew?`“${name}” is on your cover now. Pick “follow the calendar” and it will show only on ${themeWhen(rec)}`:`Your “${name}” theme is saved ♡`,'✿');done&&done();return}
+    S.settings.seasonEdits={...(S.settings.seasonEdits||{}),[id]:{greet:W.greet.trim()||t.base.greet,art:W.art,float:W.float,tapes:W.tapes}};save();closeModal();toast(`Your ${t.name} theme is saved ♡`,'✿');done&&done()};
+  draw()}
+
+/* =========================================================
+   COLLECTIONS — your own named groups of recipes
+   ========================================================= */
+let fCol='';
+const COL_IC=['🔖','🍲','🥗','🍰','☕','🌶️','🥘','🍜','🧁','🌿','🎉','⏱'];
+function colTabsHTML(){return`<button class="coltab${!fCol?' on':''}" data-col="">all recipes</button>`+
+  S.cols.map((c,i)=>`<button class="coltab ct${i%6}${fCol===c.id?' on':''}" data-col="${c.id}">${esc(c.ic||'🔖')} ${esc(c.name)} <small>${c.ids.filter(id=>getR(id)).length}</small></button>`).join('')+
+  `<button class="coltab add" id="colNew">＋ new collection</button>${fCol?'<button class="coltab edit" id="colEdit" title="Rename or delete this collection">✎ edit</button>':''}`}
