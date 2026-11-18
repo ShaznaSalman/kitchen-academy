@@ -800,3 +800,13 @@ const COL_IC=['🔖','🍲','🥗','🍰','☕','🌶️','🥘','🍜','🧁','
 function colTabsHTML(){return`<button class="coltab${!fCol?' on':''}" data-col="">all recipes</button>`+
   S.cols.map((c,i)=>`<button class="coltab ct${i%6}${fCol===c.id?' on':''}" data-col="${c.id}">${esc(c.ic||'🔖')} ${esc(c.name)} <small>${c.ids.filter(id=>getR(id)).length}</small></button>`).join('')+
   `<button class="coltab add" id="colNew">＋ new collection</button>${fCol?'<button class="coltab edit" id="colEdit" title="Rename or delete this collection">✎ edit</button>':''}`}
+function bindColTabs(el){const box=$('#colTabs',el);if(!box)return;const redo=()=>{box.innerHTML=colTabsHTML();bindColTabs(el);drawBoard()};
+  $$('[data-col]',box).forEach(b=>b.onclick=()=>{fCol=b.dataset.col;redo()});
+  $('#colNew',box).onclick=()=>colEditModal(null,redo);
+  $('#colEdit',box)&&($('#colEdit',box).onclick=()=>colEditModal(S.cols.find(c=>c.id===fCol),redo))}
+function colEditModal(c,done){const m=modal(`<h2 class="script">${c?'Edit collection':'A new collection'}</h2>
+  <label class="fl">Name<input id="cnName" value="${esc(c?.name||'')}" placeholder="e.g. Sunday lunch, Quick dinners" maxlength="30"></label>
+  <p class="hint">A little icon for its tab</p><div class="icpick">${COL_IC.map(x=>`<button type="button" class="${(c?.ic||'🔖')===x?'on':''}" data-ic="${x}">${x}</button>`).join('')}</div>
+  <p class="hint">${c?'Add recipes from any recipe page with the 🔖 button.':'Then add recipes from any recipe page with the 🔖 button.'}</p>
+  <div class="row">${c?'<button class="btn danger" id="cnDel">🗑 Delete collection</button>':''}<button class="btn primary" id="cnOk">${c?'Save':'Create it'}</button></div>`);
+  let ic=c?.ic||'🔖';$$('[data-ic]',m).forEach(b=>b.onclick=()=>{ic=b.dataset.ic;$$('[data-ic]',m).forEach(x=>x.classList.toggle('on',x===b))});
