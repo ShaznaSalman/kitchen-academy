@@ -810,3 +810,8 @@ function colEditModal(c,done){const m=modal(`<h2 class="script">${c?'Edit collec
   <p class="hint">${c?'Add recipes from any recipe page with the 🔖 button.':'Then add recipes from any recipe page with the 🔖 button.'}</p>
   <div class="row">${c?'<button class="btn danger" id="cnDel">🗑 Delete collection</button>':''}<button class="btn primary" id="cnOk">${c?'Save':'Create it'}</button></div>`);
   let ic=c?.ic||'🔖';$$('[data-ic]',m).forEach(b=>b.onclick=()=>{ic=b.dataset.ic;$$('[data-ic]',m).forEach(x=>x.classList.toggle('on',x===b))});
+  const nm=$('#cnName',m);setTimeout(()=>nm.focus(),30);nm.onkeydown=e=>{if(e.key==='Enter')$('#cnOk',m).click()};
+  $('#cnOk',m).onclick=()=>{const n=nm.value.trim();if(!n){nm.focus();return}if(c){c.name=n;c.ic=ic}else S.cols.push({id:uid('col_'),name:n,ic,ids:[]});save();closeModal();toast(c?'Collection saved':`“${n}” is ready — add recipes with 🔖`,'🔖');done&&done()};
+  $('#cnDel',m)&&($('#cnDel',m).onclick=async()=>{if(!await ask(`Delete the “${c.name}” collection? Its recipes stay in your journal.`,{ok:'Delete',danger:true,ic:'🔖'}))return;S.cols=S.cols.filter(x=>x!==c);if(fCol===c.id)fCol='';save();closeModal();done&&done()})}
+function colPicker(r,changed){const draw=()=>{const m=modal(`<h2 class="script">🔖 Save to a collection</h2><p class="hint">${esc(r.name)}</p>
+  <div class="colpick">${S.cols.map((c,i)=>`<label class="colrow ct${i%6}"><input type="checkbox" data-c="${c.id}" ${c.ids.includes(r.id)?'checked':''}><span class="bx"></span><b>${esc(c.ic||'🔖')} ${esc(c.name)}</b><small>${c.ids.length} recipe${c.ids.length===1?'':'s'}</small></label>`).join('')||'<p class="hand">No collections yet — make your first one below ♡</p>'}</div>
