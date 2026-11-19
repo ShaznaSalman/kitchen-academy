@@ -815,3 +815,15 @@ function colEditModal(c,done){const m=modal(`<h2 class="script">${c?'Edit collec
   $('#cnDel',m)&&($('#cnDel',m).onclick=async()=>{if(!await ask(`Delete the “${c.name}” collection? Its recipes stay in your journal.`,{ok:'Delete',danger:true,ic:'🔖'}))return;S.cols=S.cols.filter(x=>x!==c);if(fCol===c.id)fCol='';save();closeModal();done&&done()})}
 function colPicker(r,changed){const draw=()=>{const m=modal(`<h2 class="script">🔖 Save to a collection</h2><p class="hint">${esc(r.name)}</p>
   <div class="colpick">${S.cols.map((c,i)=>`<label class="colrow ct${i%6}"><input type="checkbox" data-c="${c.id}" ${c.ids.includes(r.id)?'checked':''}><span class="bx"></span><b>${esc(c.ic||'🔖')} ${esc(c.name)}</b><small>${c.ids.length} recipe${c.ids.length===1?'':'s'}</small></label>`).join('')||'<p class="hand">No collections yet — make your first one below ♡</p>'}</div>
+  <div class="addrow"><input id="cpNew" placeholder="new collection, e.g. Quick dinners" maxlength="30" aria-label="New collection name"><button class="btn primary sm" id="cpAdd">＋ add</button></div>`);
+  $$('[data-c]',m).forEach(x=>x.onchange=()=>{const c=S.cols.find(c=>c.id===x.dataset.c);c.ids=x.checked?[...new Set([...c.ids,r.id])]:c.ids.filter(i=>i!==r.id);save();toast(x.checked?`Saved to ${c.name}`:`Taken out of ${c.name}`,'🔖');changed&&changed();draw()});
+  const add=()=>{const n=$('#cpNew',m).value.trim();if(!n)return;S.cols.push({id:uid('col_'),name:n,ic:'🔖',ids:[r.id]});save();toast(`Saved to ${n}`,'🔖');changed&&changed();draw()};
+  $('#cpAdd',m).onclick=add;$('#cpNew',m).onkeydown=e=>{if(e.key==='Enter')add()}};draw()}
+
+/* =========================================================
+   MEAL PLANNER — a week on a notebook spread
+   ========================================================= */
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+let planQ='';
+const miniArt=r=>coverOf(r)?`<img data-ref="${esc(coverOf(r))}" alt="">`:art(r.art||'dish','',lookOf(r).style.art);
+function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]).filter(id=>getR(id))});
