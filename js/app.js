@@ -827,3 +827,11 @@ const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunda
 let planQ='';
 const miniArt=r=>coverOf(r)?`<img data-ref="${esc(coverOf(r))}" alt="">`:art(r.art||'dish','',lookOf(r).style.art);
 function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]).filter(id=>getR(id))});
+  const total=DAYS.reduce((n,_,i)=>n+plan[i].length,0),todayI=(new Date().getDay()+6)%7,[a1,a2]=ACCENTS[S.settings.accent]||ACCENTS.sage;
+  const dayHTML=i=>`<div class="pday${i===todayI?' today':''}" data-day="${i}"><h3><span>${DAYS[i]}</span>${i===todayI?'<em>today</em>':''}</h3><ul class="pdrop">${plan[i].map((id,j)=>{const r=getR(id);
+      return`<li class="pmeal" draggable="true" data-day="${i}" data-j="${j}"><span class="pm-art">${miniArt(r)}</span><a href="#/r/${encodeURIComponent(id)}">${esc(r.name)}</a><button class="pmx" data-x="${i}:${j}" aria-label="Remove ${esc(r.name)}">✕</button></li>`}).join('')}
+    <li class="padd"><button class="addday" data-add="${i}">＋ add a dish</button></li></ul></div>`;
+  el.innerHTML=`<div class="pagehead"><h1 class="script">Meal planner</h1><p class="hand sub">drag recipes onto the days — then shop for the whole week in one go</p></div>
+  <div class="planwrap">
+    <aside class="planpick paper"><span class="tape t-kraft" style="left:38%;--tr:-4deg"></span><h3 class="hand">✿ recipe box</h3>
+      <input id="ppQ" class="lined" placeholder="find a recipe…" value="${esc(planQ)}" aria-label="Find a recipe"><div class="pplist" id="ppList"></div><p class="hint">Drag a card onto a day — or tap “＋ add a dish”.</p></aside>
