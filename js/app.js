@@ -835,3 +835,13 @@ function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]
   <div class="planwrap">
     <aside class="planpick paper"><span class="tape t-kraft" style="left:38%;--tr:-4deg"></span><h3 class="hand">✿ recipe box</h3>
       <input id="ppQ" class="lined" placeholder="find a recipe…" value="${esc(planQ)}" aria-label="Find a recipe"><div class="pplist" id="ppList"></div><p class="hint">Drag a card onto a day — or tap “＋ add a dish”.</p></aside>
+    <div class="planmain">
+      <article class="book planbook" style="--acc:${a1};--acc2:${a2}">
+        <section class="page left paper-${S.settings.paper}">${[0,1,2,3].map(dayHTML).join('')}</section>
+        <div class="rings" aria-hidden="true"></div>
+        <section class="page right paper-${S.settings.paper}">${[4,5,6].map(dayHTML).join('')}
+          <div class="pnotes"><h3>notes for the week</h3><textarea id="pNote" rows="3" placeholder="birthday on Saturday · use up the spinach…">${esc(S.planNote||'')}</textarea></div></section>
+      </article>
+      <div class="planbar"><span class="hand">${total?`${total} dish${total===1?'':'es'} planned this week ♡`:'Nothing planned yet — start with tonight!'}</span>
+        <button class="btn primary" id="planShop" ${total?'':'disabled'}>🛒 Add the whole week to my shopping list</button><button class="btn" id="planClr" ${total?'':'disabled'}>clear the week</button></div></div></div>`;
+  const drawList=()=>{const q=planQ.toLowerCase();$('#ppList').innerHTML=allRecipes().filter(r=>!q||[r.name,r.cuisine,r.cat].join(' ').toLowerCase().includes(q)).map(r=>
