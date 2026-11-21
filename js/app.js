@@ -845,3 +845,10 @@ function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]
       <div class="planbar"><span class="hand">${total?`${total} dish${total===1?'':'es'} planned this week ♡`:'Nothing planned yet — start with tonight!'}</span>
         <button class="btn primary" id="planShop" ${total?'':'disabled'}>🛒 Add the whole week to my shopping list</button><button class="btn" id="planClr" ${total?'':'disabled'}>clear the week</button></div></div></div>`;
   const drawList=()=>{const q=planQ.toLowerCase();$('#ppList').innerHTML=allRecipes().filter(r=>!q||[r.name,r.cuisine,r.cat].join(' ').toLowerCase().includes(q)).map(r=>
+      `<div class="ppcard" draggable="true" data-id="${esc(r.id)}" title="Drag onto a day"><span class="pm-art">${miniArt(r)}</span><span><b>${esc(r.name)}</b><small>${[r.cuisine,fmtTime(r.time)].filter(Boolean).join(' · ')}</small></span></div>`).join('')||'<p class="hint">No recipes match.</p>';
+    hydrate($('#ppList'));$$('.ppcard',el).forEach(c=>c.ondragstart=e=>{e.dataTransfer.setData('text/plain','new:'+c.dataset.id);e.dataTransfer.effectAllowed='copy'})};
+  $('#ppQ').oninput=e=>{planQ=e.target.value;drawList()};drawList();
+  $$('.pmeal',el).forEach(c=>c.ondragstart=e=>{e.dataTransfer.setData('text/plain','mv:'+c.dataset.day+':'+c.dataset.j);e.dataTransfer.effectAllowed='move'});
+  $$('.pday',el).forEach(d=>{d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=e=>{if(!d.contains(e.relatedTarget))d.classList.remove('over')};
+    d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const v=e.dataTransfer.getData('text/plain'),to=+d.dataset.day;
+      if(v.startsWith('new:')&&getR(v.slice(4)))plan[to].push(v.slice(4));else if(v.startsWith('mv:')){const[,f,j]=v.split(':'),[id]=plan[f].splice(+j,1);if(id)plan[to].push(id)}else return;save();planner(el)}});
