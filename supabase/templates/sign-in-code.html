@@ -1,0 +1,9 @@
+<!-- Paste this into Supabase → Authentication → Emails → "Magic Link" AND "Confirm signup".
+     {{ .Token }} is the code people type into the app; the link works too when opened in the same browser. -->
+<div style="font-family:Georgia,serif;max-width:480px;margin:auto;padding:24px;background:#fbf6ec;border-radius:12px;color:#4a3a2e">
+  <h2 style="font-weight:normal;margin:0 0 12px">Your Kitchen Academy sign-in code</h2>
+  <p>Type this code into your recipe journal:</p>
+  <p style="font-size:32px;letter-spacing:8px;font-weight:bold;margin:16px 0">{{ .Token }}</p>
+  <p>Or <a href="{{ .ConfirmationURL }}" style="color:#6f8f5f">tap here to sign in</a> (open it in the same browser you asked from).</p>
+  <p style="color:#9a8a7a;font-size:13px">The code works once and expires soon. If you didn’t ask for it, you can ignore this email — nobody can sign in without it.</p>
+</div>
