@@ -852,3 +852,11 @@ function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]
   $$('.pday',el).forEach(d=>{d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=e=>{if(!d.contains(e.relatedTarget))d.classList.remove('over')};
     d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const v=e.dataTransfer.getData('text/plain'),to=+d.dataset.day;
       if(v.startsWith('new:')&&getR(v.slice(4)))plan[to].push(v.slice(4));else if(v.startsWith('mv:')){const[,f,j]=v.split(':'),[id]=plan[f].splice(+j,1);if(id)plan[to].push(id)}else return;save();planner(el)}});
+  $$('[data-x]',el).forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.x.split(':');plan[i].splice(+j,1);save();planner(el)});
+  $$('[data-add]',el).forEach(b=>b.onclick=()=>recipeChooser(+b.dataset.add,()=>planner(el)));
+  $('#pNote').oninput=e=>{S.planNote=e.target.value;save()};
+  $('#planShop').onclick=()=>{const n=planToList();toast(n?`${n} things added to your shopping list`:'Everything is already on your list','🛒')};
+  $('#planClr').onclick=async()=>{if(!await ask('Clear every dish from this week’s plan?',{ok:'Clear the week',danger:true,ic:'📅'}))return;S.plan={};save();planner(el)};
+  hydrate(el)}
+function recipeChooser(day,done){const m=modal(`<h2 class="script">${DAYS[day]}</h2><input class="lined" id="rcQ" placeholder="find a recipe…" aria-label="Find a recipe"><div class="rclist" id="rcList"></div>`,'choosecard');
+  const draw=()=>{const q=$('#rcQ',m).value.toLowerCase();$('#rcList',m).innerHTML=allRecipes().filter(r=>!q||[r.name,r.cuisine,r.cat].join(' ').toLowerCase().includes(q)).map(r=>`<button class="ppcard" data-id="${esc(r.id)}"><span class="pm-art">${miniArt(r)}</span><span><b>${esc(r.name)}</b><small>${[r.cuisine,fmtTime(r.time)].filter(Boolean).join(' · ')}</small></span></button>`).join('');
