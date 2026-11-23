@@ -860,3 +860,11 @@ function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]
   hydrate(el)}
 function recipeChooser(day,done){const m=modal(`<h2 class="script">${DAYS[day]}</h2><input class="lined" id="rcQ" placeholder="find a recipe…" aria-label="Find a recipe"><div class="rclist" id="rcList"></div>`,'choosecard');
   const draw=()=>{const q=$('#rcQ',m).value.toLowerCase();$('#rcList',m).innerHTML=allRecipes().filter(r=>!q||[r.name,r.cuisine,r.cat].join(' ').toLowerCase().includes(q)).map(r=>`<button class="ppcard" data-id="${esc(r.id)}"><span class="pm-art">${miniArt(r)}</span><span><b>${esc(r.name)}</b><small>${[r.cuisine,fmtTime(r.time)].filter(Boolean).join(' · ')}</small></span></button>`).join('');
+    hydrate(m);$$('[data-id]',m).forEach(b=>b.onclick=()=>{(S.plan[day]=S.plan[day]||[]).push(b.dataset.id);save();closeModal();toast(`Added to ${DAYS[day]}`,'📅');done&&done()})};
+  $('#rcQ',m).oninput=draw;draw();setTimeout(()=>$('#rcQ',m).focus(),30)}
+function dayPicker(r){const todayI=(new Date().getDay()+6)%7,m=modal(`<h2 class="script">📅 Which day?</h2><p class="hint">${esc(r.name)}</p><div class="daypick">${DAYS.map((d,i)=>`<button class="btn${i===todayI?' primary':''}" data-d="${i}">${d}${i===todayI?' (today)':''}</button>`).join('')}</div>`);
+  $$('[data-d]',m).forEach(b=>b.onclick=()=>{(S.plan[b.dataset.d]=S.plan[b.dataset.d]||[]).push(r.id);save();closeModal();toast(`${r.name} is on ${DAYS[b.dataset.d]} ♡`,'📅')})}
+function planToList(){const m=new Map();
+  DAYS.forEach((_,d)=>(S.plan[d]||[]).forEach(id=>{const r=getR(id);if(!r)return;(r.ing||[]).forEach(i=>{if(i[3]||!i[2])return;const key=(i[1]||'')+'|'+i[2].toLowerCase().trim(),e=m.get(key)||{q:0,hasQ:false,u:i[1],n:i[2],from:new Set()};
+    if(i[0]!=null){e.q+=i[0];e.hasQ=true}e.from.add(r.name);m.set(key,e)})}));
+  let c=0;m.forEach(e=>{const t=[e.hasQ?fmtQ(e.q):'',e.u,e.n].filter(Boolean).join(' ');if(S.list.some(x=>!x.got&&x.t===t))return;
