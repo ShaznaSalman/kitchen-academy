@@ -879,3 +879,11 @@ function coreName(n){return sing(String(n).toLowerCase().replace(/\(.*?\)/g,' ')
   .replace(/\b(fresh(ly)?|large|small|medium|big|ripe|chopped|sliced|thinly|finely|roughly|diced|grated|cooked|shredded|minced|crushed|ground|whole|unsalted|salted|softened|melted|warm|cold|hot|boiling|dried|extra|virgin|soft|optional|of|a|an|the|some|few|thick|thin|julienned|peeled|halved|beaten|frozen|canned|tinned|toasted|leftover|day-old|good|quality|heaped|level|generous|pinch|handful)\b/g,' ')
   .replace(/[^a-zÀ-ɏ ]/g,' ').replace(/\s+/g,' ').trim())}
 function haveIng(core,pantry){if(!core)return true;const c=' '+core+' ';return pantry.some(p=>{p=sing(p.toLowerCase().trim());return p&&(p===core||(p.length>2&&c.includes(' '+p+' '))||(core.length>2&&(' '+p+' ').includes(c)))})}
+function fridge(el){const freq=new Map();allRecipes().forEach(r=>new Set((r.ing||[]).filter(i=>!i[3]).map(i=>coreName(i[2]))).forEach(c=>{if(c&&c.length>1)freq.set(c,(freq.get(c)||0)+1)}));
+  const names=[...freq.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(x=>x[0]).filter(n=>!STAPLES.includes(n));
+  let fq='';const stap=()=>S.settings.staples!==false;
+  el.innerHTML=`<div class="pagehead"><h1 class="script">What can I cook?</h1><p class="hand sub">tick what’s in your fridge and cupboard — the best matches float to the top</p></div>
+  <div class="fridgewrap">
+    <section class="fridge"><div class="fdoor"><span class="fhandle" aria-hidden="true"></span><h3 class="hand">my fridge & cupboard</h3>
+      <div class="addrow"><input id="fq" placeholder="search or add, e.g. paneer" aria-label="Search or add an ingredient"><button class="btn sm" id="fAdd">＋ add</button></div>
+      <label class="check"><input type="checkbox" id="fStap" ${stap()?'checked':''}> I always have salt, pepper, oil & water</label>
