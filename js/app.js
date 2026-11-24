@@ -868,3 +868,14 @@ function planToList(){const m=new Map();
   DAYS.forEach((_,d)=>(S.plan[d]||[]).forEach(id=>{const r=getR(id);if(!r)return;(r.ing||[]).forEach(i=>{if(i[3]||!i[2])return;const key=(i[1]||'')+'|'+i[2].toLowerCase().trim(),e=m.get(key)||{q:0,hasQ:false,u:i[1],n:i[2],from:new Set()};
     if(i[0]!=null){e.q+=i[0];e.hasQ=true}e.from.add(r.name);m.set(key,e)})}));
   let c=0;m.forEach(e=>{const t=[e.hasQ?fmtQ(e.q):'',e.u,e.n].filter(Boolean).join(' ');if(S.list.some(x=>!x.got&&x.t===t))return;
+    S.list.push({t,from:'meal plan · '+[...e.from].slice(0,2).join(', ')+(e.from.size>2?' …':''),got:false});c++});save();return c}
+
+/* =========================================================
+   WHAT CAN I COOK? — tick what's in the fridge
+   ========================================================= */
+const STAPLES=['salt','pepper','black pepper','water','oil','ice'];
+const sing=w=>w.split(' ').map(x=>x.length>3?x.replace(/ies$/,'y').replace(/oes$/,'o').replace(/([^s])s$/,'$1'):x).join(' ');
+function coreName(n){return sing(String(n).toLowerCase().replace(/\(.*?\)/g,' ').split(/,|;| or | for | to serve| to taste/)[0]
+  .replace(/\b(fresh(ly)?|large|small|medium|big|ripe|chopped|sliced|thinly|finely|roughly|diced|grated|cooked|shredded|minced|crushed|ground|whole|unsalted|salted|softened|melted|warm|cold|hot|boiling|dried|extra|virgin|soft|optional|of|a|an|the|some|few|thick|thin|julienned|peeled|halved|beaten|frozen|canned|tinned|toasted|leftover|day-old|good|quality|heaped|level|generous|pinch|handful)\b/g,' ')
+  .replace(/[^a-zÀ-ɏ ]/g,' ').replace(/\s+/g,' ').trim())}
+function haveIng(core,pantry){if(!core)return true;const c=' '+core+' ';return pantry.some(p=>{p=sing(p.toLowerCase().trim());return p&&(p===core||(p.length>2&&c.includes(' '+p+' '))||(core.length>2&&(' '+p+' ').includes(c)))})}
