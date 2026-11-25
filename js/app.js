@@ -887,3 +887,11 @@ function fridge(el){const freq=new Map();allRecipes().forEach(r=>new Set((r.ing|
     <section class="fridge"><div class="fdoor"><span class="fhandle" aria-hidden="true"></span><h3 class="hand">my fridge & cupboard</h3>
       <div class="addrow"><input id="fq" placeholder="search or add, e.g. paneer" aria-label="Search or add an ingredient"><button class="btn sm" id="fAdd">＋ add</button></div>
       <label class="check"><input type="checkbox" id="fStap" ${stap()?'checked':''}> I always have salt, pepper, oil & water</label>
+      <div class="magnets" id="mags"></div>
+      <div class="row"><span class="hand" id="fCount"></span><button class="btn sm" id="fClr">empty the fridge</button></div></div></section>
+    <section class="cancook"><h2 class="script">You could make…</h2><div id="canList"></div></section></div>`;
+  const pantry=()=>[...S.pantry,...(stap()?STAPLES:[])];
+  const drawMags=()=>{const q=fq.toLowerCase().trim(),mine=S.pantry.filter(p=>!names.includes(p)),list=[...mine,...names].filter(n=>!q||n.includes(q));
+    $('#mags').innerHTML=list.slice(0,q?80:54).map((n,i)=>`<button class="mag mg${hash(n)%6}${S.pantry.includes(n)?' on':''}" data-m="${esc(n)}" style="--r:${(hash(n)%7-3)*.9}deg">${esc(n)}</button>`).join('')+(q&&!list.includes(q)?`<button class="mag add" data-m="${esc(q)}">＋ “${esc(q)}”</button>`:'');
+    $$('[data-m]',el).forEach(b=>b.onclick=()=>{const n=b.dataset.m;S.pantry=S.pantry.includes(n)?S.pantry.filter(x=>x!==n):[...S.pantry,n];save();if(b.classList.contains('add')){fq='';$('#fq').value=''}drawMags();drawCan()});
+    $('#fCount').textContent=S.pantry.length?`${S.pantry.length} thing${S.pantry.length===1?'':'s'} in the fridge`:'the fridge is empty'};
