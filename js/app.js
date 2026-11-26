@@ -895,3 +895,12 @@ function fridge(el){const freq=new Map();allRecipes().forEach(r=>new Set((r.ing|
     $('#mags').innerHTML=list.slice(0,q?80:54).map((n,i)=>`<button class="mag mg${hash(n)%6}${S.pantry.includes(n)?' on':''}" data-m="${esc(n)}" style="--r:${(hash(n)%7-3)*.9}deg">${esc(n)}</button>`).join('')+(q&&!list.includes(q)?`<button class="mag add" data-m="${esc(q)}">＋ “${esc(q)}”</button>`:'');
     $$('[data-m]',el).forEach(b=>b.onclick=()=>{const n=b.dataset.m;S.pantry=S.pantry.includes(n)?S.pantry.filter(x=>x!==n):[...S.pantry,n];save();if(b.classList.contains('add')){fq='';$('#fq').value=''}drawMags();drawCan()});
     $('#fCount').textContent=S.pantry.length?`${S.pantry.length} thing${S.pantry.length===1?'':'s'} in the fridge`:'the fridge is empty'};
+  const drawCan=()=>{const P=pantry(),out=$('#canList');
+    if(!S.pantry.length){out.innerHTML='<p class="hand empty">Tick a few things on the fridge door and I’ll find recipes for them ♡</p>';return}
+    const rows=allRecipes().map(r=>{const ings=(r.ing||[]).filter(i=>!i[3]&&i[2]),miss=ings.filter(i=>!haveIng(coreName(i[2]),P));return{r,n:ings.length,miss}}).filter(x=>x.n&&x.miss.length<x.n)
+      .sort((a,b)=>a.miss.length-b.miss.length||(b.n-b.miss.length)-(a.n-a.miss.length)).slice(0,14);
+    out.innerHTML=rows.map(({r,n,miss},i)=>`<article class="cancard" style="--rot:${(i%3-1)*.7}deg"><a class="cc-art" href="#/r/${encodeURIComponent(r.id)}">${miniArt(r)}</a>
+      <div class="cc-body"><a href="#/r/${encodeURIComponent(r.id)}"><b>${esc(r.name)}</b></a><small>${[r.cuisine,fmtTime(r.time)].filter(Boolean).join(' · ')}</small>
+        <div class="pbar"><i style="width:${Math.round((n-miss.length)/n*100)}%"></i></div>
+        <p class="cc-have">${miss.length?`you have <b>${n-miss.length}</b> of ${n}`:'<b>you have everything!</b> 🎉'}</p>
+        ${miss.length?`<p class="cc-miss">${miss.slice(0,6).map(i=>`<span>${esc(i[2])}</span>`).join('')}${miss.length>6?`<span>+${miss.length-6} more</span>`:''}</p><button class="btn sm" data-shop="${esc(r.id)}">🛒 add missing to my list</button>`:''}</div></article>`).join('')||'<p class="hand empty">Nothing matches yet — tick a few more things ♡</p>';
