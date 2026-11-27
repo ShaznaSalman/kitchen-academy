@@ -904,3 +904,14 @@ function fridge(el){const freq=new Map();allRecipes().forEach(r=>new Set((r.ing|
         <div class="pbar"><i style="width:${Math.round((n-miss.length)/n*100)}%"></i></div>
         <p class="cc-have">${miss.length?`you have <b>${n-miss.length}</b> of ${n}`:'<b>you have everything!</b> 🎉'}</p>
         ${miss.length?`<p class="cc-miss">${miss.slice(0,6).map(i=>`<span>${esc(i[2])}</span>`).join('')}${miss.length>6?`<span>+${miss.length-6} more</span>`:''}</p><button class="btn sm" data-shop="${esc(r.id)}">🛒 add missing to my list</button>`:''}</div></article>`).join('')||'<p class="hand empty">Nothing matches yet — tick a few more things ♡</p>';
+    hydrate(out);
+    $$('[data-shop]',out).forEach(b=>b.onclick=()=>{const r=getR(b.dataset.shop);let c=0;(r.ing||[]).forEach(i=>{if(i[3]||!i[2]||haveIng(coreName(i[2]),pantry()))return;S.list.push({t:ingLine(i),from:r.name,got:false});c++});save();toast(`${c} things added to your shopping list`,'🛒')})};
+  $('#fq').oninput=e=>{fq=e.target.value;drawMags()};
+  $('#fq').onkeydown=e=>{if(e.key==='Enter')$('#fAdd').click()};
+  $('#fAdd').onclick=()=>{const n=sing($('#fq').value.toLowerCase().trim());if(!n)return;if(!S.pantry.includes(n))S.pantry.push(n);save();fq='';$('#fq').value='';drawMags();drawCan()};
+  $('#fStap').onchange=e=>{S.settings.staples=e.target.checked;save();drawCan()};
+  $('#fClr').onclick=async()=>{if(!S.pantry.length)return;if(!await ask('Take everything out of the fridge?',{ok:'Empty it',ic:'🧺'}))return;S.pantry=[];save();drawMags();drawCan()};
+  drawMags();drawCan()}
+
+/* =========================================================
+   COOKING DIARY — a little log every time you cook
