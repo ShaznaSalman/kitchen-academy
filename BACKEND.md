@@ -64,3 +64,67 @@ A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's 
    - **If both the account and the device already have a journal,** the app asks whether to put the two together or use the account's only. Either way, the device's old journal is kept and can be brought back from **My kitchen**.
    - **If one side is empty,** it just uploads or downloads.
 
+## Security
+
+| Risk | What stops it |
+|---|---|
+| Reading or changing someone else's journal | **Row level security** on every table: you can only reach rows whose `user_id` is your own id. Tested in `tests/db.test.mjs`. |
+| Reaching someone else's photos | The bucket is **private**, with no public URLs. Storage rules only allow your own folder, `photos/<your id>/…`. |
+| Anyone without an account | The tables are closed to the `anon` role. The only thing a stranger can do is open a share link (`get_shared_recipe`), which returns that one recipe, never who made it. |
+| The key in `config.js` | That's the **anon / publishable** key, which is meant to be public. It can only do what the security rules allow. **Never** put the `service_role` / secret key in the app or on GitHub. |
+| A share link being guessed | Links are 20 random hex characters (about 76 random bits), checked by the server. You can stop sharing any link at any time. |
+| Harmful text inside a shared recipe | `cleanRecipe()` keeps only known fields, trims their lengths and checks every value. All text is escaped before it's shown. Tested with `<img onerror>` and `<script>` recipes. |
+| Injected scripts in general | A **Content Security Policy** in `index.html` lets scripts run only from the app itself. The Supabase library is copied into `js/vendor/`, not loaded from a CDN. |
+| Huge or junk data | The server checks recipe ids and data size (at most 300 KB per recipe and 1 MB per journal). Each person can have at most 5,000 recipes and 500 share links. Photos are images only, 5 MB at most. |
+| Device clocks that are wrong | The server stamps `updated_at` itself. A device can't push its edit time more than 5 minutes into the future. |
+| Server functions | All functions run with `search_path = ''`. Supabase's default "everyone may run it" permission is removed from each one. |
+| A shared or borrowed computer | **Sign out and clear this device** in My kitchen erases the local copy. |
+| Leaving | **Delete my account** removes your photos, then the account, and with it every journal, recipe and share row. |
+| Logins | Supabase Auth, with PKCE for sign-in links. No passwords are stored. Codes expire and are rate-limited. |
+
+## Setting it up (about 15 minutes)
+
+### 1. Create the project
+1. Sign up at [supabase.com](https://supabase.com) and create a **new project** on the free plan. Pick the region closest to you, and save the database password somewhere safe.
+2. Turn on two-factor login for your Supabase account (Account → Security).
+
+### 2. Create the database
+1. Open **SQL Editor → New query**.
+2. Paste in all of `supabase/migrations/20261210000000_journal_sync.sql` and click **Run**. It creates the tables, security rules, functions and the private `photos` bucket.
+3. Under **Table Editor**, you should now see `journals`, `recipes` and `shares`, each marked **RLS enabled**.
+
+*(If you prefer the command line: `npx supabase init`, then `npx supabase link --project-ref <your-ref>`, then `npx supabase db push`.)*
+
+### 3. Set up sign-in
+1. Go to **Authentication → URL Configuration**:
+   - **Site URL:** `https://shaznasalman.github.io/kitchen-academy/`
+   - **Redirect URLs:** add the same address. If you test locally with a small web server, add its address too, e.g. `http://localhost:5500/**`.
+2. Go to **Authentication → Emails → Templates** and paste `supabase/templates/sign-in-code.html` into both **Magic Link** and **Confirm signup**. This adds the 6-digit code to the email, which the app asks for.
+3. **Email sending:** Supabase's built-in email only delivers to your own team's addresses, and only a few per hour. That's fine for trying it yourself. Before other people use the app, add a free email service under **Project Settings → Authentication → SMTP**, for example Resend or Brevo.
+4. *(Optional)* **Google sign-in:** Authentication → Providers → Google. Follow Supabase's guide to create the Google client, then set `google: true` in `js/config.js`.
+
+### 4. Connect the app
+Open **Project Settings → API** and copy the **Project URL** and the **anon / publishable** key into `js/config.js`:
+
+```js
+const CLOUD_CONFIG={
+  url:'https://<your-ref>.supabase.co',
+  anonKey:'<anon or publishable key>',
+  google:false,
+  siteUrl:'https://shaznasalman.github.io/kitchen-academy/'
+};
+```
+
+Commit and push. When GitHub Pages updates, a **☁ Sign in** badge appears in the header, and an account card appears in **My kitchen**.
+
+### 5. Try it
+1. Sign in on your laptop. The badge should say **☁ Synced**.
+2. Open the site on your phone and sign in with the same email. Your recipes and photos should arrive.
+3. Change something on one device, and refresh the other.
+
+## Good to know
+- **Free plan limits:** about 500 MB of database and 1 GB of photo storage. A journal uses very little database space, and photos are shrunk to at most 1500 px before saving.
+- **Free projects pause after a week without any visits.** Open the Supabase dashboard to wake one up. The app keeps working offline in the meantime.
+- **Keep saving a backup now and then** from My kitchen (**⬇ Save a backup**). The free plan doesn't include downloadable database backups.
+- Opening `index.html` straight from your computer (a `file://` address) works, including signing in with the emailed code. Sign-in *links* and Google only work on the hosted site.
+
