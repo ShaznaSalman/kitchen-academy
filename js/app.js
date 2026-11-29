@@ -915,3 +915,12 @@ function fridge(el){const freq=new Map();allRecipes().forEach(r=>new Set((r.ing|
 
 /* =========================================================
    COOKING DIARY — a little log every time you cook
+   ========================================================= */
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmtDay=s=>{const d=new Date(s+'T12:00');return isNaN(d)?s:d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+function diaryHTML(r){const L=S.diary[r.id]||[];if(!L.length)return'';
+  return`<div class="diary"><h3>📔 Cooking diary</h3><ul>${L.map((e,i)=>[e,i]).reverse().map(([e,i])=>`<li><span class="dd">${fmtDay(e.d)}</span><span class="ds" aria-label="${e.s||0} of 5 stars">${e.s?'★'.repeat(e.s)+'<i>'+'★'.repeat(5-e.s)+'</i>':''}</span>${e.n?`<p>${esc(e.n)}</p>`:''}<button class="dedit" data-de="${i}" title="Edit this entry" aria-label="Edit this diary entry">✎</button></li>`).join('')}</ul></div>`}
+function bindDiary(el,r){$$('[data-de]',el).forEach(b=>b.onclick=()=>diaryModal(r,+b.dataset.de))}
+function refreshDiary(r){const book=$('#book');if(!book||!cur||cur.id!==r.id)return;const old=$('.diary',book),h=diaryHTML(r);
+  if(old)old.outerHTML=h;else if(h)$('.page.right .enjoy',book)?.insertAdjacentHTML('beforebegin',h);bindDiary(book,r)}
+function diaryModal(r,i,fresh){const L=S.diary[r.id]||[],e=L[i];if(!e)return;let st=e.s||0;
