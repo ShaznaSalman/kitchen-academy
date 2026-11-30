@@ -924,3 +924,12 @@ function bindDiary(el,r){$$('[data-de]',el).forEach(b=>b.onclick=()=>diaryModal(
 function refreshDiary(r){const book=$('#book');if(!book||!cur||cur.id!==r.id)return;const old=$('.diary',book),h=diaryHTML(r);
   if(old)old.outerHTML=h;else if(h)$('.page.right .enjoy',book)?.insertAdjacentHTML('beforebegin',h);bindDiary(book,r)}
 function diaryModal(r,i,fresh){const L=S.diary[r.id]||[],e=L[i];if(!e)return;let st=e.s||0;
+  const m=modal(`<h2 class="script">${fresh?'How did it go?':'Diary entry'}</h2><p class="hint">${esc(r.name)}${fresh?' — jot it down for next time':''}</p>
+    <div class="stars" id="dStars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div>
+    <label class="fl">Date<input type="date" id="dDate" value="${e.d}"></label>
+    <label class="fl">Note to future me<textarea id="dNote" rows="3" placeholder="less chilli next time · the kids loved it…">${esc(e.n||'')}</textarea></label>
+    <div class="row">${fresh?'':'<button class="btn danger" id="dDel">🗑 Remove</button>'}<button class="btn" id="dSkip">${fresh?'skip':'cancel'}</button><button class="btn primary" id="dSave">📔 save to my diary</button></div>`,'diarycard');
+  const paint=()=>$$('#dStars button',m).forEach(b=>b.classList.toggle('on',+b.dataset.s<=st));paint();
+  $$('#dStars button',m).forEach(b=>b.onclick=()=>{st=+b.dataset.s===st?0:+b.dataset.s;paint()});
+  $('#dSkip',m).onclick=closeModal;
+  $('#dSave',m).onclick=()=>{e.s=st;e.d=$('#dDate',m).value||e.d;e.n=$('#dNote',m).value.trim();save();closeModal();refreshDiary(r);toast('Saved in your cooking diary','📔')};
