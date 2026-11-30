@@ -933,3 +933,13 @@ function diaryModal(r,i,fresh){const L=S.diary[r.id]||[],e=L[i];if(!e)return;let
   $$('#dStars button',m).forEach(b=>b.onclick=()=>{st=+b.dataset.s===st?0:+b.dataset.s;paint()});
   $('#dSkip',m).onclick=closeModal;
   $('#dSave',m).onclick=()=>{e.s=st;e.d=$('#dDate',m).value||e.d;e.n=$('#dNote',m).value.trim();save();closeModal();refreshDiary(r);toast('Saved in your cooking diary','📔')};
+  $('#dDel',m)&&($('#dDel',m).onclick=async()=>{if(!await ask('Remove this diary entry?',{ok:'Remove',danger:true,ic:'📔'}))return;L.splice(i,1);save();closeModal();refreshDiary(r)})}
+
+/* =========================================================
+   SHARE — a recipe card picture in the page's own style
+   ========================================================= */
+async function shareCard(r){const m=modal(`<h2 class="script">📤 Share this recipe</h2><p class="hint">A recipe card in this page’s paper, colours, lettering and drawing style.</p>
+    <div class="sharepv" id="shPv"><p class="hand">drawing your card…</p></div>
+    <div class="row"><button class="btn primary" id="shPng" disabled>⬇ Save picture</button>${navigator.canShare?'<button class="btn" id="shShare" disabled>📤 Share…</button>':''}<button class="btn" id="shPdf">📄 Save as PDF</button></div>
+    <p class="hint">For a PDF, pick <b>Save as PDF</b> as the printer — it will be named “<span id="shName"></span>.pdf”.</p>`,'sharecard');
+  $('#shPdf',m).onclick=()=>{closeModal();printBook()};$('#shName',m)&&($('#shName',m).textContent=pdfName(r));
