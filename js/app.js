@@ -950,3 +950,10 @@ async function shareCard(r){const m=modal(`<h2 class="script">📤 Share this re
   const sh=$('#shShare',m);if(sh){const f=new File([blob],fname,{type:'image/png'});if(navigator.canShare({files:[f]})){sh.disabled=false;sh.onclick=()=>navigator.share({files:[f],title:r.name,text:`${r.name} — from my recipe journal ♡`}).catch(()=>{})}else sh.remove()}}
 function wrapText(g,t,w){const out=[];String(t).split('\n').forEach(par=>{let line='';par.split(/\s+/).forEach(word=>{const tryL=line?line+' '+word:word;if(g.measureText(tryL).width>w&&line){out.push(line);line=word}else line=tryL});out.push(line)});return out}
 async function cardBlob(r){const{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]||ACCENTS.sage,W=1200,H=1680,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const hand=`"${S.settings.hand}", cursive`,tf=`"${st.font}", cursive`,ink='#4a3a2e',ink2='#7a6656';
+  try{await Promise.all([`32px ${hand}`,`700 32px ${hand}`,`80px ${tf}`].map(f=>document.fonts.load(f)))}catch(e){}
+  const pg=$('#book .page.left'),bgc=pg&&getComputedStyle(pg).backgroundColor;g.fillStyle=bgc&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bgc)?bgc:'#fbf6ec';g.fillRect(0,0,W,H);
+  if(/ruled|index|music/.test(st.paper)){g.strokeStyle='rgba(120,150,190,.22)';g.lineWidth=2;for(let y=150;y<H-40;y+=44){g.beginPath();g.moveTo(40,y);g.lineTo(W-40,y);g.stroke()}}
+  if(/grid|checked|dotted/.test(st.paper)){g.fillStyle='rgba(120,150,190,.25)';for(let y=40;y<H;y+=36)for(let x=40;x<W;x+=36){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}}
+  const grad=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(1,'rgba(120,85,45,.14)');g.fillStyle=grad;g.fillRect(0,0,W,H);
+  g.setLineDash([10,8]);g.strokeStyle=a1;g.globalAlpha=.55;g.lineWidth=3;g.strokeRect(28,28,W-56,H-56);g.setLineDash([]);g.globalAlpha=1;
