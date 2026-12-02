@@ -943,3 +943,10 @@ async function shareCard(r){const m=modal(`<h2 class="script">📤 Share this re
     <div class="row"><button class="btn primary" id="shPng" disabled>⬇ Save picture</button>${navigator.canShare?'<button class="btn" id="shShare" disabled>📤 Share…</button>':''}<button class="btn" id="shPdf">📄 Save as PDF</button></div>
     <p class="hint">For a PDF, pick <b>Save as PDF</b> as the printer — it will be named “<span id="shName"></span>.pdf”.</p>`,'sharecard');
   $('#shPdf',m).onclick=()=>{closeModal();printBook()};$('#shName',m)&&($('#shName',m).textContent=pdfName(r));
+  let blob;try{blob=await cardBlob(r)}catch(e){$('#shPv',m).innerHTML='<p class="hand">Sorry — this browser couldn’t draw the card. “Save as PDF” still works.</p>';return}
+  if(!document.body.contains(m))return;const u=URL.createObjectURL(blob),fname=`${(r.name.replace(/[\/:*?"<>|]+/g,'').trim()||'Recipe')} – recipe card.png`;
+  $('#shPv',m).innerHTML=`<img src="${u}" alt="Recipe card for ${esc(r.name)}">`;
+  $('#shPng',m).disabled=false;$('#shPng',m).onclick=()=>{const a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();toast('Recipe card saved','⬇')};
+  const sh=$('#shShare',m);if(sh){const f=new File([blob],fname,{type:'image/png'});if(navigator.canShare({files:[f]})){sh.disabled=false;sh.onclick=()=>navigator.share({files:[f],title:r.name,text:`${r.name} — from my recipe journal ♡`}).catch(()=>{})}else sh.remove()}}
+function wrapText(g,t,w){const out=[];String(t).split('\n').forEach(par=>{let line='';par.split(/\s+/).forEach(word=>{const tryL=line?line+' '+word:word;if(g.measureText(tryL).width>w&&line){out.push(line);line=word}else line=tryL});out.push(line)});return out}
+async function cardBlob(r){const{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]||ACCENTS.sage,W=1200,H=1680,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
