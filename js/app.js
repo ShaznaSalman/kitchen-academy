@@ -957,3 +957,14 @@ async function cardBlob(r){const{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]|
   if(/grid|checked|dotted/.test(st.paper)){g.fillStyle='rgba(120,150,190,.25)';for(let y=40;y<H;y+=36)for(let x=40;x<W;x+=36){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}}
   const grad=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(1,'rgba(120,85,45,.14)');g.fillStyle=grad;g.fillRect(0,0,W,H);
   g.setLineDash([10,8]);g.strokeStyle=a1;g.globalAlpha=.55;g.lineWidth=3;g.strokeRect(28,28,W-56,H-56);g.setLineDash([]);g.globalAlpha=1;
+  /* washi tape */
+  g.save();g.translate(W/2,34);g.rotate(-.04);g.globalAlpha=.85;g.fillStyle=a2;g.fillRect(-120,-22,240,44);g.fillStyle='rgba(255,255,255,.8)';for(let x=-110;x<120;x+=18)for(let y=-12;y<20;y+=18){g.beginPath();g.arc(x,y,3.5,0,7);g.fill()}g.restore();
+  /* the drawing or photo, top right */
+  const hero=$('#book .hero');let pic=null,isPhoto=false;
+  if(hero){const im=$('img',hero),sv=$('svg',hero);
+    if(im&&im.src){try{pic=await loadImage(im.src);isPhoto=true}catch(e){}}
+    else if(sv){const cl=sv.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width','720');cl.setAttribute('height','612');cl.setAttribute('color',getComputedStyle(sv).color);
+      const defs=$('#artDefs');if(defs)cl.insertAdjacentHTML('afterbegin','<defs>'+defs.innerHTML+'</defs>');
+      try{pic=await loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl)))}catch(e){}}}
+  if(pic){if(isPhoto){g.save();g.translate(940,250);g.rotate(.05);g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=18;g.shadowOffsetY=6;g.fillStyle='#fffdf8';g.fillRect(-190,-170,380,400);g.shadowColor='transparent';
+      const s=Math.max(350/pic.width,330/pic.height),sw=350/s,sh=330/s;g.drawImage(pic,(pic.width-sw)/2,(pic.height-sh)/2,sw,sh,-175,-155,350,330);g.restore()}
