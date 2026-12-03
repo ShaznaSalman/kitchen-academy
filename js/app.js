@@ -980,3 +980,11 @@ async function cardBlob(r){const{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]|
   const ings=(r.ing||[]),steps=r.steps||[],k=servings/(r.serves||1)*(cur&&cur.id===r.id?panK:1);
   const layout=(sc,draw)=>{let yi=top+60*sc,ys=top+60*sc;const fs=30*sc,lh=fs*1.32,lx=70,lw=390,sx=510,sw=620;
     if(draw){g.font=`${Math.round(52*sc)}px ${tf}`;g.fillStyle=a1;g.fillText('Ingredients',lx,top+40*sc);g.fillText('Method',sx,top+40*sc)}
+    ings.forEach(i=>{if(i[3]){g.font=`700 ${fs}px ${hand}`;if(draw){g.fillStyle=ink;g.fillText(i[2],lx,yi+fs)}yi+=lh*1.15;return}
+      const[q,u]=convQ(i[0]!=null?i[0]*k:null,i[1],i[2]),qt=[q!=null?fmtQ(q):'',u].filter(Boolean).join(' ');g.font=`${fs}px ${hand}`;
+      wrapText(g,(qt?qt+' ':'')+i[2],lw-34*sc).forEach((l,j)=>{if(draw){if(!j){g.fillStyle=a1;g.fillText('♥',lx,yi+fs)}g.fillStyle=ink;g.fillText(l,lx+34*sc,yi+fs)}yi+=lh})});
+    steps.forEach((s,n)=>{g.font=`${fs}px ${hand}`;const L=wrapText(g,s.t,sw-58*sc);
+      if(draw){g.fillStyle=a1;g.beginPath();g.arc(sx+19*sc,ys+fs*.62,19*sc,0,7);g.fill();g.fillStyle='#fff';g.font=`700 ${Math.round(24*sc)}px ${hand}`;g.textAlign='center';g.fillText(n+1,sx+19*sc,ys+fs*.62+8*sc);g.textAlign='left';g.font=`${fs}px ${hand}`;g.fillStyle=ink}
+      L.forEach(l=>{if(draw)g.fillText(l,sx+58*sc,ys+fs);ys+=lh});
+      if(s.w&&S.settings.tips){g.font=`italic ${Math.round(22*sc)}px Georgia, serif`;wrapText(g,'♡ '+s.w,sw-58*sc).forEach(l=>{if(draw){g.fillStyle=ink2;g.fillText(l,sx+58*sc,ys+22*sc)}ys+=27*sc})}
+      ys+=12*sc});
