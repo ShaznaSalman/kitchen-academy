@@ -968,3 +968,15 @@ async function cardBlob(r){const{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]|
       try{pic=await loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl)))}catch(e){}}}
   if(pic){if(isPhoto){g.save();g.translate(940,250);g.rotate(.05);g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=18;g.shadowOffsetY=6;g.fillStyle='#fffdf8';g.fillRect(-190,-170,380,400);g.shadowColor='transparent';
       const s=Math.max(350/pic.width,330/pic.height),sw=350/s,sh=330/s;g.drawImage(pic,(pic.width-sw)/2,(pic.height-sh)/2,sw,sh,-175,-155,350,330);g.restore()}
+    else g.drawImage(pic,760,70,400,340)}
+  /* title block */
+  g.fillStyle=ink;let ts=84,tl;do{g.font=`${ts}px ${tf}`;tl=wrapText(g,r.name,640);ts-=4}while(tl.length>2&&ts>48);
+  let y=140;tl.forEach(l=>{g.fillText(l,70,y);y+=ts*1.1});
+  g.strokeStyle=a1;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(74,y-ts*.45);g.bezierCurveTo(200,y-ts*.75,360,y-ts*.2,560,y-ts*.5);g.stroke();y+=10;
+  if(r.tagline){g.font=`36px ${hand}`;g.fillStyle=ink2;wrapText(g,r.tagline,640).slice(0,2).forEach(l=>{g.fillText(l,72,y);y+=42})}
+  g.font=`30px ${hand}`;g.fillStyle=ink2;const meta=[r.time?'⏱ '+fmtTime(r.time):'',r.serves?'serves '+r.serves:'',r.diff?r.diff.toLowerCase():'',r.cuisine||''].filter(Boolean).join('  ·  ');if(meta){g.fillText(meta,72,y+8);y+=48}
+  const top=Math.max(y+20,440);
+  /* two columns, shrinking the writing until it all fits */
+  const ings=(r.ing||[]),steps=r.steps||[],k=servings/(r.serves||1)*(cur&&cur.id===r.id?panK:1);
+  const layout=(sc,draw)=>{let yi=top+60*sc,ys=top+60*sc;const fs=30*sc,lh=fs*1.32,lx=70,lw=390,sx=510,sw=620;
+    if(draw){g.font=`${Math.round(52*sc)}px ${tf}`;g.fillStyle=a1;g.fillText('Ingredients',lx,top+40*sc);g.fillText('Method',sx,top+40*sc)}
