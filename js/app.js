@@ -988,3 +988,18 @@ async function cardBlob(r){const{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]|
       L.forEach(l=>{if(draw)g.fillText(l,sx+58*sc,ys+fs);ys+=lh});
       if(s.w&&S.settings.tips){g.font=`italic ${Math.round(22*sc)}px Georgia, serif`;wrapText(g,'♡ '+s.w,sw-58*sc).forEach(l=>{if(draw){g.fillStyle=ink2;g.fillText(l,sx+58*sc,ys+22*sc)}ys+=27*sc})}
       ys+=12*sc});
+    return Math.max(yi,ys)};
+  let sc=1;while(sc>.5&&layout(sc,false)>H-110)sc-=.04;layout(sc,true);
+  g.strokeStyle=a2;g.lineWidth=3;g.beginPath();g.moveTo(480,top+10);g.lineTo(480,H-120);g.stroke();
+  g.font=`30px ${hand}`;g.fillStyle=ink2;g.textAlign='center';g.fillText(`♡ from ${S.settings.title} ♡`,W/2,H-58);g.textAlign='left';
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('no image')),'image/png'))}
+
+/* =========================================================
+   HANDS-FREE COOKING — screen stays on, big text, read aloud
+   ========================================================= */
+let wakeL=null;
+async function wakeOn(){try{wakeL=await navigator.wakeLock?.request('screen');if(wakeL&&$('#cAwake')){$('#cAwake').hidden=false;wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){}}
+function wakeOff(){try{wakeL&&wakeL.release()}catch(e){}wakeL=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#cook')&&!wakeL)wakeOn()});
+function cookSize(d){const v=Math.min(1.8,Math.max(.7,(S.settings.cookSize||1)+d));S.settings.cookSize=+v.toFixed(2);save();$('#cook')?.style.setProperty('--cz',v)}
+function sayStep(){try{const s=(cookR.steps||[])[cstep];if(!s||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`Step ${cstep+1}. ${s.t}`);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
