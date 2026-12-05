@@ -1003,3 +1003,13 @@ function wakeOff(){try{wakeL&&wakeL.release()}catch(e){}wakeL=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#cook')&&!wakeL)wakeOn()});
 function cookSize(d){const v=Math.min(1.8,Math.max(.7,(S.settings.cookSize||1)+d));S.settings.cookSize=+v.toFixed(2);save();$('#cook')?.style.setProperty('--cz',v)}
 function sayStep(){try{const s=(cookR.steps||[])[cstep];if(!s||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`Step ${cstep+1}. ${s.t}`);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* =========================================================
+   MEASUREMENTS & PAN SIZE
+   ========================================================= */
+const r5=x=>x>=20?Math.round(x/5)*5:Math.round(x*10)/10,q4=x=>Math.max(.125,Math.round(x*4)/4);
+const DENS=[['icing sugar',120],['flour',125],['sugar',200],['butter',227],['rice',185],['oats',90],['cocoa',85],['ghee',220]];
+function convQ(q,u,name){const sys=S.settings.units||'';if(q==null||!sys||!u)return[q,u];const n=(name||'').toLowerCase(),d=DENS.find(x=>n.includes(x[0]));
+  if(sys==='metric'){if(u==='cup')return d?[r5(q*d[1]),'g']:[r5(q*240),'ml'];if(u==='oz')return[r5(q*28.35),'g'];if(u==='lb')return q*453.6>=1000?[+(q*.4536).toFixed(2),'kg']:[r5(q*453.6),'g'];if(u==='floz')return[r5(q*29.57),'ml'];return[q,u]}
+  if(u==='g'||u==='kg'){const g0=u==='kg'?q*1000:q;if(d)return[q4(g0/d[1]),'cup'];return g0>=454?[Math.round(g0/453.6*4)/4,'lb']:[q4(g0/28.35),'oz']}
+  if(u==='ml'||u==='l'){const ml=u==='l'?q*1000:q;if(ml<15)return[q4(ml/5),'tsp'];if(ml<60)return[q4(ml/15),'tbsp'];return[q4(ml/240),'cup']}
