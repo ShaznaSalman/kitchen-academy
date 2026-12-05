@@ -128,3 +128,32 @@ Commit and push. When GitHub Pages updates, a **☁ Sign in** badge appears in t
 - **Keep saving a backup now and then** from My kitchen (**⬇ Save a backup**). The free plan doesn't include downloadable database backups.
 - Opening `index.html` straight from your computer (a `file://` address) works, including signing in with the emailed code. Sign-in *links* and Google only work on the hosted site.
 
+## Tests
+
+```
+npm install
+npm test        # runs the real migration in an in-memory Postgres (PGlite) and checks every security rule
+```
+
+`tests/db.test.mjs` checks:
+- people can only see and change their own rows
+- strangers can't read anything
+- the newest recipe edit wins, and a clock set far into the future can't pin a recipe forever
+- the journal is never saved over a version the device hasn't seen
+- bad input is refused
+- share links can't be listed or edited by others, and can't be guessed
+- photo folders are private
+- deleting an account removes exactly that person's data
+
+## Files
+
+| File | What it is |
+|---|---|
+| `supabase/migrations/…_journal_sync.sql` | tables, row level security, server functions, the photo bucket |
+| `supabase/templates/sign-in-code.html` | the sign-in email, with the code in it |
+| `js/config.js` | project URL and public key (empty = no cloud) |
+| `js/vendor/supabase-2.120.0.js` | the Supabase client library (MIT licence, copied in) |
+| `js/cloud.js` | every call to the backend |
+| `js/sync.js` | the sync engine |
+| `js/account.js` | sign-in, the sync badge, the account card, share links, the shared-recipe page |
+| `tests/` | the database tests, and a small stand-in for Supabase's `auth` and `storage` |
