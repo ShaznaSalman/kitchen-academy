@@ -1013,3 +1013,9 @@ function convQ(q,u,name){const sys=S.settings.units||'';if(q==null||!sys||!u)ret
   if(sys==='metric'){if(u==='cup')return d?[r5(q*d[1]),'g']:[r5(q*240),'ml'];if(u==='oz')return[r5(q*28.35),'g'];if(u==='lb')return q*453.6>=1000?[+(q*.4536).toFixed(2),'kg']:[r5(q*453.6),'g'];if(u==='floz')return[r5(q*29.57),'ml'];return[q,u]}
   if(u==='g'||u==='kg'){const g0=u==='kg'?q*1000:q;if(d)return[q4(g0/d[1]),'cup'];return g0>=454?[Math.round(g0/453.6*4)/4,'lb']:[q4(g0/28.35),'oz']}
   if(u==='ml'||u==='l'){const ml=u==='l'?q*1000:q;if(ml<15)return[q4(ml/5),'tsp'];if(ml<60)return[q4(ml/15),'tbsp'];return[q4(ml/240),'cup']}
+  return[q,u]}
+function bindUnits(el,r){const sel=$('#uSys',el);if(sel)sel.onchange=()=>{S.settings.units=sel.value;save();drawRecipe(el);hydrate(el);toast(sel.value?`Showing ${sel.options[sel.selectedIndex].text}`:'Showing the recipe as written','⚖️')};
+  const pb=$('#panBtn',el);if(!pb)return;pb.onclick=()=>{const m=modal(`<h2 class="script">📏 A different pan?</h2><p class="hint">Tell me the pan the recipe uses and the one you have — every ingredient is scaled to fill it.</p>
+    <div class="panrow"><label class="fl">Shape<select id="pShape"><option value="round">round</option><option value="rect">square / rectangle</option></select></label></div>
+    <div class="panrow"><b class="hand">recipe’s pan</b><label class="fl"><span class="pl">diameter</span> cm<input type="number" id="pA1" value="20" min="5" step="1"></label><label class="fl pr" hidden>× cm<input type="number" id="pA2" value="20" min="5" step="1"></label></div>
+    <div class="panrow"><b class="hand">my pan</b><label class="fl"><span class="pl">diameter</span> cm<input type="number" id="pB1" value="23" min="5" step="1"></label><label class="fl pr" hidden>× cm<input type="number" id="pB2" value="23" min="5" step="1"></label></div>
