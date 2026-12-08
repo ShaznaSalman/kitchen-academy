@@ -1019,3 +1019,13 @@ function bindUnits(el,r){const sel=$('#uSys',el);if(sel)sel.onchange=()=>{S.sett
     <div class="panrow"><label class="fl">Shape<select id="pShape"><option value="round">round</option><option value="rect">square / rectangle</option></select></label></div>
     <div class="panrow"><b class="hand">recipe’s pan</b><label class="fl"><span class="pl">diameter</span> cm<input type="number" id="pA1" value="20" min="5" step="1"></label><label class="fl pr" hidden>× cm<input type="number" id="pA2" value="20" min="5" step="1"></label></div>
     <div class="panrow"><b class="hand">my pan</b><label class="fl"><span class="pl">diameter</span> cm<input type="number" id="pB1" value="23" min="5" step="1"></label><label class="fl pr" hidden>× cm<input type="number" id="pB2" value="23" min="5" step="1"></label></div>
+    <p class="big hand" id="pRes"></p><div class="row"><button class="btn" id="pReset">use the recipe’s own pan</button><button class="btn primary" id="pOk">scale it</button></div>`,'pancard');
+    const v=id=>Math.max(1,parseFloat($('#'+id,m).value)||1),rect=()=>$('#pShape',m).value==='rect';
+    const f=()=>rect()?(v('pB1')*v('pB2'))/(v('pA1')*v('pA2')):(v('pB1')/v('pA1'))**2;
+    const show=()=>{$$('.pr',m).forEach(x=>x.hidden=!rect());$$('.pl',m).forEach(x=>x.textContent=rect()?'side':'diameter');const k=f();$('#pRes',m).textContent=`× ${k.toFixed(2)} — ${k>1.05?'about '+Math.round((k-1)*100)+'% more of everything':k<.95?'about '+Math.round((1-k)*100)+'% less of everything':'about the same'}`};
+    $$('input,select',m).forEach(x=>x.oninput=show);show();
+    $('#pReset',m).onclick=()=>{panK=1;panNote='';closeModal();drawRecipe(el);hydrate(el)};
+    $('#pOk',m).onclick=()=>{panK=f();panNote=`${rect()?v('pB1')+'×'+v('pB2'):v('pB1')} cm pan ×${panK.toFixed(2)}`;closeModal();drawRecipe(el);hydrate(el);toast('Scaled for your pan','📏')}}}
+
+/* ---------- start ---------- */
+applySettings();renderHeader();route();
