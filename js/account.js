@@ -10,7 +10,7 @@ const SYNC_TXT={off:['☁','Sign in'],syncing:['☁','Saving…'],ok:['☁','Syn
 function drawChip(){const c=$('#cloudChip');if(!c)return;const s=Cloud.user?Sync.status:'off',[ic,t]=SYNC_TXT[s]||SYNC_TXT.off;
   c.className='cloudchip s-'+s;c.innerHTML=`<i>${ic}</i>${t}`;
   c.title=!Cloud.user?'Sign in to keep your journal in the cloud':s==='ok'?`Saved to your account ${ago(Sync.last)}`:s==='error'?'Couldn’t reach the cloud — will try again: '+Sync.error:s==='offline'?'You’re offline — changes are kept here and sent when you’re back':'Saving your journal…'}
-function cloudBoot(){if(!cloudOn())return;
+function cloudBoot(){if(!cloudOn())return;Content.boot();
   $('.stats .newbtn').insertAdjacentHTML('beforebegin','<button class="cloudchip" id="cloudChip" type="button"></button>');
   $('#cloudChip').onclick=()=>Cloud.user?(location.hash='#/me/account'):signInModal();
   const redraw=()=>{drawChip();const card=$('#acctCard');if(card){card.outerHTML=accountCard();bindAccount()}};

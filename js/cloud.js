@@ -62,6 +62,11 @@ const Cloud=(()=>{
         out.push(...rows.filter(r=>r.id));if(rows.length<1000)return out}},
     async removePhotos(refs){for(let i=0;i<refs.length;i+=100)ok(await client().storage.from(BUCKET).remove(refs.slice(i,i+100).map(r=>`${me()}/${r}`)))},
 
+    /* ---------- content the owner edits in the dashboard (anyone may read it) ---------- */
+    async content(){const q=(t,o)=>client().from(t).select('*').order(o,{ascending:true}).order(t==='season_dates'?'id':'sort',{ascending:true});
+      const[seasons,dates,recipes,swaps,lessons]=await Promise.all([q('seasons','sort'),q('season_dates','priority'),q('library_recipes','sort'),q('swaps','sort'),q('lessons','sort')].map(p=>p.then(ok)));
+      return{seasons,dates,recipes,swaps,lessons}},
+
     /* ---------- share links ---------- */
     createShare:async(recipeId,snapshot)=>ok(await client().from('shares').insert({recipe_id:recipeId,snapshot}).select('slug').single()).slug,
     myShares:async()=>ok(await client().from('shares').select('slug,recipe_id,created_at,name:snapshot->>name').eq('user_id',me()).order('created_at',{ascending:false})),
