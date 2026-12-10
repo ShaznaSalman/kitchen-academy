@@ -63,9 +63,14 @@ const Cloud=(()=>{
     async removePhotos(refs){for(let i=0;i<refs.length;i+=100)ok(await client().storage.from(BUCKET).remove(refs.slice(i,i+100).map(r=>`${me()}/${r}`)))},
 
     /* ---------- content the owner edits in the dashboard (anyone may read it) ---------- */
-    async content(){const q=(t,o)=>client().from(t).select('*').order(o,{ascending:true}).order(t==='season_dates'?'id':'sort',{ascending:true});
-      const[seasons,dates,recipes,swaps,lessons]=await Promise.all([q('seasons','sort'),q('season_dates','priority'),q('library_recipes','sort'),q('swaps','sort'),q('lessons','sort')].map(p=>p.then(ok)));
-      return{seasons,dates,recipes,swaps,lessons}},
+    async content(){/* every content table, in the order the owner set */
+      const T={seasons:['seasons','sort,id'],dates:['season_dates','priority,id'],recipes:['library_recipes','sort,id'],swaps:['swaps','sort,id'],lessons:['lessons','sort,id'],
+        badges:['badges','sort,id'],cuisines:['cuisines','sort,name'],units:['units','sort,id'],densities:['ingredient_densities','sort,ingredient'],staples:['pantry_staples','sort,name'],
+        groups:['sticker_groups','sort,id'],options:['style_options','kind,sort,id'],settings:['app_settings','key']};
+      const get=([t,o])=>o.split(',').reduce((q,c)=>q.order(c,{ascending:true}),client().from(t).select('*')).then(ok);
+      const keys=Object.keys(T),res=await Promise.allSettled(keys.map(k=>get(T[k])));
+      if(res.every(r=>r.status==='rejected'))throw res[0].reason;/* offline or not set up: keep what we have */
+      return Object.fromEntries(keys.map((k,i)=>[k,res[i].status==='fulfilled'?res[i].value:null]))},/* a table that isn't there yet keeps the built-in copy */
 
     /* ---------- share links ---------- */
     createShare:async(recipeId,snapshot)=>ok(await client().from('shares').insert({recipe_id:recipeId,snapshot}).select('slug').single()).slug,
