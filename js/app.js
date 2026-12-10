@@ -684,62 +684,19 @@ async function importJournal(file){try{const d=JSON.parse(await file.text());if(
 /* =========================================================
    SEASONAL COVER — the front page dresses up for the month
    ========================================================= */
-/* every built-in theme: [name, greeting, two washi tapes, three big drawings, floating stickers] */
-const SEASONS={
-  newyear:['New Year','✦ Happy New Year — new recipes to try!',['confetti','stars'],['cake','goldsparkle','cupcake'],['stars','goldsparkle','burst','dhearts','sparkle']],
-  pongal:['Thai Pongal','🌾 Happy Thai Pongal — sweet pongal & sugar cane',['rainbow','leaves'],['sugarcane','pongalpot','kolam'],['sun','kolam','sparkle','rangoli']],
-  winter:['Winter','❄ Cosy winter kitchen — soups & warm drinks',['denim','stars'],['soup','mug','teapot'],['snowflake','snowflakes','cloud','sparkle','snowflake']],
-  cny:['Lunar New Year','🏮 Happy Lunar New Year — dumplings & good luck',['confetti','checker'],['redlantern','dumplings','orangeslice'],['goldsparkle','redlantern','stars','burst']],
-  valentine:['Valentine’s','♡ A little love in every bite',['hearts','lace'],['cupcake','strawberry','macarons'],['heart','dhearts','bow','sparkle']],
-  ramadan:['Ramadan','🌙 Ramadan Kareem — gentle suhoor & iftar cooking',['stars','lace'],['lantern','dates','moon'],['moon','stars','lantern','sparkle']],
-  eid:['Eid','✦ Eid Mubarak — sweet treats for everyone',['stars','confetti'],['dates','lantern','baklava'],['moon','sparkle','stars','crown']],
-  spring:['Spring','🌷 Spring is here — fresh herbs & berries',['floral','leaves'],['tulip','daisy','strawberry'],['sakura','butterfly','bee','tinyflowers']],
-  easter:['Easter','🐣 Happy Easter — hot cross buns & painted eggs',['floral','gingham'],['easteregg','tulip','cupcake'],['butterfly','tinyflowers','bee','dhearts']],
-  avurudu:['Avurudu','🪔 Subha Aluth Avuruddak! — happy Sinhala & Tamil New Year',['rainbow','confetti'],['coconut','lotus','watalappan'],['sun','lotus','tinyflowers','rangoli']],
-  mothers:['Mother’s Day','💐 Happy Mother’s Day — cook something lovely for Mum',['floral','hearts'],['flowers','teapot','cake'],['heart','dhearts','bow','tinyflowers']],
-  vesak:['Vesak','🏮 Vesak lanterns & spring blooms',['lemons','floral'],['lantern','lotus','sakura'],['lantern','lotus','sparkle','moon']],
-  adha:['Eid al-Adha','✦ Eid al-Adha Mubarak — feasting with family',['stars','lace'],['dates','lantern','baklava'],['moon','crown','goldsparkle','stars']],
-  poson:['Poson','🪷 Poson Poya — dansal, lanterns & white lotus',['lace','lemons'],['lotus','lantern','coconut'],['lotus','lantern','moon','sparkle']],
-  summer:['Summer','☀ Sunny summer kitchen — cool drinks & fruit',['lemons','mintstripe'],['watermelon','icecream','lemonslice'],['sun','lemonslice','butterfly','sparkle']],
-  autumn:['Autumn','🍂 Cosy autumn — pumpkins, pears & spice',['leaves','kraft'],['pumpkin','pear','mushrooms'],['leaves','fern','cinnamon','staranise']],
-  halloween:['Halloween','🎃 Spooky season snacks',['checker','stars'],['pumpkin','moon','popcorn'],['moon','stars','sparkle']],
-  deepavali:['Deepavali','🪔 Happy Deepavali — lamps, kolam & sweets',['confetti','stars'],['oillamp','rangoli','kolam'],['oillamp','goldsparkle','rangoli','sparkle','burst']],
-  christmas:['Christmas','🎄 Merry Christmas & happy baking',['stars','cherries'],['holly','gingerbread','mistletoe'],['snowflake','goldsparkle','holly','bow','snowflakes','star']]};
+/* the built-in themes (SEASONS) and their dates (SEASON_DATES) live in data.js; the cloud's content tables can replace them */
 const SEASON_PICK=Object.keys(SEASONS);
-/* festivals that move each year (dates are approximate, as month*100+day) */
-const FEAST={cny:{2025:129,2026:217,2027:206,2028:126,2029:213,2030:203},adha:{2025:606,2026:527,2027:516,2028:505,2029:424,2030:413},
-  deepavali:{2025:1020,2026:1108,2027:1029,2028:1017,2029:1105,2030:1026},poson:{2025:610,2026:629,2027:618,2028:606,2029:626,2030:615},
-  /* Ramadan moves about 11 days earlier each year: [first day, last day] */
-  ramadan:{2025:[301,330],2026:[218,319],2027:[208,309],2028:[128,226],2029:[116,214],2030:[105,203]}};
-function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)}
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const myThemes=()=>(typeof S!=='undefined'&&S.settings.myThemes)||[];
 /* your own theme is showing on day d: once (between two dates) or every year (month & day only, may wrap past New Year) */
 function myThemeOn(d){const ds=isoDay(d),md=ds.slice(5);return myThemes().find(t=>{if(!t.from)return false;const to=t.to||t.from;
   if(!t.yearly)return ds>=t.from&&ds<=to;const a=t.from.slice(5),b=to.slice(5);return a<=b?md>=a&&md<=b:md>=a||md<=b})}
-function seasonId(d){const y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate(),md=m*100+day,mine=myThemeOn(d);if(mine)return mine.id;
-  const dd=v=>Math.round((new Date(y,m-1,day)-new Date(y,Math.floor(v/100)-1,v%100))/864e5),near=(id,lo,hi)=>{const v=FEAST[id][y];return v!=null&&dd(v)>=lo&&dd(v)<=hi},RAM=FEAST.ramadan[y];
-  if(near('cny',-3,7))return'cny';
-  if(RAM&&md>=RAM[0]&&md<=RAM[1])return'ramadan';
-  if(RAM&&dd(RAM[1])>=1&&dd(RAM[1])<=3)return'eid';
-  if(near('adha',-1,3))return'adha';
-  if(near('deepavali',-5,1))return'deepavali';
-  if(m===4&&day>=10&&day<=20)return'avurudu';
-  const ea=Math.round((new Date(y,m-1,day)-easterOf(y))/864e5);if(ea>=-7&&ea<=1)return'easter';
-  if(md>=1227||md<=107)return'newyear';
-  if(m===1&&day>=12&&day<=17)return'pongal';
-  if(m===12)return'christmas';
-  if(m===2&&day<=14)return'valentine';
-  if(m<=2)return'winter';
-  if(m===4&&day<=20)return'avurudu';
-  const sun=1+(7-new Date(y,4,1).getDay())%7+7;/* Mother's Day: the second Sunday of May */
-  if(m===5&&day>=sun-4&&day<=sun)return'mothers';
-  if(m===5)return'vesak';
-  if(near('poson',-5,1))return'poson';
-  if(m<=4)return'spring';
-  if(m<=8)return'summer';
-  if(m===10&&day>=25)return'halloween';
-  return'autumn'}
+/* which theme shows on day d: your own themes first; otherwise the matching date row with the highest priority */
+function seasonId(d){const mine=myThemeOn(d);if(mine)return mine.id;const ds=isoDay(d),md=ds.slice(5);let best=null;
+  for(const r of SEASON_DATES){if(!SEASONS[r.s])continue;const a=r.from,b=r.to||r.from,ma=a.slice(5),mb=b.slice(5);
+    const on=r.yearly?(ma<=mb?md>=ma&&md<=mb:md>=ma||md<=mb):ds>=a&&ds<=b;
+    if(on&&(!best||r.p>best.p))best=r}
+  return best?best.s:SEASONS.autumn?'autumn':Object.keys(SEASONS)[0]}
 function seasonTheme(id){const ok=k=>ART[k]?k:'flowers',my=myThemes().find(t=>t.id===id);
   if(my)return{id,name:my.name,greet:my.greet,tapes:my.tapes,art:my.art.map(ok),float:my.float.filter(k=>ART[k]),base:my,mine:true,edited:false};
   const[name,greet,tapes,art,float]=SEASONS[id]||SEASONS.autumn,E=((typeof S!=='undefined'&&S.settings.seasonEdits)||{})[id]||{};

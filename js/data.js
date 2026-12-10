@@ -506,3 +506,54 @@ const UNITS={ // to ml (volume) or g (mass)
  g:['Grams (g)',1,'m'],kg:['Kilograms',1000,'m'],oz:['Ounces (oz)',28.35,'m'],lb:['Pounds (lb)',453.6,'m'],
  cflour:['Cups of flour',125,'m'],csugar:['Cups of sugar',200,'m'],cbutter:['Cups of butter',227,'m']
 };
+
+/* ================= COVER THEMES ================= */
+/* every built-in theme: [name, greeting, two washi tapes, three big drawings, floating stickers] */
+const SEASONS={
+  newyear:['New Year','✦ Happy New Year — new recipes to try!',['confetti','stars'],['cake','goldsparkle','cupcake'],['stars','goldsparkle','burst','dhearts','sparkle']],
+  pongal:['Thai Pongal','🌾 Happy Thai Pongal — sweet pongal & sugar cane',['rainbow','leaves'],['sugarcane','pongalpot','kolam'],['sun','kolam','sparkle','rangoli']],
+  winter:['Winter','❄ Cosy winter kitchen — soups & warm drinks',['denim','stars'],['soup','mug','teapot'],['snowflake','snowflakes','cloud','sparkle','snowflake']],
+  cny:['Lunar New Year','🏮 Happy Lunar New Year — dumplings & good luck',['confetti','checker'],['redlantern','dumplings','orangeslice'],['goldsparkle','redlantern','stars','burst']],
+  valentine:['Valentine’s','♡ A little love in every bite',['hearts','lace'],['cupcake','strawberry','macarons'],['heart','dhearts','bow','sparkle']],
+  ramadan:['Ramadan','🌙 Ramadan Kareem — gentle suhoor & iftar cooking',['stars','lace'],['lantern','dates','moon'],['moon','stars','lantern','sparkle']],
+  eid:['Eid','✦ Eid Mubarak — sweet treats for everyone',['stars','confetti'],['dates','lantern','baklava'],['moon','sparkle','stars','crown']],
+  spring:['Spring','🌷 Spring is here — fresh herbs & berries',['floral','leaves'],['tulip','daisy','strawberry'],['sakura','butterfly','bee','tinyflowers']],
+  easter:['Easter','🐣 Happy Easter — hot cross buns & painted eggs',['floral','gingham'],['easteregg','tulip','cupcake'],['butterfly','tinyflowers','bee','dhearts']],
+  avurudu:['Avurudu','🪔 Subha Aluth Avuruddak! — happy Sinhala & Tamil New Year',['rainbow','confetti'],['coconut','lotus','watalappan'],['sun','lotus','tinyflowers','rangoli']],
+  mothers:['Mother’s Day','💐 Happy Mother’s Day — cook something lovely for Mum',['floral','hearts'],['flowers','teapot','cake'],['heart','dhearts','bow','tinyflowers']],
+  vesak:['Vesak','🏮 Vesak lanterns & spring blooms',['lemons','floral'],['lantern','lotus','sakura'],['lantern','lotus','sparkle','moon']],
+  adha:['Eid al-Adha','✦ Eid al-Adha Mubarak — feasting with family',['stars','lace'],['dates','lantern','baklava'],['moon','crown','goldsparkle','stars']],
+  poson:['Poson','🪷 Poson Poya — dansal, lanterns & white lotus',['lace','lemons'],['lotus','lantern','coconut'],['lotus','lantern','moon','sparkle']],
+  summer:['Summer','☀ Sunny summer kitchen — cool drinks & fruit',['lemons','mintstripe'],['watermelon','icecream','lemonslice'],['sun','lemonslice','butterfly','sparkle']],
+  autumn:['Autumn','🍂 Cosy autumn — pumpkins, pears & spice',['leaves','kraft'],['pumpkin','pear','mushrooms'],['leaves','fern','cinnamon','staranise']],
+  halloween:['Halloween','🎃 Spooky season snacks',['checker','stars'],['pumpkin','moon','popcorn'],['moon','stars','sparkle']],
+  deepavali:['Deepavali','🪔 Happy Deepavali — lamps, kolam & sweets',['confetti','stars'],['oillamp','rangoli','kolam'],['oillamp','goldsparkle','rangoli','sparkle','burst']],
+  christmas:['Christmas','🎄 Merry Christmas & happy baking',['stars','cherries'],['holly','gingerbread','mistletoe'],['snowflake','goldsparkle','holly','bow','snowflakes','star']]};
+
+/* when each cover theme shows. A row is either one stretch of dates (yearly:false) or the same month-days
+   every year (yearly:true; it may wrap past New Year). When several rows match a day, the highest priority (p) wins.
+   Festivals that follow the moon are listed year by year (approximate dates) — add more years in the
+   season_dates table, no code needed. */
+function easterOf(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)}
+const SEASON_DATES=(()=>{const out=[],pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,
+    day=(y,md,n=0)=>new Date(y,Math.floor(md/100)-1,md%100+n),
+    once=(s,a,b,p)=>out.push({s,from:iso(a),to:iso(b),yearly:false,p}),yearly=(s,a,b,p)=>out.push({s,from:'2000-'+a,to:'2000-'+b,yearly:true,p});
+  /* month*100+day for festivals that move with the moon */
+  const CNY={2025:129,2026:217,2027:206,2028:126,2029:213,2030:203},ADHA={2025:606,2026:527,2027:516,2028:505,2029:424,2030:413},
+    DEEPAVALI={2025:1020,2026:1108,2027:1029,2028:1017,2029:1105,2030:1026},POSON={2025:610,2026:629,2027:618,2028:606,2029:626,2030:615},
+    RAMADAN={2025:[301,330],2026:[218,319],2027:[208,309],2028:[128,226],2029:[116,214],2030:[105,203]};
+  for(let y=2025;y<=2030;y++){
+    once('cny',day(y,CNY[y],-3),day(y,CNY[y],7),100);
+    once('ramadan',day(y,RAMADAN[y][0]),day(y,RAMADAN[y][1]),95);
+    once('eid',day(y,RAMADAN[y][1],1),day(y,RAMADAN[y][1],3),94);
+    once('adha',day(y,ADHA[y],-1),day(y,ADHA[y],3),93);
+    once('deepavali',day(y,DEEPAVALI[y],-5),day(y,DEEPAVALI[y],1),92);
+    once('poson',day(y,POSON[y],-5),day(y,POSON[y],1),40)}
+  for(let y=2025;y<=2035;y++){const e=easterOf(y),sun=new Date(y,4,1+(7-new Date(y,4,1).getDay())%7+7);
+    once('easter',new Date(y,e.getMonth(),e.getDate()-7),new Date(y,e.getMonth(),e.getDate()+1),85);
+    once('mothers',new Date(y,4,sun.getDate()-4),sun,50)}/* Mother's Day: the second Sunday of May */
+  yearly('avurudu','04-10','04-20',90);yearly('newyear','12-27','01-07',80);yearly('pongal','01-12','01-17',75);
+  yearly('christmas','12-01','12-31',70);yearly('valentine','02-01','02-14',65);yearly('winter','01-01','02-29',60);
+  yearly('avurudu','04-01','04-09',55);yearly('vesak','05-01','05-31',45);yearly('spring','03-01','04-30',30);
+  yearly('summer','05-01','08-31',20);yearly('halloween','10-25','10-31',15);yearly('autumn','01-01','12-31',0);
+  return out})();
