@@ -38,6 +38,16 @@ The backend is [Supabase](https://supabase.com): a Postgres database, login and 
 | `shares` | a frozen copy of one recipe for a share link | link |
 | `photos` bucket | your photos and photo stickers, at `photos/<user id>/<photo id>` | photo |
 
+**Content tables.** You edit these, and everyone reads them:
+
+| Table | What | One row per |
+|---|---|---|
+| `seasons` | cover themes: name, greeting, 2 washi tapes, 3 big drawings, up to 6 floating stickers | theme |
+| `season_dates` | when each theme shows | stretch of dates |
+| `library_recipes` | the built-in recipes everyone starts with | recipe |
+| `swaps` | ingredient swaps on the Kitchen tools page | swap |
+| `lessons` | Cooking school lessons and their quizzes | lesson |
+
 A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's how your other devices learn that it was deleted.
 
 ### How sync works (`js/sync.js`)
@@ -64,6 +74,26 @@ A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's 
    - **If both the account and the device already have a journal,** the app asks whether to put the two together or use the account's only. Either way, the device's old journal is kept and can be brought back from **My kitchen**.
    - **If one side is empty,** it just uploads or downloads.
 
+## Changing the app's content (no code needed)
+
+Open **Supabase → Table Editor**, pick a table, and edit cells like a spreadsheet. Everyone's app picks up the change the next time it opens, or within about 10 minutes if it's already open. The app also keeps its own built-in copy, so it still works offline. If a table is ever empty, the app falls back to that copy.
+
+| To… | Do this |
+|---|---|
+| change a cover's greeting, drawings or washi | `seasons` → edit `greeting`, `drawings`, `floating` or `tapes`. Use names from the app's theme editor (its search shows them), e.g. `{holly,gingerbread,mistletoe}` |
+| add next year's festival dates | `season_dates` → **Insert row**: `season_id` = `ramadan`, `starts_on` / `ends_on` = the dates, `every_year` unticked, `priority` = copy it from that festival's other rows |
+| show a theme on the same dates every year | `season_dates` → tick `every_year`. The year is then ignored, so use any year, e.g. `2000-06-03` |
+| decide between two themes on the same day | the row with the higher `priority` wins (festivals 90–100, holidays 50–85, seasons 0–60) |
+| hide a theme, recipe, swap or lesson | untick `active` |
+| add a recipe | `library_recipes` → **Insert row**. Give it a new `id` (letters, numbers, `-` and `_` only) and fill in the rest. `ingredients` and `steps` follow the example in each column's description |
+| add a swap | `swaps` → **Insert row** with `missing`, `swap` and an `icon` emoji |
+
+Things to know:
+- **Keep a recipe's `id` the same** once people use it. Favourites, edits and cooking history all point to it. To retire a recipe, untick `active` rather than deleting it.
+- **Moving festivals:** Ramadan, Eid, Eid al-Adha, Deepavali, Poson and Lunar New Year are filled in up to **2030**, and Easter and Mother's Day up to **2035**. Add later years as rows.
+- **Bad values:** the database refuses clearly wrong ones, like a bad id, an unknown difficulty or an end date before the start date. The app quietly replaces anything else that doesn't make sense, such as an unknown drawing name, instead of breaking.
+- **Starting over:** `tools/build-content-migration.mjs` rebuilds the content SQL from `js/data.js`. Running that SQL again never overwrites rows that already exist.
+
 ## Security
 
 | Risk | What stops it |
@@ -75,6 +105,7 @@ A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's 
 | A share link being guessed | Links are 20 random hex characters (about 76 random bits), checked by the server. You can stop sharing any link at any time. |
 | Harmful text inside a shared recipe | `cleanRecipe()` keeps only known fields, trims their lengths and checks every value. All text is escaped before it's shown. Tested with `<img onerror>` and `<script>` recipes. |
 | Injected scripts in general | A **Content Security Policy** in `index.html` lets scripts run only from the app itself. The Supabase library is copied into `js/vendor/`, not loaded from a CDN. |
+| Changing the shared content | The content tables are read-only through the API, for everyone, including signed-in people. Only you, in the Supabase dashboard, can edit them. Tested in `tests/content.test.mjs`. |
 | Huge or junk data | The server checks recipe ids and data size (at most 300 KB per recipe and 1 MB per journal). Each person can have at most 5,000 recipes and 500 share links. Photos are images only, 5 MB at most. |
 | Device clocks that are wrong | The server stamps `updated_at` itself. A device can't push its edit time more than 5 minutes into the future. |
 | Server functions | All functions run with `search_path = ''`. Supabase's default "everyone may run it" permission is removed from each one. |
@@ -91,7 +122,8 @@ A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's 
 ### 2. Create the database
 1. Open **SQL Editor → New query**.
 2. Paste in all of `supabase/migrations/20261210000000_journal_sync.sql` and click **Run**. It creates the tables, security rules, functions and the private `photos` bucket.
-3. Under **Table Editor**, you should now see `journals`, `recipes` and `shares`, each marked **RLS enabled**.
+3. Click **New query** again, then paste and run `supabase/migrations/20261211000000_content.sql`. It creates the five content tables and fills them with the app's current recipes, themes, festival dates, swaps and lessons.
+4. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps` and `lessons`, each with RLS enabled.
 
 *(If you prefer the command line: `npx supabase init`, then `npx supabase link --project-ref <your-ref>`, then `npx supabase db push`.)*
 
@@ -150,10 +182,12 @@ npm test        # runs the real migration in an in-memory Postgres (PGlite) and 
 | File | What it is |
 |---|---|
 | `supabase/migrations/…_journal_sync.sql` | tables, row level security, server functions, the photo bucket |
+| `supabase/migrations/…_content.sql` | the content tables and their starting rows (made by `tools/build-content-migration.mjs`) |
 | `supabase/templates/sign-in-code.html` | the sign-in email, with the code in it |
 | `js/config.js` | project URL and public key (empty = no cloud) |
 | `js/vendor/supabase-2.120.0.js` | the Supabase client library (MIT licence, copied in) |
 | `js/cloud.js` | every call to the backend |
+| `js/content.js` | loads the content tables, checks them, and keeps a copy on the device |
 | `js/sync.js` | the sync engine |
 | `js/account.js` | sign-in, the sync badge, the account card, share links, the shared-recipe page |
 | `tests/` | the database tests, and a small stand-in for Supabase's `auth` and `storage` |

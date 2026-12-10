@@ -31,7 +31,7 @@ A vintage, scrapbook-style recipe journal. Each recipe opens as a spiral-bound n
 
 ## Cloud sync (optional)
 
-Sign in with an emailed code to keep your journal, photos and progress in your own private account, use it on all your devices (it still works offline), and share a read-only link to any recipe. It's off until the backend is set up: [BACKEND.md](BACKEND.md) explains the design, the security model and the 15-minute setup.
+Sign in with an emailed code to keep your journal, photos and progress in your own private account, use it on all your devices (it still works offline), and share a read-only link to any recipe. The built-in recipes, cover themes, festival dates, swaps and lessons also live in database tables, so they can be changed without touching code. It's off until the backend is set up: [BACKEND.md](BACKEND.md) explains the design, the security model and the 15-minute setup.
 
 ## How it works
 
