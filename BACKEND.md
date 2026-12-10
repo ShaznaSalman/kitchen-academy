@@ -47,6 +47,14 @@ The backend is [Supabase](https://supabase.com): a Postgres database, login and 
 | `library_recipes` | the built-in recipes everyone starts with | recipe |
 | `swaps` | ingredient swaps on the Kitchen tools page | swap |
 | `lessons` | Cooking school lessons and their quizzes | lesson |
+| `badges` | the stamps in My kitchen, and the rule that earns each one | stamp |
+| `cuisines` | cuisine names and their stamp icons | cuisine |
+| `units` | the Kitchen tools converter's units | unit |
+| `ingredient_densities` | grams in a cup of an ingredient, for cups ↔ grams | ingredient |
+| `pantry_staples` | things the shopping list leaves out (salt, water…) | ingredient |
+| `sticker_groups` | the groups in the sticker tray and what's in them | group |
+| `style_options` | the look choices: papers, tables, corners, washi, drawing styles, colours, fonts, inks, pens, collection icons, category colours, tab names | choice |
+| `app_settings` | single settings: the drawings shown when choosing a style, the washi used in turn on recipe cards, the stickers each kind of recipe page starts with | setting |
 
 A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's how your other devices learn that it was deleted.
 
@@ -87,8 +95,17 @@ Open **Supabase → Table Editor**, pick a table, and edit cells like a spreadsh
 | hide a theme, recipe, swap or lesson | untick `active` |
 | add a recipe | `library_recipes` → **Insert row**. Give it a new `id` (letters, numbers, `-` and `_` only) and fill in the rest. `ingredients` and `steps` follow the example in each column's description |
 | add a swap | `swaps` → **Insert row** with `missing`, `swap` and an `icon` emoji |
+| rename or change a stamp | `badges` → edit `icon`, `title`, `description`, or what earns it: `rule` and `amount` (e.g. `cooked` + `10`). `match_field` + `match_value` count only one category or cuisine, e.g. `cuisine` + `Italian` |
+| rename a tab | `style_options` → the row with `kind` = `tab` → edit `label` |
+| add a colour theme | `style_options` → **Insert row**: `kind` = `accent`, an `id` like `sunset`, `value` = the main colour (`#e8743b`), `value2` = a pale one (`#fbe2d4`) |
+| add a font | `style_options` → `kind` = `title_font` or `hand_font`, `id` = any Google Fonts name, e.g. `Lobster Two`. The app loads it by itself |
+| add an ink, pen colour or two-tone pair | `style_options` → `kind` = `ink` / `pen` with `id` = `#colour`, or `duo` with `id` = `#colour:#colour` |
+| add stickers to a tray group | `sticker_groups` → edit `items`, e.g. add `gift` to `{holly,mistletoe,…}` |
+| add a converter unit | `units` → `factor` is millilitres in one (`volume`) or grams in one (`mass`); `cup_of` is a cup of one ingredient by weight |
 
 Things to know:
+- **Look choices drawn by the app's own styles** (papers, tables, corners, washi, drawing styles and tabs) can be renamed, reordered with `sort`, or hidden, but new ones need code. Colours, fonts, inks, pens, collection icons and category colours can be added freely.
+- **Keep a stamp's `title` the same** once people have earned it: each journal remembers its stamps by title.
 - **Keep a recipe's `id` the same** once people use it. Favourites, edits and cooking history all point to it. To retire a recipe, untick `active` rather than deleting it.
 - **Moving festivals:** Ramadan, Eid, Eid al-Adha, Deepavali, Poson and Lunar New Year are filled in up to **2030**, and Easter and Mother's Day up to **2035**. Add later years as rows.
 - **Bad values:** the database refuses clearly wrong ones, like a bad id, an unknown difficulty or an end date before the start date. The app quietly replaces anything else that doesn't make sense, such as an unknown drawing name, instead of breaking.
@@ -123,8 +140,9 @@ Things to know:
 1. Open **SQL Editor → New query**.
 2. Paste in all of `supabase/migrations/20261210000000_journal_sync.sql` and click **Run**. It creates the tables, security rules, functions and the private `photos` bucket.
 3. Click **New query** again, then paste and run `supabase/migrations/20261211000000_content.sql`. It creates the five content tables and fills them with the app's current recipes, themes, festival dates, swaps and lessons. If Supabase warns about a table called `cubes`, click **Run without RLS**: it misread the words "cut into cubes" in a swap, and every real table already turns RLS on.
-4. Paste and run `supabase/migrations/20261212000000_grants.sql` too. Newer Supabase projects don't let the app reach a new table until it is granted; without this, sign-in sync and the content tables answer "permission denied".
-5. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps` and `lessons`, each with RLS enabled.
+4. Paste and run `supabase/migrations/20261213000000_more_content.sql`, which adds the rest of the content tables (stamps, units, look choices…). It already includes its own access grants.
+5. Paste and run `supabase/migrations/20261212000000_grants.sql` too. Newer Supabase projects don't let the app reach a new table until it is granted; without this, sign-in sync and the content tables answer "permission denied".
+6. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps`, `lessons`, `badges`, `cuisines`, `units`, `ingredient_densities`, `pantry_staples`, `sticker_groups`, `style_options` and `app_settings`, each with RLS enabled.
 
 *(If you prefer the command line: `npx supabase init`, then `npx supabase link --project-ref <your-ref>`, then `npx supabase db push`.)*
 
@@ -154,6 +172,14 @@ Commit and push. When GitHub Pages updates, a **☁ Sign in** badge appears in t
 1. Sign in on your laptop. The badge should say **☁ Synced**.
 2. Open the site on your phone and sign in with the same email. Your recipes and photos should arrive.
 3. Change something on one device, and refresh the other.
+
+### 6. Hosting on Netlify instead (optional)
+The app works on Netlify too, and `netlify.toml` gives it stronger security headers there, including one that stops other sites from showing your journal inside a frame (GitHub Pages can't do that).
+1. On [netlify.com](https://netlify.com), choose **Add new site → Import an existing project → GitHub**, and pick `kitchen-academy`.
+2. Leave the build command empty and the publish directory as `.` (the settings file already says this). Click **Deploy**.
+3. Copy your Netlify address (for example `https://kitchen-academy.netlify.app/`). In Supabase, go to **Authentication → URL Configuration** and add it under **Redirect URLs**. If Netlify becomes your main address, make it the **Site URL** too, and change `siteUrl` in `js/config.js`.
+
+Sign-in links send you back to whichever address you asked from, so GitHub Pages and Netlify can both work at once, as long as both are in Redirect URLs. Each address keeps its own copy of the journal on the device until you sign in.
 
 ## Good to know
 - **Free plan limits:** about 500 MB of database and 1 GB of photo storage. A journal uses very little database space, and photos are shrunk to at most 1500 px before saving.
@@ -186,6 +212,7 @@ npm test        # runs the real migration in an in-memory Postgres (PGlite) and 
 | `supabase/migrations/…_content.sql` | the content tables and their starting rows (made by `tools/build-content-migration.mjs`) |
 | `supabase/templates/sign-in-code.html` | the sign-in email, with the code in it |
 | `js/config.js` | project URL and public key (empty = no cloud) |
+| `netlify.toml` | Netlify settings: no build step, security headers |
 | `js/vendor/supabase-2.120.0.js` | the Supabase client library (MIT licence, copied in) |
 | `js/cloud.js` | every call to the backend |
 | `js/content.js` | loads the content tables, checks them, and keeps a copy on the device |
