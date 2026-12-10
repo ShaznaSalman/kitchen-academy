@@ -23,5 +23,6 @@ grant usage on schema public, auth, storage to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 grant select, insert, update, delete on storage.objects to authenticated;
 -- Supabase's default grants on new tables and functions in public
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+-- newer Supabase projects do NOT grant table access by default; migrations grant it explicitly
+alter default privileges in schema public grant all on tables to service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;

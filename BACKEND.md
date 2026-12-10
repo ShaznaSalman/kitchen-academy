@@ -122,8 +122,9 @@ Things to know:
 ### 2. Create the database
 1. Open **SQL Editor → New query**.
 2. Paste in all of `supabase/migrations/20261210000000_journal_sync.sql` and click **Run**. It creates the tables, security rules, functions and the private `photos` bucket.
-3. Click **New query** again, then paste and run `supabase/migrations/20261211000000_content.sql`. It creates the five content tables and fills them with the app's current recipes, themes, festival dates, swaps and lessons.
-4. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps` and `lessons`, each with RLS enabled.
+3. Click **New query** again, then paste and run `supabase/migrations/20261211000000_content.sql`. It creates the five content tables and fills them with the app's current recipes, themes, festival dates, swaps and lessons. If Supabase warns about a table called `cubes`, click **Run without RLS**: it misread the words "cut into cubes" in a swap, and every real table already turns RLS on.
+4. Paste and run `supabase/migrations/20261212000000_grants.sql` too. Newer Supabase projects don't let the app reach a new table until it is granted; without this, sign-in sync and the content tables answer "permission denied".
+5. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps` and `lessons`, each with RLS enabled.
 
 *(If you prefer the command line: `npx supabase init`, then `npx supabase link --project-ref <your-ref>`, then `npx supabase db push`.)*
 
