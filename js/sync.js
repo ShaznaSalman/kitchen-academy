@@ -171,7 +171,7 @@ const Sync=(()=>{
     addEventListener('online',()=>run());addEventListener('offline',()=>set(Cloud.user?'offline':'off'));
     let lastFocus=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastFocus>20000){lastFocus=Date.now();run()}});
     setInterval(()=>{if(document.visibilityState==='visible'&&Cloud.user&&!running)run()},90000);
-    Cloud.init().then(u=>{if(u)run()}).catch(e=>{console.warn('cloud:',e);set('error',e.message)})}
+    Cloud.init().then(u=>{if(u)run()}).catch(e=>{console.warn('cloud:',e);set('error',e.message);if(/sign-in link/.test(e.message)&&typeof toast==='function')setTimeout(()=>toast(e.message,'⚠️'),600)})}
 
   async function signOut(clearDevice){await Cloud.signOut();M={prev:M.user};keep();set('off');
     if(clearDevice){try{for(const k of await IDB.keys())await IDB.del(k)}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem(PRE);localStorage.removeItem(MK);location.hash='#/';location.reload()}}

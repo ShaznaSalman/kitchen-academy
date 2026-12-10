@@ -25,8 +25,12 @@ const Cloud=(()=>{
     c.auth.onAuthStateChange((ev,session)=>{const u=session?.user||null,changed=(u&&u.id)!==(user&&user.id);user=u;
       /* run listeners outside the auth callback, as Supabase recommends */
       if(changed)setTimeout(()=>subs.forEach(f=>f(user,ev)),0)});
-    const{data}=await c.auth.getSession();user=data.session?.user||null;
-    if(/[?&](code|error|error_description)=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+    const back=new URLSearchParams(location.search),fromLink=back.has('code')||back.has('error')||back.has('error_description');
+    const{data,error}=await c.auth.getSession();user=data.session?.user||null;
+    if(fromLink)history.replaceState(null,'',location.pathname+location.hash);
+    /* a sign-in link that didn't work: say so instead of quietly showing the page signed out */
+    if(fromLink&&!user){const why=back.get('error_description')||error?.message||'';
+      throw Error('That sign-in link didn’t work'+(why?` (${why.replace(/\+/g,' ').slice(0,120)})`:'')+'. Links only work in the browser you asked from and only once — sign in again and type the 6-digit code from the email instead.')}
     return user}
 
   return{
