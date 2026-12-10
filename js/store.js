@@ -13,19 +13,6 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('
   if(typeof Sync!=='undefined')Sync.touch()}/* tell cloud sync something changed */
 
 /* ---------- looks ---------- */
-const PAPERS={cream:'Cream',ruled:'Lined',grid:'Graph',dotted:'Dotted',kraft:'Kraft',blush:'Blush',sage:'Sage',aged:'Old & loved',lemon:'Lemon',sky:'Sky',lilac:'Lilac',mint:'Mint',index:'Index card',checked:'Gingham',linen:'Linen',music:'Music sheet',wash:'Watercolour wash'};
-const ACCENTS={sage:['#8fa37c','#dfe6d3'],rose:['#d08b8e','#f5dfdf'],butter:['#d1a23c','#f7ebc4'],sky:['#7f9fb8','#dde8f0'],lavender:['#9d8bb8','#e8e1f1'],terracotta:['#c7714f','#f4dccf'],ink:['#5b4636','#eadfce'],mint:['#6fae9a','#d8eee6'],coral:['#e07a66','#fbe0d8'],plum:['#8e5a7e','#efdbe8'],navy:['#4f6788','#dce3ee'],peach:['#e99a6b','#fbe3d2'],olive:['#8a8f4a','#e9ead2'],berry:['#b5476b','#f6d9e3'],teal:['#3f8f8f','#d6ecec']};
-const TAPES={gingham:'Gingham',dots:'Polka dot',stripes:'Stripes',floral:'Floral',kraft:'Kraft',plain:'Plain',hearts:'Hearts',stars:'Starry night',checker:'Checkerboard',grid:'Grid',rainbow:'Rainbow',leaves:'Leaves',cherries:'Cherries',lemons:'Lemons',lace:'Lace',denim:'Denim',confetti:'Confetti',mintstripe:'Mint stripe'};
-const CORNERS={gingham:'Gingham',lace:'Polka',stripes:'Candy stripe',floral:'Floral',hearts:'Hearts',photo:'Photo corners',ribbon:'Ribbon bookmark',doily:'Lace doily',washi:'Washi tape',none:'None'};
-const TITLE_FONTS=['Dancing Script','Parisienne','Amatic SC','Playfair Display','Caveat Brush','Pacifico','Sacramento','Fredoka','Lobster'];
-const HAND_FONTS=['Caveat','Patrick Hand','Kalam','Indie Flower','Shadows Into Light','Gochi Hand','Reenie Beanie','Nanum Pen Script'];
-const TABLES={linen:'Linen',wood:'Wooden table',marble:'Marble',gingham:'Gingham cloth',blush:'Rose linen',cork:'Cork board',tiles:'Kitchen tiles',picnic:'Picnic cloth',mintwood:'Painted wood'};
-const CAT_LOOK={Breakfast:'sage',Mains:'terracotta',Baking:'rose',Snacks:'sage',Desserts:'rose',Drinks:'sky'};
-const DEF_DECO={
-  Breakfast:[{k:'whisk',p:'R',x:78,y:1,s:1.1,r:-12},{k:'flour',p:'L',x:70,y:55,s:1.25,r:-6},{k:'milk',p:'L',x:85,y:52,s:1.05,r:6},{k:'eggs',p:'L',x:74,y:71,s:1,r:0},{k:'flowers',p:'L',x:2,y:88,s:.9,r:-8},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
-  Baking:[{k:'rollingpin',p:'R',x:76,y:1,s:1.1,r:0},{k:'flour',p:'L',x:72,y:55,s:1.25,r:-6},{k:'eggs',p:'L',x:78,y:72,s:1,r:0},{k:'wheat',p:'L',x:2,y:87,s:.9,r:-10},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
-  Mains:[{k:'spoon',p:'R',x:80,y:1,s:1.1,r:0},{k:'tomato',p:'L',x:74,y:56,s:.9,r:0},{k:'garlic',p:'L',x:86,y:66,s:.75,r:10},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
-  Snacks:[{k:'lemon',p:'L',x:74,y:57,s:1.1,r:0},{k:'chili',p:'R',x:82,y:2,s:.8,r:0},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}]};
 function lookOf(r){const L=S.look[r.id]||{};const acc=CAT_LOOK[r.cat]||S.settings.accent;
   return{style:{paper:S.settings.paper,accent:acc,tape:'gingham',corner:'gingham',font:S.settings.script,...(r.style||{}),...(L.style||{})},deco:L.deco||(r.mine?[]:(DEF_DECO[r.cat]||DEF_DECO.Snacks)).map(d=>({...d}))}}
 function setLook(id,patch){S.look[id]={...(S.look[id]||{}),...patch};save()}

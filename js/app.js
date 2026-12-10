@@ -1,8 +1,6 @@
 /* =========================================================
    Kitchen Academy — recipe journal
    ========================================================= */
-const TABS=[['','Recipes'],['plan','Meal planner'],['learn','Cooking school'],['tools','Kitchen tools'],['list','Shopping list'],['me','My kitchen']];
-const TAPE_CYCLE=['gingham','floral','dots','stripes','kraft','hearts','checker','confetti','lace','mintstripe'];
 
 /* ---------- little helpers ---------- */
 function toast(msg,icon='♡'){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${icon}</span>${esc(msg)}`;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2400);setTimeout(()=>t.remove(),2900)}
@@ -22,7 +20,8 @@ function applySettings(){const s=S.settings,b=document.body;b.className=b.classN
   b.classList.toggle('notips',!s.tips);$('#brandT').textContent=s.title;$('#brandS').textContent=s.sub}
 function renderHeader(){$('#hCooked').textContent=Object.keys(S.cooked).length;$('#hLessons').textContent=Object.keys(S.lessons).length;$('#hXp').textContent=S.pts;
   const n=S.list.filter(i=>!i.got).length;$('#listN').textContent=n||'';$('#listN').hidden=!n}
-$('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="tab tab${i}">${n}${v==='list'?' <b id="listN" class="tabn" hidden></b>':''}</a>`).join('');
+function drawTabs(){$('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="tab tab${i}">${n}${v==='list'?' <b id="listN" class="tabn" hidden></b>':''}</a>`).join('');$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===(location.hash.replace(/^#\/?/,'').split('/')[0])))}
+drawTabs();
 
 /* ---------- router ---------- */
 let leaving=[];const onLeave=f=>leaving.push(f);
@@ -37,7 +36,7 @@ addEventListener('hashchange',route);
    HOME — the journal cover and a table full of polaroids
    ========================================================= */
 let fCat='All',favOnly=false,query='',fDiff='',fCui='';
-const CUI_IC={Indian:'🪔','Sri Lankan':'🥥','Middle Eastern':'🧆','Fast food':'🍔',Japanese:'🍣',Korean:'🍚',Thai:'🍜',Spanish:'🥘',Greek:'🫒',Belgian:'🧇','Café':'🥑',Italian:'🍝',Chinese:'🥢',French:'🥐',Mexican:'🌮',American:'🥞','Home baking':'🍞'};const LVL_DOTS={Easy:'●○○',Medium:'●●○',Hard:'●●●'};
+const LVL_DOTS={Easy:'●○○',Medium:'●●○',Hard:'●●●'};
 function home(el){
   const cats=['All',...new Set(allRecipes().map(r=>r.cat).filter(Boolean))];if(!cats.includes(fCat))fCat='All';
   const cuis=[...new Set(allRecipes().map(r=>r.cuisine).filter(Boolean))];if(fCui&&!cuis.includes(fCui))fCui='';
@@ -206,7 +205,6 @@ function markCooked(r){S.cooked[r.id]=(S.cooked[r.id]||0)+1;S.pts+=20;(S.diary[r
 
 /* ---------- stickers & decorate mode ---------- */
 const isEmo=k=>k.startsWith('emo:'),isTxt=k=>k.startsWith('txt:'),isPen=k=>!!ART[k]?.stamp||isTxt(k);
-const PENS=['','#5b4636','#c8434b','#e0868f','#e3a33f','#6f9a5a','#55649a','#9b86c4','#fffaf0'];
 function stickerSVG(k,mode){if(k.startsWith('img_')||k.startsWith('http'))return`<img data-ref="${esc(k)}" alt="" draggable="false">`;
   if(isEmo(k))return`<svg class="art emo" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="57" font-size="78" text-anchor="middle" dominant-baseline="middle">${esc(k.slice(4))}</text></svg>`;
   if(isTxt(k)){const t=k.slice(4),w=Math.max(70,[...t].length*19+28);return`<svg class="art wtxt" viewBox="0 0 ${w} 62" aria-hidden="true"><text x="${w/2}" y="42" font-size="36" text-anchor="middle" fill="currentColor" textLength="${w-24}" lengthAdjust="spacingAndGlyphs">${esc(t)}</text></svg>`}
@@ -263,9 +261,9 @@ function drawPane(pane=$('#stkPane'),add=addSticker){if(!pane)return;const g=STI
   const btn=k=>`<button type="button" data-k="${k}" title="${esc(ART[k].n)}" class="${ART[k].stamp?'stamp':''}">${art(k,'',pane.dataset.art)}</button>`;
   const inp=(id,ph,lbl)=>`<div class="stkadd"><input id="${id}" placeholder="${ph}" maxlength="${id==='emoIn'?12:40}"><button type="button" class="btn sm" data-add="${id}">${lbl}</button></div>`;
   pane.innerHTML=g[0]==='emoji'?inp('emoIn','type or paste any emoji…','+ Add')+`<div class="stkgrid emos">${EMOJI.map(e=>`<button type="button" data-k="emo:${e}" title="${e}">${e}</button>`).join('')}</div>`
-    :g[0]==='words'?inp('txtIn','write your own words… e.g. Nana’s secret!','+ Add words')+`<div class="stkgrid wide">${g[2].map(btn).join('')}</div>`
+    :g[0]==='words'?inp('txtIn','write your own words… e.g. Nana’s secret!','+ Add words')+`<div class="stkgrid wide">${g[2].filter(k=>ART[k]).map(btn).join('')}</div>`
     :g[0]==='mine'?`<div class="stkgrid">${S.stickers.map(k=>`<button type="button" data-k="${k}" class="mine-stk"><img data-ref="${k}" alt="" draggable="false"></button>`).join('')}<label class="upstk" title="Upload your own sticker (PNG with a transparent background works best)">⬆<small>upload a picture</small><input type="file" accept="image/*" hidden id="stkUp"></label></div><p class="hint">Tip: cut-out PNGs (transparent background) look like real stickers. Turn on the white edge with ◌.</p>`
-    :`<div class="stkgrid">${g[2].map(btn).join('')}</div>`;
+    :`<div class="stkgrid">${(g[0]==='food'&&!g[2].length?FOOD_ART:g[2]).filter(k=>ART[k]).map(btn).join('')}</div>`;
   hydrate(pane);
   $$('[data-add]',pane).forEach(b=>{const i=$('#'+b.dataset.add),go=()=>{const v=i.value.trim();if(!v)return i.focus();add((b.dataset.add==='emoIn'?'emo:':'txt:')+v);i.value=''};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});
   $('#stkUp',pane)&&($('#stkUp',pane).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const id=await saveImage(f,{max:600,alpha:true});S.stickers.push(id);save();drawPane(pane,add);add(id)}catch(err){toast('That file isn’t a picture I can read','⚠️')}})}
@@ -571,8 +569,8 @@ function tools(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Kitche
     <section class="swapsec wide"><h2 class="script">🔄 Ingredient swaps</h2>
       <input class="lined" id="subQ" placeholder="missing something? e.g. buttermilk" aria-label="Search swaps"><div class="swapgrid" id="subs"></div></section></div>`;
   $('#cFrom').innerHTML=$('#cTo').innerHTML=Object.entries(UNITS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#cFrom').value='cup';$('#cTo').value='ml';
-  const dens=['cflour','csugar','cbutter'],conv=()=>{const v=parseFloat($('#cVal').value)||0,fk=$('#cFrom').value,tk=$('#cTo').value,f=UNITS[fk],t=UNITS[tk];
-    if(f[2]!==t[2]&&!dens.includes(fk)&&!dens.includes(tk)){$('#cRes').textContent='—';$('#cNote').textContent='Volume ↔ weight depends on the ingredient. Try “Cups of flour/sugar/butter”.';return}
+  const dens=Object.keys(UNITS).filter(k=>UNITS[k][3]),conv=()=>{const v=parseFloat($('#cVal').value)||0,fk=$('#cFrom').value,tk=$('#cTo').value,f=UNITS[fk],t=UNITS[tk];
+    if(f[2]!==t[2]&&!dens.includes(fk)&&!dens.includes(tk)){$('#cRes').textContent='—';$('#cNote').textContent='Volume ↔ weight depends on the ingredient. Try one of the “cups of …” units.';return}
     const x=v*f[1]/t[1];$('#cRes').textContent=`${+x.toFixed(x<10?2:0)} ${t[0].replace(/\s*\(.*\)/,'').toLowerCase()}`;$('#cNote').textContent=f[2]!==t[2]?'Using typical densities for that ingredient.':''};
   ['cVal','cFrom','cTo'].forEach(i=>$('#'+i).oninput=conv);conv();
   const tc=()=>{const v=parseFloat($('#tVal').value)||0;$('#tRes').textContent=$('#tUnit').value==='C'?Math.round(v*9/5+32)+' °F':Math.round((v-32)*5/9)+' °C'};$('#tVal').oninput=$('#tUnit').onchange=tc;tc();
@@ -605,35 +603,33 @@ function ask(msg,{ok='Yes',no='Cancel',danger=false,ic='✿'}={}){return new Pro
   const k=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}else if(e.key==='Tab'){const bs=$$('button',w),i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?bs.length-1:1))%bs.length].focus()}};
   addEventListener('keydown',k,true);w.onclick=e=>{const b=e.target.closest('[data-a]');if(b)done(b.dataset.a==='1');else if(e.target===w)done(false)};
   setTimeout(()=>$('[data-a="1"]',w).focus(),40)})}
-const BADGES=[
- {ic:'🍳',t:'First Dish',d:'Cook any recipe',ok:()=>Object.keys(S.cooked).length>=1},
- {ic:'👩‍🍳',t:'Home Chef',d:'Cook 5 different recipes',ok:()=>Object.keys(S.cooked).length>=5},
- {ic:'🏆',t:'Master Chef',d:'Cook every original recipe',ok:()=>RECIPES.every(r=>S.cooked[r.id])},
- {ic:'🥐',t:'Baker',d:'Cook all the baking recipes',ok:()=>RECIPES.filter(r=>r.cat==='Baking').every(r=>S.cooked[r.id])},
- {ic:'✎',t:'Recipe Writer',d:'Add your own recipe',ok:()=>S.mine.length>=1},
- {ic:'✿',t:'Scrapbooker',d:'Decorate a recipe page',ok:()=>!!S.decorated},
- {ic:'📚',t:'Student',d:'Pass your first lesson',ok:()=>Object.keys(S.lessons).length>=1},
- {ic:'🎓',t:'Graduate',d:'Pass every lesson',ok:()=>Object.keys(S.lessons).length>=LESSONS.length},
- {ic:'♥',t:'Collector',d:'Love 3 recipes',ok:()=>S.fav.length>=3},
- {ic:'★',t:'Century',d:'Earn 100 points',ok:()=>S.pts>=100},
- {ic:'🌍',t:'Globetrotter',d:'Cook dishes from 5 cuisines',ok:()=>new Set(allRecipes().filter(r=>S.cooked[r.id]&&r.cuisine).map(r=>r.cuisine)).size>=5},
- {ic:'🍰',t:'Sweet Tooth',d:'Cook 3 desserts',ok:()=>allRecipes().filter(r=>S.cooked[r.id]&&r.cat==='Desserts').length>=3},
- {ic:'🥥',t:'Island Cook',d:'Cook 3 Sri Lankan dishes',ok:()=>allRecipes().filter(r=>S.cooked[r.id]&&r.cuisine==='Sri Lankan').length>=3},
- {ic:'📷',t:'Photographer',d:'Add a photo of your cooking',ok:()=>allRecipes().some(r=>(r.photos||[]).length)},
- {ic:'🎨',t:'Stylist',d:'Try a new drawing style',ok:()=>(S.settings.artStyle||'painted')!=='painted'}];
-function checkBadges(){BADGES.forEach(b=>{if(b.ok()&&!S.badges.includes(b.t)){S.badges.push(b.t);save();setTimeout(()=>toast(`New stamp: ${b.t}!`,'🏅'),900)}})}
-const PREV_ART=['biryani','hoppers','hummus','burger','pancakes','rosemary','shiitake','chilipowder'];
+/* does this journal have the stamp? (the rules a stamp can use are listed in BACKEND.md) */
+function badgeOk(b){const m=r=>!b.f||(b.f==='category'?r.cat:r.cuisine)===b.v,made=()=>allRecipes().filter(r=>S.cooked[r.id]);
+  switch(b.rule){
+    case'cooked':return(b.f?made().filter(m).length:Object.keys(S.cooked).length)>=b.n;
+    case'cooked_all':{const L=RECIPES.filter(m);return L.length>0&&L.every(r=>S.cooked[r.id])}
+    case'own_recipes':return S.mine.length>=b.n;
+    case'decorated':return!!S.decorated;
+    case'lessons':return Object.keys(S.lessons).length>=b.n;
+    case'lessons_all':return LESSONS.length>0&&LESSONS.every(l=>S.lessons[l.id]);
+    case'loved':return S.fav.length>=b.n;
+    case'points':return S.pts>=b.n;
+    case'cuisines':return new Set(made().filter(r=>r.cuisine).map(r=>r.cuisine)).size>=b.n;
+    case'photo':return allRecipes().some(r=>(r.photos||[]).length);
+    case'style':return(S.settings.artStyle||'painted')!=='painted'}
+  return false}
+function checkBadges(){BADGES.forEach(b=>{if(badgeOk(b)&&!S.badges.includes(b.t)){S.badges.push(b.t);save();setTimeout(()=>toast(`New stamp: ${b.t}!`,'🏅'),900)}})}
 function artPreview(){return PREV_ART.filter(k=>ART[k]).map((k,i)=>`<figure style="--d:${i*45}ms">${art(k)}<figcaption>${esc(ART[k].n||k)}</figcaption></figure>`).join('')}
 function me(el,sec){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.id)),hidden=RECIPES.filter(r=>S.hidden.includes(r.id));
   el.innerHTML=`<div class="pagehead"><h1 class="script">My kitchen</h1><p class="hand sub">your progress, stamps and how your journal looks</p></div>
   <div class="mekit">
     <article class="note paper-cream statsnote"><span class="tape t-gingham" style="--tr:-3deg"></span><h2>This journal</h2><div class="kpis">
-      <div><b>${allRecipes().length}</b><small>recipes</small></div><div><b>${S.mine.length}</b><small>written by you</small></div><div><b>${Object.keys(S.cooked).length}</b><small>dishes made</small></div><div><b>${S.pts}</b><small>points</small></div></div>${(()=>{const got=BADGES.filter(b=>b.ok()),next=BADGES.find(b=>!b.ok()),pc=Math.round(got.length/BADGES.length*100);
+      <div><b>${allRecipes().length}</b><small>recipes</small></div><div><b>${S.mine.length}</b><small>written by you</small></div><div><b>${Object.keys(S.cooked).length}</b><small>dishes made</small></div><div><b>${S.pts}</b><small>points</small></div></div>${(()=>{const got=BADGES.filter(b=>badgeOk(b)),next=BADGES.find(b=>!badgeOk(b)),pc=Math.round(got.length/BADGES.length*100);
       return`<div class="stampprog"><p class="hand">stamps collected <b>${got.length}</b> of ${BADGES.length}</p><div class="pbar"><i style="width:${pc}%"></i></div></div>
-      ${next?`<div class="nextstamp"><span class="ns-ic">${next.ic}</span><div><small>next stamp to earn</small><b>${next.t}</b><p>${next.d}</p></div></div>`:'<p class="hand nextstamp done">Every stamp collected — what a chef! ✿</p>'}`})()}
+      ${next?`<div class="nextstamp"><span class="ns-ic">${esc(next.ic)}</span><div><small>next stamp to earn</small><b>${esc(next.t)}</b><p>${esc(next.d)}</p></div></div>`:'<p class="hand nextstamp done">Every stamp collected — what a chef! ✿</p>'}`})()}
       ${(()=>{const pool=allRecipes().filter(r=>!S.cooked[r.id]);if(!pool.length)return'';const r=pool[(new Date().getDate()*7)%pool.length],c=coverOf(r);
         return`<a class="trynext" href="#/r/${encodeURIComponent(r.id)}"><span class="tn-pic">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}</span><span><small>try this next</small><b>${esc(r.name)}</b><em>${[r.cuisine,r.time?fmtTime(r.time):''].filter(Boolean).join(' · ')} — cook it →</em></span></a>`})()}</article>
-    <article class="note paper-cream stampsnote"><span class="tape t-floral" style="--tr:3deg"></span><h2>Stamps <small class="hand">${BADGES.filter(b=>b.ok()).length} / ${BADGES.length}</small></h2><div class="stamps">${BADGES.map(b=>`<div class="bstamp${b.ok()?' got':''}" title="${b.d}"><span>${b.ic}</span><b>${b.t}</b><small>${b.d}</small></div>`).join('')}</div></article>
+    <article class="note paper-cream stampsnote"><span class="tape t-floral" style="--tr:3deg"></span><h2>Stamps <small class="hand">${BADGES.filter(b=>badgeOk(b)).length} / ${BADGES.length}</small></h2><div class="stamps">${BADGES.map(b=>`<div class="bstamp${badgeOk(b)?' got':''}" title="${esc(b.d)}"><span>${esc(b.ic)}</span><b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`).join('')}</div></article>
     <article class="note paper-cream wide"><span class="tape t-dots" style="--tr:-2deg"></span><h2>♥ Loved recipes</h2>${favs.length?`<div class="board mini">${favs.map(r=>polaroid(r,0,true)).join('')}</div>`:'<p class="hint">Tap ♡ on any recipe to keep it here.</p>'}</article>
     <article class="note paper-cream wide" id="custom"><span class="tape t-stripes" style="--tr:2deg"></span><h2>✿ Make it yours</h2>
       <div class="setgrid">
@@ -756,7 +752,6 @@ function seasonEditor(id,done){const isNew=id==='new',own=isNew||myThemes().some
    COLLECTIONS — your own named groups of recipes
    ========================================================= */
 let fCol='';
-const COL_IC=['🔖','🍲','🥗','🍰','☕','🌶️','🥘','🍜','🧁','🌿','🎉','⏱'];
 function colTabsHTML(){return`<button class="coltab${!fCol?' on':''}" data-col="">all recipes</button>`+
   S.cols.map((c,i)=>`<button class="coltab ct${i%6}${fCol===c.id?' on':''}" data-col="${c.id}">${esc(c.ic||'🔖')} ${esc(c.name)} <small>${c.ids.filter(id=>getR(id)).length}</small></button>`).join('')+
   `<button class="coltab add" id="colNew">＋ new collection</button>${fCol?'<button class="coltab edit" id="colEdit" title="Rename or delete this collection">✎ edit</button>':''}`}
@@ -833,7 +828,6 @@ function planToList(){const m=new Map();
 /* =========================================================
    WHAT CAN I COOK? — tick what's in the fridge
    ========================================================= */
-const STAPLES=['salt','pepper','black pepper','water','oil','ice'];
 const sing=w=>w.split(' ').map(x=>x.length>3?x.replace(/ies$/,'y').replace(/oes$/,'o').replace(/([^s])s$/,'$1'):x).join(' ');
 function coreName(n){return sing(String(n).toLowerCase().replace(/\(.*?\)/g,' ').split(/,|;| or | for | to serve| to taste/)[0]
   .replace(/\b(fresh(ly)?|large|small|medium|big|ripe|chopped|sliced|thinly|finely|roughly|diced|grated|cooked|shredded|minced|crushed|ground|whole|unsalted|salted|softened|melted|warm|cold|hot|boiling|dried|extra|virgin|soft|optional|of|a|an|the|some|few|thick|thin|julienned|peeled|halved|beaten|frozen|canned|tinned|toasted|leftover|day-old|good|quality|heaped|level|generous|pinch|handful)\b/g,' ')
@@ -968,7 +962,6 @@ function sayStep(){try{const s=(cookR.steps||[])[cstep];if(!s||!window.speechSyn
    MEASUREMENTS & PAN SIZE
    ========================================================= */
 const r5=x=>x>=20?Math.round(x/5)*5:Math.round(x*10)/10,q4=x=>Math.max(.125,Math.round(x*4)/4);
-const DENS=[['icing sugar',120],['flour',125],['sugar',200],['butter',227],['rice',185],['oats',90],['cocoa',85],['ghee',220]];
 function convQ(q,u,name){const sys=S.settings.units||'';if(q==null||!sys||!u)return[q,u];const n=(name||'').toLowerCase(),d=DENS.find(x=>n.includes(x[0]));
   if(sys==='metric'){if(u==='cup')return d?[r5(q*d[1]),'g']:[r5(q*240),'ml'];if(u==='oz')return[r5(q*28.35),'g'];if(u==='lb')return q*453.6>=1000?[+(q*.4536).toFixed(2),'kg']:[r5(q*453.6),'g'];if(u==='floz')return[r5(q*29.57),'ml'];return[q,u]}
   if(u==='g'||u==='kg'){const g0=u==='kg'?q*1000:q;if(d)return[q4(g0/d[1]),'cup'];return g0>=454?[Math.round(g0/453.6*4)/4,'lb']:[q4(g0/28.35),'oz']}

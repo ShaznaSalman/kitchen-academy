@@ -627,20 +627,6 @@ const ART={
 };
 const FOOD_ART=Object.keys(ART).filter(k=>ART[k].food);
 const STICKERS=Object.keys(ART).filter(k=>!ART[k].food);
-const STICKER_GROUPS=[
- ['doodle','♡ Doodles',['dheart','dhearts','heart','sparkle','stars','star','swirl','arrow','squiggle','circled','sun','cloud','bow','smiley','ddaisy','tinyflowers','rainbow','moon','bee','butterfly','sakura','ladybug','envelope','musicnote','vine','paisley','rangoli','lotus','lantern','tilestar','chefhat','forkknife','steamy','burst','banner','bubble','checkmark','swoosh','dottrail','crown']],
- ['festive','❄ Festive',['holly','mistletoe','snowflake','snowflakes','goldsparkle','sparkle','gift','gingerbread','redlantern','dumplings','oillamp','kolam','pongalpot','sugarcane','easteregg','lantern','lotus','rangoli','moon','stars','crown']],
- ['herb','🌿 Herbs & flowers',['rosemary','thyme','basil','mint','cilantro','curryleaves','lavender','olive','bay','fern','leaves','wheat','flowers','daisy','tulip']],
- ['spice','🌶 Spices',['masaladabba','cardamom','cloves','turmeric','peppercorns','chilipowder','cumin','saffron','ginger','nutmeg','cinnamon','staranise','chili','garlic','mortar','spicejars']],
- ['veg','🥕 Veg',['tomato','eggplant','onion','bellpepper','carrot','corn','broccoli','peas','potato','cucumber','cabbage','beetroot','okra','pumpkin','avocado','radish','leek']],
- ['mush','🍄 Mushrooms',['mushrooms','toadstool','mushroom','shiitake','enoki','oyster','chanterelle','morel','basket']],
- ['fruit','🍓 Fruit',['strawberry','cherries','blueberries','lemon','lime','orangeslice','apple','pear','peach','mango','banana','pomegranate','coconut','fig','watermelon','honey','grapes','kiwi','pineapple','lemonslice']],
- ['kitchen','🥄 Kitchen',['whisk','spoon','rollingpin','flour','milk','eggs','butter','teapot','mug','jar','mitt','fryingpan','kettle','eggtimer','apron']],
- ['words','✎ Words',['homemade','sogood','yummy','yumyum','xoxo','family','trythis','fresh','letseat','spiceitup','chaitime','sahtein','ayubowan','streetfood','comfort','sweet','sunday','season','enjoy','yum','favourite','love','bonappetit']],
- ['food','🍰 Food drawings',FOOD_ART],
- ['emoji','😊 Emoji',[]],
- ['mine','⬆ Your own',[]]];
-const EMOJI='🍓 🍒 🍋 🍑 🍎 🍐 🥑 🥕 🌽 🍄 🌶️ 🧄 🧅 🍅 🥐 🍞 🥞 🧇 🧁 🍰 🎂 🍪 🍩 🍫 🍯 🥛 ☕ 🍵 🧋 🍝 🍜 🍲 🥗 🍕 🥧 🍳 🧀 🥚 🧈 🌿 🌱 🍃 🌸 🌼 🌷 🌻 💐 ♥️ 💕 💗 💛 💚 🤍 ✨ ⭐ 🌟 🌈 ☀️ 🌙 🎀 🦋 🐝 🐞 🐰 🐻 🐱 🐥 😋 🥰 😍 😊 🤤 👩‍🍳 🧑‍🍳 🍽️ 🥄 🔥 💯 ✅ 📌'.split(' ');
 
 const artCache={};
 /* a darker shade of a colour, for painted outlines */
@@ -648,7 +634,6 @@ function shade(c,k=.62){let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c),r,g,b,a=1;
   if(m){let h=m[1];if(h.length===3)h=[...h].map(x=>x+x).join('');[r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
   else if((m=/rgba?\(([^)]+)\)/.exec(c))){[r,g,b,a=1]=m[1].split(',').map(Number)}else return INK;
   const d=(v,t)=>Math.round(v*k+t*(1-k)*.55);return`rgba(${d(r,91)},${d(g,58)},${d(b,36)},${Math.min(1,a+.25)})`}
-const ART_STYLES=[['painted','Painted'],['watercolour','Watercolour'],['pencil','Coloured pencil'],['bold','Bold doodle'],['line','Line art'],['blueink','Ink doodle'],['gouache','Gouache'],['block','Two-tone print'],['kawaii','Kawaii'],['crayon','Crayon scribble'],['pixel','Pixel art'],['stitch','Cross-stitch'],['beads','Bead art']];
 const artStyle=()=>{const v=typeof S!=='undefined'&&S.settings&&S.settings.artStyle;return ART_STYLES.some(x=>x[0]===v)?v:'painted'};
 function rgbOf(c){let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);if(m){let h=m[1];if(h.length===3)h=[...h].map(x=>x+x).join('');return[...[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),1]}
   if((m=/rgba?\(([^)]+)\)/.exec(c))){const v=m[1].split(',').map(Number);return[v[0],v[1],v[2],v[3]??1]}return null}
@@ -656,11 +641,9 @@ const lumOf=c=>{const v=rgbOf(c);return v?(.3*v[0]+.59*v[1]+.11*v[2])/255:.5};
 /* two-tone print: every colour becomes paper cream, tone A (the bright ink) or tone B (the dark ink).
    The two inks can be chosen: a duo is written 'a:b', e.g. '#e5582d:#2a2421'. */
 const BLUE='#2c3f9c';/* the default cobalt pen of the ink doodle style; the pen colour can be chosen, written 'blueink:#hex' */
-const INKS=[['#2c3f9c','Cobalt'],['#1f2a5a','Navy'],['#2f6b4f','Forest green'],['#8a2b3a','Burgundy'],['#7a4a2a','Sepia'],['#222222','Black ink'],['#1f6f78','Teal'],['#6a3d9a','Violet'],['#c2452d','Tomato red']];
 const hexOf=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v.toLowerCase():null;
 const curInk=()=>hexOf(typeof S!=='undefined'&&S.settings&&S.settings.inkc)||BLUE;
 const DUO_DEF='#e5582d:#2a2421';
-const DUOS=[['#e5582d:#2a2421','Tomato & ink'],['#2f6fb5:#1f2a44','Blue print'],['#2e8b6a:#21332c','Forest'],['#d94f8a:#3b2540','Berry'],['#e0a526:#4a2f1d','Mustard'],['#7a5bc4:#2a2240','Violet'],['#d23b3b:#1f3a5f','Red & navy'],['#3aa6a0:#5b2a1e','Teal & rust']];
 const duoOf=v=>{const m=/^(#[0-9a-f]{6}):(#[0-9a-f]{6})$/i.exec(v||'');return m?m[1].toLowerCase()+':'+m[2].toLowerCase():null};
 const curDuo=()=>duoOf(typeof S!=='undefined'&&S.settings&&S.settings.duo)||DUO_DEF;
 function blockColour(c,duo){const v=rgbOf(c);if(!v)return c;const[r,g,b,a]=v,mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,s=mx===mn?0:(mx-mn)/(1-Math.abs(2*l-1));

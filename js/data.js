@@ -504,7 +504,7 @@ const SUBS=[ // [missing, swap, icon]
 const UNITS={ // to ml (volume) or g (mass)
  ml:['Millilitres (ml)',1,'v'],l:['Litres (l)',1000,'v'],tsp:['Teaspoons',4.93,'v'],tbsp:['Tablespoons',14.79,'v'],cup:['Cups (US)',236.6,'v'],floz:['Fluid oz',29.57,'v'],
  g:['Grams (g)',1,'m'],kg:['Kilograms',1000,'m'],oz:['Ounces (oz)',28.35,'m'],lb:['Pounds (lb)',453.6,'m'],
- cflour:['Cups of flour',125,'m'],csugar:['Cups of sugar',200,'m'],cbutter:['Cups of butter',227,'m']
+ cflour:['Cups of flour',125,'m',1],csugar:['Cups of sugar',200,'m',1],cbutter:['Cups of butter',227,'m',1] /* 1 = a cup of this ingredient, by weight */
 };
 
 /* ================= COVER THEMES ================= */
@@ -557,3 +557,61 @@ const SEASON_DATES=(()=>{const out=[],pad=n=>String(n).padStart(2,'0'),iso=d=>`$
   yearly('avurudu','04-01','04-09',55);yearly('vesak','05-01','05-31',45);yearly('spring','03-01','04-30',30);
   yearly('summer','05-01','08-31',20);yearly('halloween','10-25','10-31',15);yearly('autumn','01-01','12-31',0);
   return out})();
+
+/* ================= LOOKS, LISTS & STAMPS =================
+   Everything below can also come from the cloud tables (see BACKEND.md);
+   this is the copy the app ships with. */
+const BADGES=[ /* stamps: what earns each one is a rule, so they can live in a table too */
+ {id:'first-dish',ic:'🍳',t:'First Dish',d:'Cook any recipe',rule:'cooked',n:1},
+ {id:'home-chef',ic:'👩‍🍳',t:'Home Chef',d:'Cook 5 different recipes',rule:'cooked',n:5},
+ {id:'master-chef',ic:'🏆',t:'Master Chef',d:'Cook every original recipe',rule:'cooked_all'},
+ {id:'baker',ic:'🥐',t:'Baker',d:'Cook all the baking recipes',rule:'cooked_all',f:'category',v:'Baking'},
+ {id:'recipe-writer',ic:'✎',t:'Recipe Writer',d:'Add your own recipe',rule:'own_recipes',n:1},
+ {id:'scrapbooker',ic:'✿',t:'Scrapbooker',d:'Decorate a recipe page',rule:'decorated'},
+ {id:'student',ic:'📚',t:'Student',d:'Pass your first lesson',rule:'lessons',n:1},
+ {id:'graduate',ic:'🎓',t:'Graduate',d:'Pass every lesson',rule:'lessons_all'},
+ {id:'collector',ic:'♥',t:'Collector',d:'Love 3 recipes',rule:'loved',n:3},
+ {id:'century',ic:'★',t:'Century',d:'Earn 100 points',rule:'points',n:100},
+ {id:'globetrotter',ic:'🌍',t:'Globetrotter',d:'Cook dishes from 5 cuisines',rule:'cuisines',n:5},
+ {id:'sweet-tooth',ic:'🍰',t:'Sweet Tooth',d:'Cook 3 desserts',rule:'cooked',n:3,f:'category',v:'Desserts'},
+ {id:'island-cook',ic:'🥥',t:'Island Cook',d:'Cook 3 Sri Lankan dishes',rule:'cooked',n:3,f:'cuisine',v:'Sri Lankan'},
+ {id:'photographer',ic:'📷',t:'Photographer',d:'Add a photo of your cooking',rule:'photo'},
+ {id:'stylist',ic:'🎨',t:'Stylist',d:'Try a new drawing style',rule:'style'}];
+const TABS=[['','Recipes'],['plan','Meal planner'],['learn','Cooking school'],['tools','Kitchen tools'],['list','Shopping list'],['me','My kitchen']];
+const TAPE_CYCLE=['gingham','floral','dots','stripes','kraft','hearts','checker','confetti','lace','mintstripe'];
+const CUI_IC={Indian:'🪔','Sri Lankan':'🥥','Middle Eastern':'🧆','Fast food':'🍔',Japanese:'🍣',Korean:'🍚',Thai:'🍜',Spanish:'🥘',Greek:'🫒',Belgian:'🧇','Café':'🥑',Italian:'🍝',Chinese:'🥢',French:'🥐',Mexican:'🌮',American:'🥞','Home baking':'🍞'};
+const STAPLES=['salt','pepper','black pepper','water','oil','ice'];
+const DENS=[['icing sugar',120],['flour',125],['sugar',200],['butter',227],['rice',185],['oats',90],['cocoa',85],['ghee',220]];
+const PREV_ART=['biryani','hoppers','hummus','burger','pancakes','rosemary','shiitake','chilipowder'];
+const COL_IC=['🔖','🍲','🥗','🍰','☕','🌶️','🥘','🍜','🧁','🌿','🎉','⏱'];
+const PENS=['','#5b4636','#c8434b','#e0868f','#e3a33f','#6f9a5a','#55649a','#9b86c4','#fffaf0'];
+const PAPERS={cream:'Cream',ruled:'Lined',grid:'Graph',dotted:'Dotted',kraft:'Kraft',blush:'Blush',sage:'Sage',aged:'Old & loved',lemon:'Lemon',sky:'Sky',lilac:'Lilac',mint:'Mint',index:'Index card',checked:'Gingham',linen:'Linen',music:'Music sheet',wash:'Watercolour wash'};
+const ACCENTS={sage:['#8fa37c','#dfe6d3'],rose:['#d08b8e','#f5dfdf'],butter:['#d1a23c','#f7ebc4'],sky:['#7f9fb8','#dde8f0'],lavender:['#9d8bb8','#e8e1f1'],terracotta:['#c7714f','#f4dccf'],ink:['#5b4636','#eadfce'],mint:['#6fae9a','#d8eee6'],coral:['#e07a66','#fbe0d8'],plum:['#8e5a7e','#efdbe8'],navy:['#4f6788','#dce3ee'],peach:['#e99a6b','#fbe3d2'],olive:['#8a8f4a','#e9ead2'],berry:['#b5476b','#f6d9e3'],teal:['#3f8f8f','#d6ecec']};
+const TAPES={gingham:'Gingham',dots:'Polka dot',stripes:'Stripes',floral:'Floral',kraft:'Kraft',plain:'Plain',hearts:'Hearts',stars:'Starry night',checker:'Checkerboard',grid:'Grid',rainbow:'Rainbow',leaves:'Leaves',cherries:'Cherries',lemons:'Lemons',lace:'Lace',denim:'Denim',confetti:'Confetti',mintstripe:'Mint stripe'};
+const CORNERS={gingham:'Gingham',lace:'Polka',stripes:'Candy stripe',floral:'Floral',hearts:'Hearts',photo:'Photo corners',ribbon:'Ribbon bookmark',doily:'Lace doily',washi:'Washi tape',none:'None'};
+const TITLE_FONTS=['Dancing Script','Parisienne','Amatic SC','Playfair Display','Caveat Brush','Pacifico','Sacramento','Fredoka','Lobster'];
+const HAND_FONTS=['Caveat','Patrick Hand','Kalam','Indie Flower','Shadows Into Light','Gochi Hand','Reenie Beanie','Nanum Pen Script'];
+const TABLES={linen:'Linen',wood:'Wooden table',marble:'Marble',gingham:'Gingham cloth',blush:'Rose linen',cork:'Cork board',tiles:'Kitchen tiles',picnic:'Picnic cloth',mintwood:'Painted wood'};
+const CAT_LOOK={Breakfast:'sage',Mains:'terracotta',Baking:'rose',Snacks:'sage',Desserts:'rose',Drinks:'sky'};
+const ART_STYLES=[['painted','Painted'],['watercolour','Watercolour'],['pencil','Coloured pencil'],['bold','Bold doodle'],['line','Line art'],['blueink','Ink doodle'],['gouache','Gouache'],['block','Two-tone print'],['kawaii','Kawaii'],['crayon','Crayon scribble'],['pixel','Pixel art'],['stitch','Cross-stitch'],['beads','Bead art']];
+const INKS=[['#2c3f9c','Cobalt'],['#1f2a5a','Navy'],['#2f6b4f','Forest green'],['#8a2b3a','Burgundy'],['#7a4a2a','Sepia'],['#222222','Black ink'],['#1f6f78','Teal'],['#6a3d9a','Violet'],['#c2452d','Tomato red']];
+const DUOS=[['#e5582d:#2a2421','Tomato & ink'],['#2f6fb5:#1f2a44','Blue print'],['#2e8b6a:#21332c','Forest'],['#d94f8a:#3b2540','Berry'],['#e0a526:#4a2f1d','Mustard'],['#7a5bc4:#2a2240','Violet'],['#d23b3b:#1f3a5f','Red & navy'],['#3aa6a0:#5b2a1e','Teal & rust']];
+const STICKER_GROUPS=[
+ ['doodle','♡ Doodles',['dheart','dhearts','heart','sparkle','stars','star','swirl','arrow','squiggle','circled','sun','cloud','bow','smiley','ddaisy','tinyflowers','rainbow','moon','bee','butterfly','sakura','ladybug','envelope','musicnote','vine','paisley','rangoli','lotus','lantern','tilestar','chefhat','forkknife','steamy','burst','banner','bubble','checkmark','swoosh','dottrail','crown']],
+ ['festive','❄ Festive',['holly','mistletoe','snowflake','snowflakes','goldsparkle','sparkle','gift','gingerbread','redlantern','dumplings','oillamp','kolam','pongalpot','sugarcane','easteregg','lantern','lotus','rangoli','moon','stars','crown']],
+ ['herb','🌿 Herbs & flowers',['rosemary','thyme','basil','mint','cilantro','curryleaves','lavender','olive','bay','fern','leaves','wheat','flowers','daisy','tulip']],
+ ['spice','🌶 Spices',['masaladabba','cardamom','cloves','turmeric','peppercorns','chilipowder','cumin','saffron','ginger','nutmeg','cinnamon','staranise','chili','garlic','mortar','spicejars']],
+ ['veg','🥕 Veg',['tomato','eggplant','onion','bellpepper','carrot','corn','broccoli','peas','potato','cucumber','cabbage','beetroot','okra','pumpkin','avocado','radish','leek']],
+ ['mush','🍄 Mushrooms',['mushrooms','toadstool','mushroom','shiitake','enoki','oyster','chanterelle','morel','basket']],
+ ['fruit','🍓 Fruit',['strawberry','cherries','blueberries','lemon','lime','orangeslice','apple','pear','peach','mango','banana','pomegranate','coconut','fig','watermelon','honey','grapes','kiwi','pineapple','lemonslice']],
+ ['kitchen','🥄 Kitchen',['whisk','spoon','rollingpin','flour','milk','eggs','butter','teapot','mug','jar','mitt','fryingpan','kettle','eggtimer','apron']],
+ ['words','✎ Words',['homemade','sogood','yummy','yumyum','xoxo','family','trythis','fresh','letseat','spiceitup','chaitime','sahtein','ayubowan','streetfood','comfort','sweet','sunday','season','enjoy','yum','favourite','love','bonappetit']],
+ ['food','🍰 Food drawings',[]],
+ ['emoji','😊 Emoji',[]],
+ ['mine','⬆ Your own',[]]];
+const EMOJI='🍓 🍒 🍋 🍑 🍎 🍐 🥑 🥕 🌽 🍄 🌶️ 🧄 🧅 🍅 🥐 🍞 🥞 🧇 🧁 🍰 🎂 🍪 🍩 🍫 🍯 🥛 ☕ 🍵 🧋 🍝 🍜 🍲 🥗 🍕 🥧 🍳 🧀 🥚 🧈 🌿 🌱 🍃 🌸 🌼 🌷 🌻 💐 ♥️ 💕 💗 💛 💚 🤍 ✨ ⭐ 🌟 🌈 ☀️ 🌙 🎀 🦋 🐝 🐞 🐰 🐻 🐱 🐥 😋 🥰 😍 😊 🤤 👩‍🍳 🧑‍🍳 🍽️ 🥄 🔥 💯 ✅ 📌'.split(' ');
+const DEF_DECO={
+  Breakfast:[{k:'whisk',p:'R',x:78,y:1,s:1.1,r:-12},{k:'flour',p:'L',x:70,y:55,s:1.25,r:-6},{k:'milk',p:'L',x:85,y:52,s:1.05,r:6},{k:'eggs',p:'L',x:74,y:71,s:1,r:0},{k:'flowers',p:'L',x:2,y:88,s:.9,r:-8},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
+  Baking:[{k:'rollingpin',p:'R',x:76,y:1,s:1.1,r:0},{k:'flour',p:'L',x:72,y:55,s:1.25,r:-6},{k:'eggs',p:'L',x:78,y:72,s:1,r:0},{k:'wheat',p:'L',x:2,y:87,s:.9,r:-10},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
+  Mains:[{k:'spoon',p:'R',x:80,y:1,s:1.1,r:0},{k:'tomato',p:'L',x:74,y:56,s:.9,r:0},{k:'garlic',p:'L',x:86,y:66,s:.75,r:10},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}],
+  Snacks:[{k:'lemon',p:'L',x:74,y:57,s:1.1,r:0},{k:'chili',p:'R',x:82,y:2,s:.8,r:0},{k:'leaves',p:'L',x:2,y:88,s:.9,r:0},{k:'heart',p:'L',x:58,y:4,s:.35,r:-12}]};
