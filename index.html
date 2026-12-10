@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kitchen Academy — my recipe journal</title>
 <meta name="description" content="A hand-made recipe journal: cook step by step, write your own recipes, add photos and decorate every page.">
@@ -24,6 +26,11 @@
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/art.js"></script>
+<script src="js/config.js"></script>
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/account.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

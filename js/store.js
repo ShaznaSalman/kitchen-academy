@@ -4,10 +4,13 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='kitchenAcademy';
-const S=Object.assign({fav:[],cooked:{},lessons:{},list:[],pts:0,badges:[],mine:[],edits:{},hidden:[],look:{},stickers:[],settings:{},plan:{},planNote:'',pantry:[],diary:{},cols:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+/* an empty journal; recipes live in mine (written by you), edits (changed built-ins) and look (decorations) */
+const S_DEF=()=>({fav:[],cooked:{},lessons:{},list:[],pts:0,badges:[],mine:[],edits:{},hidden:[],look:{},stickers:[],settings:{},plan:{},planNote:'',pantry:[],diary:{},cols:[]});
+const S=Object.assign(S_DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'));
 const DEF_SET={title:'Kitchen Academy',sub:'my little book of recipes',table:'linen',hand:'Caveat',script:'Dancing Script',accent:'sage',paper:'cream',tips:true,artStyle:'painted'};
 S.settings={...DEF_SET,...S.settings};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Your browser storage is full — try removing a few photos','⚠️')}renderHeader?.()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Your browser storage is full — try removing a few photos','⚠️')}renderHeader?.();
+  if(typeof Sync!=='undefined')Sync.touch()}/* tell cloud sync something changed */
 
 /* ---------- looks ---------- */
 const PAPERS={cream:'Cream',ruled:'Lined',grid:'Graph',dotted:'Dotted',kraft:'Kraft',blush:'Blush',sage:'Sage',aged:'Old & loved',lemon:'Lemon',sky:'Sky',lilac:'Lilac',mint:'Mint',index:'Index card',checked:'Gingham',linen:'Linen',music:'Music sheet',wash:'Watercolour wash'};
@@ -40,7 +43,9 @@ const IDB=(()=>{let dbp;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q
   return{put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
 const urlCache=new Map(),memImg=new Map();
 async function imgURL(ref){if(!ref)return'';if(/^(https?:|data:|blob:)/.test(ref))return ref;if(urlCache.has(ref))return urlCache.get(ref);
-  let b=memImg.get(ref);if(!b)try{b=await IDB.get(ref)}catch(e){}if(!b)return'';const u=typeof b==='string'?b:URL.createObjectURL(b);urlCache.set(ref,u);return u}
+  let b=memImg.get(ref);if(!b)try{b=await IDB.get(ref)}catch(e){}
+  if(!b&&typeof Sync!=='undefined')b=await Sync.fetchPhoto(ref);/* a photo added on another device */
+  if(!b)return'';const u=typeof b==='string'?b:URL.createObjectURL(b);urlCache.set(ref,u);return u}
 function hydrate(root=document){$$('img[data-ref]',root).forEach(async im=>{if(im.dataset.done)return;im.dataset.done=1;const u=await imgURL(im.dataset.ref);if(u)im.src=u;else im.closest('.polaroid,.thumb,.sticker')?.classList.add('missing')})}
 const loadImage=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
 async function shrink(file,max=1500,keepAlpha=false){const u=URL.createObjectURL(file);try{const im=await loadImage(u),k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
@@ -50,6 +55,8 @@ async function saveImage(file,opt={}){if(!/^image\//.test(file.type))throw Error
   try{await IDB.put(id,blob)}catch(e){memImg.set(id,blob);toast('Photos can’t be saved permanently in this browser — export a backup to keep them','⚠️')}
   urlCache.set(id,URL.createObjectURL(blob));return id}
 function dropImage(ref){if(ref&&ref.startsWith('img_')){IDB.del(ref).catch(()=>{});memImg.delete(ref);urlCache.delete(ref)}}
+/* every photo the journal uses: recipe photos, your own stickers and stickers stuck on pages */
+const photoRefs=()=>[...new Set([...allRecipes().flatMap(r=>r.photos||[]),...S.stickers,...Object.values(S.look).flatMap(l=>(l.deco||[]).map(d=>d.k))].filter(r=>typeof r==='string'&&r.startsWith('img_')))];
 const blobToDataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 
 /* ---------- turning typed text into ingredients and steps ---------- */

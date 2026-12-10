@@ -1,0 +1,159 @@
+# Cloud backend
+
+Kitchen Academy works with no backend at all: everything is saved in the browser. Turn on the cloud backend and you get:
+
+- **Accounts:** sign in with an emailed code, or with Google.
+- **Sync:** the same journal on your laptop and phone. It keeps working offline and catches up when you're back online.
+- **Safe photos:** your photos are stored in your private account, so clearing the browser doesn't lose them.
+- **Share links:** a read-only link to one recipe, which anyone can open and save into their own journal.
+
+The backend is [Supabase](https://supabase.com): a Postgres database, login and file storage, on a free plan. There is no server of your own to run, so the app can stay on GitHub Pages.
+
+## How it fits together
+
+```
+ Browser (GitHub Pages)                                 Supabase
+ ───────────────────────────────────────                ─────────────────────────────────
+  app.js, account.js   screens: sign-in, account card,
+                       sync badge, share links
+        │
+  sync.js              finds changes, merges conflicts,
+                       works offline, retries
+        │
+  cloud.js             the only file that talks to   ─►  Auth      email code / Google
+                       the backend                   ─►  Database  journals · recipes · shares
+        │                                                          (row level security)
+  store.js             localStorage + IndexedDB      ─►  Storage   photos/<user id>/…  (private)
+                       (the journal on this device)
+```
+
+**The device is always in charge of the screen.** Changes save locally straight away, and sync sends them in the background. So the app is just as fast as before, and it works offline.
+
+### Data
+
+| Where | What | One row per |
+|---|---|---|
+| `journals` | settings, favourites, progress, badges, shopping list, meal plan, diary, collections, cover themes | person |
+| `recipes` | a recipe you wrote, a built-in recipe you edited, or a page you decorated | person + recipe |
+| `shares` | a frozen copy of one recipe for a share link | link |
+| `photos` bucket | your photos and photo stickers, at `photos/<user id>/<photo id>` | photo |
+
+A deleted recipe stays as a *tombstone* row (`deleted = true`, no data). That's how your other devices learn that it was deleted.
+
+### How sync works (`js/sync.js`)
+
+1. **Noticing changes.** Every `save()` calls `Sync.touch()`. About a second later, sync compares each recipe, and the rest of the journal, with a fingerprint of what was last synced. Anything different is "changed", and is stamped with the time it changed.
+2. **Push:**
+   - New photos are sent first, so a recipe never reaches the cloud before its photo.
+   - Then changed recipes, in batches, through `sync_push_recipes`.
+   - Then the journal, through `sync_push_journal`.
+3. **Pull:**
+   - Recipes the server stored since last time, with a 2-minute overlap so nothing slips through.
+   - Then the journal.
+4. **Conflicts:**
+   - **The same recipe changed on two devices:** the newest edit wins. The server decides this, and ignores an older edit that arrives late.
+   - **The journal changed on two devices:** the server refuses to save over a version the device hasn't seen. The device then does a three-way merge, using the last version both devices agreed on, and tries again. In that merge:
+     - something only one device changed is kept
+     - items added on either device are kept, and items removed on either device stay removed
+     - points and "times cooked" add up
+     - if both devices changed the same setting, the device saving last wins
+5. **Photos made on another device** download the first time they're shown, then stay on this device.
+6. **Housekeeping:** once a day, cloud photos that nothing uses any more are removed, if they're older than 2 days.
+7. **When sync runs:** on sign-in, when you come back online, when the tab comes back into view, every 90 seconds while it's open, and after each change. If it fails, it retries with growing waits.
+8. **The first time an account syncs on a device:**
+   - **If both the account and the device already have a journal,** the app asks whether to put the two together or use the account's only. Either way, the device's old journal is kept and can be brought back from **My kitchen**.
+   - **If one side is empty,** it just uploads or downloads.
+
+## Security
+
+| Risk | What stops it |
+|---|---|
+| Reading or changing someone else's journal | **Row level security** on every table: you can only reach rows whose `user_id` is your own id. Tested in `tests/db.test.mjs`. |
+| Reaching someone else's photos | The bucket is **private**, with no public URLs. Storage rules only allow your own folder, `photos/<your id>/…`. |
+| Anyone without an account | The tables are closed to the `anon` role. The only thing a stranger can do is open a share link (`get_shared_recipe`), which returns that one recipe, never who made it. |
+| The key in `config.js` | That's the **anon / publishable** key, which is meant to be public. It can only do what the security rules allow. **Never** put the `service_role` / secret key in the app or on GitHub. |
+| A share link being guessed | Links are 20 random hex characters (about 76 random bits), checked by the server. You can stop sharing any link at any time. |
+| Harmful text inside a shared recipe | `cleanRecipe()` keeps only known fields, trims their lengths and checks every value. All text is escaped before it's shown. Tested with `<img onerror>` and `<script>` recipes. |
+| Injected scripts in general | A **Content Security Policy** in `index.html` lets scripts run only from the app itself. The Supabase library is copied into `js/vendor/`, not loaded from a CDN. |
+| Huge or junk data | The server checks recipe ids and data size (at most 300 KB per recipe and 1 MB per journal). Each person can have at most 5,000 recipes and 500 share links. Photos are images only, 5 MB at most. |
+| Device clocks that are wrong | The server stamps `updated_at` itself. A device can't push its edit time more than 5 minutes into the future. |
+| Server functions | All functions run with `search_path = ''`. Supabase's default "everyone may run it" permission is removed from each one. |
+| A shared or borrowed computer | **Sign out and clear this device** in My kitchen erases the local copy. |
+| Leaving | **Delete my account** removes your photos, then the account, and with it every journal, recipe and share row. |
+| Logins | Supabase Auth, with PKCE for sign-in links. No passwords are stored. Codes expire and are rate-limited. |
+
+## Setting it up (about 15 minutes)
+
+### 1. Create the project
+1. Sign up at [supabase.com](https://supabase.com) and create a **new project** on the free plan. Pick the region closest to you, and save the database password somewhere safe.
+2. Turn on two-factor login for your Supabase account (Account → Security).
+
+### 2. Create the database
+1. Open **SQL Editor → New query**.
+2. Paste in all of `supabase/migrations/20261210000000_journal_sync.sql` and click **Run**. It creates the tables, security rules, functions and the private `photos` bucket.
+3. Under **Table Editor**, you should now see `journals`, `recipes` and `shares`, each marked **RLS enabled**.
+
+*(If you prefer the command line: `npx supabase init`, then `npx supabase link --project-ref <your-ref>`, then `npx supabase db push`.)*
+
+### 3. Set up sign-in
+1. Go to **Authentication → URL Configuration**:
+   - **Site URL:** `https://shaznasalman.github.io/kitchen-academy/`
+   - **Redirect URLs:** add the same address. If you test locally with a small web server, add its address too, e.g. `http://localhost:5500/**`.
+2. Go to **Authentication → Emails → Templates** and paste `supabase/templates/sign-in-code.html` into both **Magic Link** and **Confirm signup**. This adds the 6-digit code to the email, which the app asks for.
+3. **Email sending:** Supabase's built-in email only delivers to your own team's addresses, and only a few per hour. That's fine for trying it yourself. Before other people use the app, add a free email service under **Project Settings → Authentication → SMTP**, for example Resend or Brevo.
+4. *(Optional)* **Google sign-in:** Authentication → Providers → Google. Follow Supabase's guide to create the Google client, then set `google: true` in `js/config.js`.
+
+### 4. Connect the app
+Open **Project Settings → API** and copy the **Project URL** and the **anon / publishable** key into `js/config.js`:
+
+```js
+const CLOUD_CONFIG={
+  url:'https://<your-ref>.supabase.co',
+  anonKey:'<anon or publishable key>',
+  google:false,
+  siteUrl:'https://shaznasalman.github.io/kitchen-academy/'
+};
+```
+
+Commit and push. When GitHub Pages updates, a **☁ Sign in** badge appears in the header, and an account card appears in **My kitchen**.
+
+### 5. Try it
+1. Sign in on your laptop. The badge should say **☁ Synced**.
+2. Open the site on your phone and sign in with the same email. Your recipes and photos should arrive.
+3. Change something on one device, and refresh the other.
+
+## Good to know
+- **Free plan limits:** about 500 MB of database and 1 GB of photo storage. A journal uses very little database space, and photos are shrunk to at most 1500 px before saving.
+- **Free projects pause after a week without any visits.** Open the Supabase dashboard to wake one up. The app keeps working offline in the meantime.
+- **Keep saving a backup now and then** from My kitchen (**⬇ Save a backup**). The free plan doesn't include downloadable database backups.
+- Opening `index.html` straight from your computer (a `file://` address) works, including signing in with the emailed code. Sign-in *links* and Google only work on the hosted site.
+
+## Tests
+
+```
+npm install
+npm test        # runs the real migration in an in-memory Postgres (PGlite) and checks every security rule
+```
+
+`tests/db.test.mjs` checks:
+- people can only see and change their own rows
+- strangers can't read anything
+- the newest recipe edit wins, and a clock set far into the future can't pin a recipe forever
+- the journal is never saved over a version the device hasn't seen
+- bad input is refused
+- share links can't be listed or edited by others, and can't be guessed
+- photo folders are private
+- deleting an account removes exactly that person's data
+
+## Files
+
+| File | What it is |
+|---|---|
+| `supabase/migrations/…_journal_sync.sql` | tables, row level security, server functions, the photo bucket |
+| `supabase/templates/sign-in-code.html` | the sign-in email, with the code in it |
+| `js/config.js` | project URL and public key (empty = no cloud) |
+| `js/vendor/supabase-2.120.0.js` | the Supabase client library (MIT licence, copied in) |
+| `js/cloud.js` | every call to the backend |
+| `js/sync.js` | the sync engine |
+| `js/account.js` | sign-in, the sync badge, the account card, share links, the shared-recipe page |
+| `tests/` | the database tests, and a small stand-in for Supabase's `auth` and `storage` |

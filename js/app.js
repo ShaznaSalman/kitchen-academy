@@ -28,7 +28,7 @@ $('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="
 let leaving=[];const onLeave=f=>leaving.push(f);
 function route(){leaving.forEach(f=>{try{f()}catch(e){}});leaving=[];closeModal();closeCook();document.body.classList.remove('decorating');
   const[v='',a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent),el=$('#app');el.className='';
-  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge}[v]||home)(el,a,b);
+  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge,s:typeof sharedPage==='function'?sharedPage:home}[v]||home)(el,a,b);
   const tab=['r','new','edit'].includes(v)?'':v==='fridge'?'tools':v;$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
   hydrate(el);window.scrollTo(0,0)}
 addEventListener('hashchange',route);
@@ -188,12 +188,13 @@ function photoBox(r,ref,el){const cap=(r.captions||{})[ref]||'',all=r.photos||[]
 function moreMenu(r){const mine=!isBuiltIn(r.id),edited=!!S.edits[r.id];
   const m=modal(`<h2 class="script">${esc(r.name)}</h2><div class="stack">
     <button class="btn" id="mmPlan">📅 Add to my meal plan</button>
+    ${typeof cloudOn==='function'&&cloudOn()?'<button class="btn" id="mmLink">🔗 Share a link to this recipe</button>':''}
     <button class="btn" id="mmCopy">⧉ Make a copy to customise</button>
     ${edited?'<button class="btn" id="mmRestore">↺ Restore the original recipe</button>':''}
     <button class="btn" id="mmLook">✿ Reset page decorations</button>
     <button class="btn danger" id="mmDel">🗑 ${mine?'Delete this recipe':'Remove from my journal'}</button></div>
     ${mine?'':'<p class="hint">Removed recipes can be brought back from <b>My kitchen</b>.</p>'}`);
-  $('#mmPlan').onclick=()=>dayPicker(r);
+  $('#mmPlan').onclick=()=>dayPicker(r);$('#mmLink')&&($('#mmLink').onclick=()=>{closeModal();shareLink(r)});
   $('#mmCopy').onclick=()=>{const R=JSON.parse(JSON.stringify(r));R.id=uid('my_');R.mine=true;R.name=r.name+' (my version)';S.mine.push(R);S.look[R.id]=JSON.parse(JSON.stringify(lookOf(r)));save();closeModal();location.hash='#/r/'+R.id;toast('Copy added to your journal','⧉')};
   $('#mmRestore')&&($('#mmRestore').onclick=async()=>{if(!await ask('Undo all your edits to this recipe?',{ok:'Restore it',ic:'↺'}))return;delete S.edits[r.id];save();closeModal();route()});
   $('#mmLook').onclick=()=>{delete S.look[r.id];save();closeModal();route()};
@@ -623,7 +624,7 @@ const BADGES=[
 function checkBadges(){BADGES.forEach(b=>{if(b.ok()&&!S.badges.includes(b.t)){S.badges.push(b.t);save();setTimeout(()=>toast(`New stamp: ${b.t}!`,'🏅'),900)}})}
 const PREV_ART=['biryani','hoppers','hummus','burger','pancakes','rosemary','shiitake','chilipowder'];
 function artPreview(){return PREV_ART.filter(k=>ART[k]).map((k,i)=>`<figure style="--d:${i*45}ms">${art(k)}<figcaption>${esc(ART[k].n||k)}</figcaption></figure>`).join('')}
-function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.id)),hidden=RECIPES.filter(r=>S.hidden.includes(r.id));
+function me(el,sec){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.id)),hidden=RECIPES.filter(r=>S.hidden.includes(r.id));
   el.innerHTML=`<div class="pagehead"><h1 class="script">My kitchen</h1><p class="hand sub">your progress, stamps and how your journal looks</p></div>
   <div class="mekit">
     <article class="note paper-cream statsnote"><span class="tape t-gingham" style="--tr:-3deg"></span><h2>This journal</h2><div class="kpis">
@@ -650,6 +651,7 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
           <h4 class="seh2">Your own themes</h4><div class="sw seasons mine">${myThemes().map(t=>`<button class="seasw own${seasonMode()===t.id?' on':''}" data-season="${t.id}"><i>${esc([...(t.greet||'✿')][0])}</i><b>${esc(t.name)}</b><small>${esc(themeWhen(t))}</small></button>`).join('')}<button class="seasw add" id="seasNew"><i>＋</i><b>make your own theme</b><small>birthdays, anniversaries…</small></button></div>
           <div class="seasedit" id="seasEditRow"></div></div>
       </div><p class="hint">Each recipe page can also have its own paper, colours and stickers — open a recipe and tap <b>✿ Decorate</b>.</p></article>
+    ${typeof accountCard==='function'?accountCard():''}
     <article class="note paper-kraft wide"><h2>📦 Keep your journal safe</h2>
       <p class="hint">Your recipes and photos live in this browser on this device. Save a backup file now and then — you can open it on another computer too.</p>
       <div class="row"><button class="btn primary" id="exp">⬇ Save a backup</button><label class="btn">⬆ Open a backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
@@ -665,11 +667,12 @@ function me(el){const s=S.settings,favs=allRecipes().filter(r=>S.fav.includes(r.
     row.innerHTML=`<button class="btn sm" id="seasEdit">✎ ${t.mine?'Edit':'Customise'} the ${esc(t.name)} theme</button><span class="hint">${t.mine?`shows ${esc(themeWhen(t.base))}`:'change its greeting, drawings, stickers and washi'}</span>`;$('#seasEdit',row).onclick=()=>seasonEditor(id,()=>me(el))};drawSeasEdit();$('#seasNew',el).onclick=()=>seasonEditor('new',()=>me(el));
   $$('[data-season]',el).forEach(b=>b.onclick=()=>{s.season=b.dataset.season;delete s.seasonal;save();$$('[data-season]',el).forEach(x=>x.classList.toggle('on',x===b));
     drawSeasEdit();toast(s.season==='auto'?'The cover will follow the calendar 🗓':s.season==='off'?'Back to the everyday cover':`Cover theme: ${b.querySelector('b').textContent} — have a look on Recipes`,'✿')});
+  if(typeof bindAccount==='function')bindAccount();if(sec==='account')requestAnimationFrame(()=>$('#acctCard')?.scrollIntoView({block:'center'}));
   $('#exp').onclick=exportJournal;$('#imp').onchange=e=>e.target.files[0]&&importJournal(e.target.files[0]);
   $('#unhide')&&($('#unhide').onclick=()=>{S.hidden=[];save();me(el);toast('Recipes are back in your journal','↺')});
   $('#wipe').onclick=async()=>{if(!await ask('Erase all your recipes, photos, progress and settings? Save a backup first if you might want them.',{ok:'Erase everything',danger:true,ic:'⚠️'}))return;
     try{for(const k of await IDB.keys())await IDB.del(k)}catch(e){}localStorage.removeItem(KEY);location.hash='#/';location.reload()}}
-async function exportJournal(){toast('Packing up your journal…','📦');const refs=new Set([...allRecipes().flatMap(r=>r.photos||[]),...S.stickers,...Object.values(S.look).flatMap(l=>(l.deco||[]).map(d=>d.k))].filter(r=>r.startsWith('img_'))),images={};
+async function exportJournal(){toast('Packing up your journal…','📦');const refs=photoRefs(),images={};
   for(const r of refs){let b=memImg.get(r);if(!b)try{b=await IDB.get(r)}catch(e){}if(b)images[r]=typeof b==='string'?b:await blobToDataURL(b)}
   const blob=new Blob([JSON.stringify({app:'kitchen-academy',v:2,saved:new Date().toISOString(),state:S,images})],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`recipe-journal-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup saved','⬇')}
@@ -1028,4 +1031,4 @@ function bindUnits(el,r){const sel=$('#uSys',el);if(sel)sel.onchange=()=>{S.sett
     $('#pOk',m).onclick=()=>{panK=f();panNote=`${rect()?v('pB1')+'×'+v('pB2'):v('pB1')} cm pan ×${panK.toFixed(2)}`;closeModal();drawRecipe(el);hydrate(el);toast('Scaled for your pan','📏')}}}
 
 /* ---------- start ---------- */
-applySettings();renderHeader();route();
+applySettings();renderHeader();if(typeof cloudBoot==='function')cloudBoot();route();

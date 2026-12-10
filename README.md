@@ -29,6 +29,10 @@ A vintage, scrapbook-style recipe journal. Each recipe opens as a spiral-bound n
 - **My kitchen:** shows your stats and stamps. You can also save and open backup files of the whole journal, photos included.
 - **Print:** every notebook page prints as one full A4 sheet, all the same size whatever is written on it, keeping its look: paper, colours, corners, washi tape, stickers, drawings and all your photos.
 
+## Cloud sync (optional)
+
+Sign in with an emailed code to keep your journal, photos and progress in your own private account, use it on all your devices (it still works offline), and share a read-only link to any recipe. It's off until the backend is set up: [BACKEND.md](BACKEND.md) explains the design, the security model and the 15-minute setup.
+
 ## How it works
 
 Plain HTML, CSS and JavaScript, with no framework and no build step:
@@ -37,8 +41,10 @@ Plain HTML, CSS and JavaScript, with no framework and no build step:
 - `js/store.js`: saved state, photo storage and recipe text parsing.
 - `js/art.js`: the watercolour illustrations, drawn as inline SVG.
 - `js/app.js`: the pages.
+- `js/config.js`, `js/cloud.js`, `js/sync.js`, `js/account.js`: the optional cloud backend (accounts, sync, share links). See [BACKEND.md](BACKEND.md).
+- `supabase/`: the database setup for that backend; `tests/`: its security tests (`npm test`).
 - `css/style.css`: the styles.
 
-Progress and recipes are stored in `localStorage`; photos are stored in IndexedDB. The handwriting fonts come from Google Fonts. Without internet, the browser's own script fonts are used instead.
+Progress and recipes are stored in `localStorage`; photos are stored in IndexedDB. With the cloud backend switched on, they also sync to your own private Supabase account, so the same journal opens on your phone and laptop. The handwriting fonts come from Google Fonts. Without internet, the browser's own script fonts are used instead.
 
 Run it locally by opening `index.html` in a browser.

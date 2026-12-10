@@ -950,3 +950,47 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 .sewhen{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin:6px 0}
 .sewhen .check{margin:0 0 12px;white-space:nowrap}
 @media screen and (max-width:640px){.sewhen{grid-template-columns:1fr 1fr}.sewhen .fl:first-child{grid-column:1/-1}}
+
+/* ---------- cloud: sync badge, sign-in, account card, share links ---------- */
+.cloudchip{display:inline-flex;align-items:center;gap:5px;padding:3px 11px 3px 8px;border:1.5px solid rgba(91,70,54,.22);border-radius:999px;background:#fffaf0;font:700 1rem var(--hand);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.cloudchip i{font-style:normal;font-size:1.05rem}
+.cloudchip:hover{border-color:var(--acc)}
+.cloudchip.s-ok i{color:#5f8f5a}.cloudchip.s-syncing i{animation:cloudpulse 1s ease-in-out infinite}
+.cloudchip.s-error{border-color:#d9a0a0;background:#fdeeee}.cloudchip.s-offline{opacity:.75}
+@keyframes cloudpulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.cloudchip.s-syncing i{animation:none}}
+.signin{max-width:460px}
+.siform{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.siform .btn.primary{align-self:flex-start}
+#siTok{letter-spacing:.3em;font-size:1.6rem;max-width:220px}
+.sior{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font:italic .95rem var(--serif)}
+.sior::before,.sior::after{content:'';flex:1;border-top:1.5px dashed rgba(91,70,54,.25)}
+.sierr{color:#b0413e;font:600 1rem var(--serif);min-height:1.2em;margin:6px 0}
+.hint.small{font-size:.88rem}
+.acct .syncline{font:600 .98rem var(--serif);color:var(--ink2);margin:2px 0 10px}
+.acct .syncline.s-ok{color:#4f7f4a}.acct .syncline.s-error{color:#b0413e}
+.acct .acsub{font:700 1.2rem var(--hand);margin:16px 0 6px;color:var(--ink2)}
+.acshares{display:flex;flex-direction:column;gap:6px}
+.acshare{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;background:rgba(255,255,255,.55);border-radius:8px}
+.acshare a{font:700 1.08rem var(--hand);color:var(--ink);flex:1;min-width:120px}
+.acshare small{color:var(--muted);font:.85rem var(--serif)}
+.acdanger{margin-top:14px}
+.acdanger summary{cursor:pointer;font:600 .95rem var(--serif);color:var(--muted)}
+.acdanger .stack{margin-top:10px;align-items:flex-start}
+.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
+.shareurl{flex-wrap:nowrap}
+.shareurl input{flex:1;min-width:0;font:1rem var(--serif);padding:8px 10px;border:1.5px solid rgba(91,70,54,.25);border-radius:8px;background:#fff}
+.sharedwrap{max-width:860px;margin:30px auto;padding:0 16px}
+.sharedpage{position:relative;padding:40px 44px 34px;border-radius:6px;text-align:center}
+.sharedpage .shby{color:var(--muted);margin:0 0 4px}
+.sharedpage .shhero{width:170px;margin:0 auto}
+.sharedpage .meta{font:600 1rem var(--serif);color:var(--ink2)}
+.sharedpage .shcols{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;text-align:left;margin:22px 0}
+.sharedpage h3{font:700 1.4rem var(--hand);margin:0 0 6px}
+.sharedpage li{margin:5px 0;font:1.05rem var(--serif);line-height:1.45}
+.sharedpage .ihead{list-style:none;font-weight:700;margin-top:10px}
+.sharedpage .why{display:block;color:var(--muted);font-style:italic;font-size:.92rem}
+.sharedpage .notes{text-align:left}
+.sharedpage .row{justify-content:center}
+@media screen and (max-width:700px){.sharedpage{padding:30px 20px}.sharedpage .shcols{grid-template-columns:1fr}}
+@media print{.cloudchip{display:none}}
