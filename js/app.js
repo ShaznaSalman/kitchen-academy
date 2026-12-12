@@ -35,7 +35,7 @@ addEventListener('hashchange',route);
 /* =========================================================
    HOME — the journal cover and a table full of polaroids
    ========================================================= */
-let fCat='All',favOnly=false,query='',fDiff='',fCui='';
+let fCat='All',favOnly=false,query='',fDiff='',fCui='',fType='';
 const LVL_DOTS={Easy:'●○○',Medium:'●●○',Hard:'●●●'};
 function home(el){
   const cats=['All',...new Set(allRecipes().map(r=>r.cat).filter(Boolean))];if(!cats.includes(fCat))fCat='All';
@@ -55,16 +55,32 @@ function home(el){
       <div class="tagrack"><div class="lvlpick pickw" id="diff"><button class="tagbtn lvltag${fDiff?' on':''}" id="diffBtn" aria-haspopup="listbox" aria-expanded="false">${fDiff?LVL_DOTS[fDiff]+' '+fDiff.toLowerCase():'any level'} <i>▾</i></button>
         <div class="lvlmenu paper" role="listbox" hidden><span class="tape t-gingham"></span>${[['','any level','✿'],...['Easy','Medium','Hard'].map(d=>[d,d.toLowerCase(),LVL_DOTS[d]])].map(([v,n,ic])=>`<button role="option" data-lv="${v}" class="${fDiff===v?'on':''}" aria-selected="${fDiff===v}"><b>${ic}</b>${n}</button>`).join('')}</div></div>
       <span class="pickw"><button class="tagbtn favtag${favOnly?' on':''}" id="favOnly" aria-pressed="${favOnly}"><b class="hrt">${favOnly?'♥':'♡'}</b> favourites</button></span></div></div>
-    ${cuis.length?`<div class="shrow"><p class="shlbl hand"><b>✈</b>around the world</p>
+    <div class="shtabs"><p class="shlbl hand"><b>✦</b>find by</p><div class="shtablist" id="shTabs" role="tablist" aria-label="More ways to find a recipe"></div>
+      <a class="fridgelink" href="#/fridge"><span>🧺</span><b>What can I cook?</b><small>tick what’s in your fridge</small></a></div>
+    <div class="shpanel" id="sp-meals" role="tabpanel" hidden>
+      <div class="mealtypes" role="group" aria-label="Easy meals">${MEAL_TYPES.map(([id,ic,n,w])=>`<button class="mtype${fType===id?' on':''}" data-mt="${id}" title="${esc(w)}" aria-pressed="${fType===id}"><i>${ic}</i>${esc(n)}</button>`).join('')}<a class="mtype kitlink" href="#/budget">💰 cook on a budget</a><a class="mtype kitlink" href="#/gear">📖 how to use your microwave, oven &amp; kit</a></div></div>
+    ${cuis.length?`<div class="shpanel" id="sp-world" role="tabpanel" hidden>
       <div class="stampwrap"><button class="stnav prev" aria-label="Scroll cuisines left">‹</button>
       <div class="pstamps" id="stamps" role="group" aria-label="Cuisine from around the world">${['',...cuis].map((c,i)=>`<button class="stamp-c sc${i%6}${c===fCui?' on':''}" data-cu="${esc(c)}"><span><i>${c?CUI_IC[c]||'🍽':'🌍'}</i><em>${c?esc(c):'everywhere'}</em><small>${c?allRecipes().filter(r=>r.cuisine===c).length:allRecipes().length}</small></span></button>`).join('')}</div>
       <button class="stnav next" aria-label="Scroll cuisines right">›</button></div></div>`:''}
-    <div class="shrow"><p class="shlbl hand"><b>🔖</b>my collections</p>
+    <div class="shpanel" id="sp-cols" role="tabpanel" hidden>
       <div class="coltabs" id="colTabs">${colTabsHTML()}</div></div>
-    <a class="fridgelink" href="#/fridge"><span>🧺</span><b>What can I cook?</b><small>tick what’s in your fridge</small></a>
+    <p class="hand shsum" id="shSum" aria-live="polite"></p>
   </section>
   <div class="board" id="board"></div>`;
+  const drawTabs=()=>{const box=$('#shTabs',el);if(!box)return;const open=shOpen,col=S.cols.find(c=>c.id===fCol),mt=MEAL_TYPES.find(m=>m[0]===fType);
+    const T=[['meals','⚡','easy meals',mt?mt[1]+' '+mt[2]:'',()=>{fType=''}],...(cuis.length?[['world','✈','around the world',fCui?(CUI_IC[fCui]||'🍽')+' '+fCui:'',()=>{fCui=''}]]:[]),
+      ['cols','🔖','my collections',col?col.name:'',()=>{fCol=''}]];
+    box.innerHTML=T.map(([id,ic,n,pick])=>`<span class="shtab${open===id?' open':''}${pick?' has':''}"><button role="tab" data-sh="${id}" aria-selected="${open===id}" aria-controls="sp-${id}"><b>${ic}</b>${n}${pick?`<em>${esc(pick)}</em>`:''}<i>${open===id?'▴':'▾'}</i></button>${pick?`<button class="shx" data-shx="${id}" aria-label="Clear ${n}">✕</button>`:''}</span>`).join('');
+    $$('.shpanel',el).forEach(p=>p.hidden=p.id!=='sp-'+open);
+    $$('[data-sh]',box).forEach(b=>b.onclick=()=>{shOpen=shOpen===b.dataset.sh?'':b.dataset.sh;localStorage.setItem('kitchenShelfTab',shOpen);drawTabs();
+      if(shOpen==='world'){const st=$('#stamps',el);st?.onscroll?.()}});
+    $$('[data-shx]',box).forEach(b=>b.onclick=()=>{T.find(t=>t[0]===b.dataset.shx)[4]();
+      $$('[data-mt]',el).forEach(x=>{x.classList.toggle('on',x.dataset.mt===fType);x.setAttribute('aria-pressed',x.dataset.mt===fType)});$$('[data-cu]',el).forEach(x=>x.classList.toggle('on',x.dataset.cu===fCui));
+      const ct=$('#colTabs');if(ct){ct.innerHTML=colTabsHTML();bindColTabs(el)}drawBoard()})};
+  homeTabs=drawTabs;drawTabs();
   $$('.cats [data-c]',el).forEach(b=>b.onclick=()=>{fCat=b.dataset.c;$$('.cats [data-c]',el).forEach(x=>x.classList.toggle('on',x===b));drawBoard()});
+  $$('[data-mt]',el).forEach(b=>b.onclick=()=>{fType=fType===b.dataset.mt?'':b.dataset.mt;$$('[data-mt]',el).forEach(x=>{x.classList.toggle('on',x.dataset.mt===fType);x.setAttribute('aria-pressed',x.dataset.mt===fType)});drawBoard()});
   $$('[data-cu]',el).forEach(b=>b.onclick=()=>{fCui=b.dataset.cu;$$('[data-cu]',el).forEach(x=>x.classList.toggle('on',x===b));drawBoard()});
   {const st=$('#stamps',el);if(st){$$('.stnav',el).forEach(b=>b.onclick=()=>st.scrollBy({left:(b.classList.contains('next')?1:-1)*st.clientWidth*.7,behavior:'smooth'}));
     const on=$('.on',st);if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2;
@@ -83,10 +99,15 @@ function polaroid(r,i,small){const h=hash(r.id),rot=((h%7)-3)*.9,c=coverOf(r),n=
     <div class="ph${c?'':' illus'}">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}${n?`<span class="madestamp">made ×${n}</span>`:''}${np>1&&!small?`<span class="phcount" title="${np} photos">📷 ${np}</span>`:''}</div>
     ${small?'':`<button class="heart${fav?' on':''}" data-fav="${esc(r.id)}" aria-label="Favourite">${fav?'♥':'♡'}</button><button class="bmk${S.cols.some(c=>c.ids.includes(r.id))?' on':''}" data-bmk="${esc(r.id)}" title="Save to a collection" aria-label="Save ${esc(r.name)} to a collection">🔖</button>`}
     <b class="cap">${esc(r.name)}</b>${small?'':`<small>${[fmtTime(r.time),r.serves?'serves '+r.serves:'',(r.diff||'').toLowerCase()].filter(Boolean).join(' · ')}</small>`}</a>`}
+let shOpen=localStorage.getItem('kitchenShelfTab')||'',homeTabs=null;
 function drawBoard(){const q=query.toLowerCase().trim();
-  const list=allRecipes().filter(r=>(fCat==='All'||r.cat===fCat)&&(!fCui||r.cuisine===fCui)&&(!fDiff||r.diff===fDiff)&&(!favOnly||S.fav.includes(r.id))&&(!fCol||(S.cols.find(c=>c.id===fCol)?.ids||[]).includes(r.id))&&
-    (!q||[r.name,r.tagline,r.cat,r.cuisine,r.from,...(r.skills||[]),...(r.ing||[]).map(i=>i[2])].join(' ').toLowerCase().includes(q)));
-  const b=$('#board');
+  const list=allRecipes().filter(r=>(fCat==='All'||r.cat===fCat)&&(!fCui||r.cuisine===fCui)&&(!fType||mealOK(r,fType))&&(!fDiff||r.diff===fDiff)&&(!favOnly||S.fav.includes(r.id))&&(!fCol||(S.cols.find(c=>c.id===fCol)?.ids||[]).includes(r.id))&&
+    (!q||[r.name,r.tagline,r.cat,r.cuisine,r.from,...(r.skills||[]),...mealTypesOf(r).map(m=>m[2]),...(r.ing||[]).map(i=>i[2])].join(' ').toLowerCase().includes(q)));
+  const b=$('#board');homeTabs?.();
+  const sum=$('#shSum');if(sum){const on=[fCat!=='All'&&fCat,fDiff&&fDiff.toLowerCase(),favOnly&&'favourites',MEAL_TYPES.find(m=>m[0]===fType)?.[2],fCui,S.cols.find(c=>c.id===fCol)?.name,q&&'“'+query.trim()+'”'].filter(Boolean);
+    sum.innerHTML=`<b>${list.length}</b> recipe${list.length===1?'':'s'}${on.length?' · '+on.map(esc).join(' · ')+` <button class="linkbtn" id="clrF">clear all</button>`:''} <a href="#board" class="jump" id="toBoard">↓ see them</a>`;
+    $('#toBoard').onclick=e=>{e.preventDefault();b.scrollIntoView({behavior:'smooth',block:'start'})};
+    $('#clrF')?.addEventListener('click',()=>{fCat='All';fDiff='';favOnly=false;fType='';fCui='';fCol='';query='';route()})}
   b.innerHTML=`<a class="polaroid card addcard" href="#/new" style="--rot:-1.5deg"><span class="tape t-kraft" style="--tr:3deg"></span><div class="ph"><span class="plus">＋</span><span class="hand">write a new recipe</span></div><b class="cap">add your own</b><small>photos, notes & all</small></a>`+
     (list.length?list.map(r=>polaroid(r)).join(''):`<p class="hand empty">No recipes match — try another word ♡</p>`);
   $$('[data-fav]',b).forEach(x=>x.onclick=e=>{e.preventDefault();toggleFav(x.dataset.fav);drawBoard()});
@@ -130,6 +151,7 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
           ${r.tagline?`<p class="tagline">${esc(r.tagline)}</p>`:''}${r.from?`<p class="from">from ${esc(r.from)}</p>`:''}
           <p class="meta">${[r.time?'⏱ '+fmtTime(r.time):'',r.serves?'♨ serves '+r.serves:'',r.diff?'✿ '+r.diff.toLowerCase():'',r.cat?'❀ '+r.cat.toLowerCase():'',r.cuisine?'🌍 '+esc(r.cuisine):''].filter(Boolean).join('<i>·</i>')}</p>
           ${(r.skills||[]).length?`<p class="skills">${r.skills.map((s,i)=>`<span class="washi small t-${tapeOf(i+2)}">${esc(s)}</span>`).join('')}</p>`:''}
+          ${mealTagsHTML(r)}
         </div>
         <div class="hero">${heroPh?pol(heroPh,'big'):art(r.art||'dish','heroart',st.art)}</div></header>
       ${r.desc?`<p class="desc">${esc(r.desc)}</p>`:''}
@@ -355,6 +377,7 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
           <span class="lvls" id="fDiff" role="radiogroup" aria-label="Level">${['Easy','Medium','Hard'].map(d=>`<button type="button" role="radio" data-d="${d}" class="${D.diff===d?'on':''}" aria-checked="${D.diff===d}">${LVL_DOTS[d]} ${d.toLowerCase()}</button>`).join('')}</span><i>·</i>
           ❀ <input class="ein cat" id="fCat" list="catList" value="${esc(D.cat||'')}" placeholder="category" aria-label="Category"><datalist id="catList">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></p>
         <p class="etags"><input class="ein" id="fTags" value="${esc((D.skills||[]).join(', '))}" placeholder="tags: comfort food, make-ahead, folding batter…" aria-label="Tags"></p>
+        <p class="emt" role="group" aria-label="Easy meal types">${MEAL_TYPES.filter(m=>m[0]!=='quick').map(([id,ic,n])=>`<button type="button" class="mtype sm${(D.tags||[]).includes(id)?' on':''}" data-emt="${id}" aria-pressed="${(D.tags||[]).includes(id)}"><i>${ic}</i>${esc(n)}</button>`).join('')}</p>
       </div>
       <div class="hero ehero" id="eHero" role="button" tabindex="0" title="Choose a drawing or photo"></div></header>
       <div class="ecui" role="group" aria-label="Cuisine"><span class="hand">🌍 cuisine:</span>${cuisines.map(c=>`<button type="button" class="cui${D.cuisine===c?' on':''}" data-cu="${esc(c)}"><i>${CUI_IC[c]||'🍽'}</i>${esc(c)}</button>`).join('')}
@@ -399,6 +422,7 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   $('#fCui').oninput=cuiSync;
   /* ----- level ----- */
   $$('#fDiff button').forEach(b=>b.onclick=()=>{D.diff=b.dataset.d;$$('#fDiff button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});
+  $$('[data-emt]').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 
   /* ----- ingredients: one line each ----- */
   const ingUl=$('#fIng');
@@ -493,6 +517,7 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
     const stepsTxt=$$('li',stOl).map(li=>{const t=$('.st',li).value.replace(/\s+/g,' ').trim(),w=$('.why',li).value.trim();return t?t+(w?'\nTip: '+w:''):''}).filter(Boolean).join('\n');
     Object.assign(D,{name,tagline:$('#fTag').value.trim(),from:$('#fFrom').value.trim(),cat:$('#fCat').value.trim()||'Other',cuisine:$('#fCui').value.trim().replace(/^./,c=>c.toUpperCase()),time:+$('#fTime').value||0,serves:Math.max(1,+$('#fServes').value||1),
       ing:ingInputs().map(i=>i.value).map(parseIng).filter(Boolean),steps:parseSteps(stepsTxt,(base?.steps||[]).map(s=>({...s,w:''}))),notes:$('#fNotes').value.trim(),skills:$('#fTags').value.split(',').map(s=>s.trim()).filter(Boolean)});
+    {const t=$$('[data-emt].on').map(b=>b.dataset.emt);if(t.length)D.tags=t;else delete D.tags}
     if(!D.art&&!D.photos.length)D.art='dish';
     const deco=edDeco.map(({...d})=>d);
     const isNew=!base;putR(D);setLook(D.id,{style:{...style},deco});if(deco.length&&isNew)S.decorated=1;saved=true;
