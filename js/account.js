@@ -14,7 +14,8 @@ function cloudBoot(){if(!cloudOn())return;Content.boot();
   $('.stats .newbtn').insertAdjacentHTML('beforebegin','<button class="cloudchip" id="cloudChip" type="button"></button>');
   $('#cloudChip').onclick=()=>Cloud.user?(location.hash='#/me/account'):signInModal();
   const redraw=()=>{drawChip();const card=$('#acctCard');if(card){card.outerHTML=accountCard();bindAccount()}};
-  Sync.on(redraw);Cloud.onUser(redraw);drawChip();Sync.start()}
+  Sync.on(redraw);Cloud.onUser(redraw);drawChip();Sync.start();
+  if(typeof Community!=='undefined')Cloud.onUser(u=>{if(u)Community.loadMine();else Community.forget()})}
 
 /* ---------- signing in: an emailed code, or Google ---------- */
 function signInModal(then){
@@ -50,7 +51,8 @@ function accountCard(){
     <p class="hand">Signed in as <b>${esc(u.email||'you')}</b></p><p class="syncline s-${s}">${esc(line)}</p>
     <div class="row"><button class="btn" id="acSync">⟳ Sync now</button><button class="btn" id="acOut">Sign out</button></div>
     ${b?`<p class="hint">When you signed in, this device’s own journal (from ${esc(new Date(b.saved).toLocaleDateString())}) was put aside. <button class="linkbtn" id="acBefore">Bring its recipes back into this journal</button></p>`:''}
-    <h3 class="acsub">🔗 Recipes you’ve shared</h3><div id="acShares" class="acshares"><p class="hint">loading…</p></div>
+    <h3 class="acsub">🌍 Shared with everyone in the app</h3><div id="acCommunity" class="acshares"><p class="hint">loading…</p></div>
+    <h3 class="acsub">🔗 Recipes you’ve shared by link</h3><div id="acShares" class="acshares"><p class="hint">loading…</p></div>
     <details class="acdanger"><summary>Sign out options & deleting your account</summary>
       <div class="stack"><button class="btn" id="acOutClear">Sign out and clear this device</button><p class="hint">Use this on a shared or borrowed computer. Your journal stays safe in your account.</p>
       <button class="btn danger" id="acDel">Delete my account and everything in it</button></div></details></article>`}
@@ -62,7 +64,7 @@ function bindAccount(){const c=$('#acctCard');if(!c||!cloudOn())return;
   $('#acBefore',c)&&($('#acBefore',c).onclick=()=>{if(Sync.restoreBefore()){toast('Your old recipes are back in the journal','↺');route()}});
   $('#acDel',c).onclick=async()=>{if(!await ask('Delete your account? Your recipes, photos, progress and share links are erased from the cloud for good. This device keeps its copy until you clear it.',{ok:'Delete my account',danger:true,ic:'⚠️'}))return;
     try{await Cloud.deleteAccount();Sync.forget();toast('Your account and everything in it is deleted','🗑');route()}catch(x){toast('Couldn’t delete the account: '+x.message,'⚠️')}};
-  drawShares()}
+  drawShares();if(typeof drawMyCommunity==='function')drawMyCommunity()}
 async function drawShares(){const box=$('#acShares');if(!box)return;
   try{const L=await Cloud.myShares();if(!$('#acShares'))return;
     box.innerHTML=L.length?L.map(s=>`<div class="acshare"><a href="${esc(shareURL(s.slug))}" target="_blank" rel="noopener">${esc(s.name||s.recipe_id)}</a><small>${esc(new Date(s.created_at).toLocaleDateString())}</small><button class="btn sm" data-copy="${esc(s.slug)}">copy link</button><button class="btn sm" data-unshare="${esc(s.slug)}">stop sharing</button></div>`).join(''):'<p class="hint">None yet. Open a recipe, tap <b>⋯ More</b> and choose <b>🔗 Share a link</b>.</p>';
