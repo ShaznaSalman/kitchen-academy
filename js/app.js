@@ -27,8 +27,8 @@ drawTabs();
 let leaving=[];const onLeave=f=>leaving.push(f);
 function route(){leaving.forEach(f=>{try{f()}catch(e){}});leaving=[];closeModal();closeCook();document.body.classList.remove('decorating');
   const[v='',a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent),el=$('#app');el.className='';
-  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge,s:typeof sharedPage==='function'?sharedPage:home}[v]||home)(el,a,b);
-  const tab=['r','new','edit'].includes(v)?'':v==='fridge'?'tools':v;$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
+  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge,gear:typeof gearPage==='function'?gearPage:home,budget:typeof budgetPage==='function'?budgetPage:home,s:typeof sharedPage==='function'?sharedPage:home,cooks:typeof communityPage==='function'?communityPage:home,c:typeof communityRecipe==='function'?communityRecipe:home}[v]||home)(el,a,b);
+  const tab=['r','new','edit','cooks','c','s'].includes(v)?'':['fridge','gear','budget'].includes(v)?'tools':v;$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
   hydrate(el);window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -67,6 +67,7 @@ function home(el){
       <div class="coltabs" id="colTabs">${colTabsHTML()}</div></div>
     <p class="hand shsum" id="shSum" aria-live="polite"></p>
   </section>
+  <section class="cooksrow paper" id="cooksRow" aria-label="Recipes from other cooks"></section>
   <div class="board" id="board"></div>`;
   const drawTabs=()=>{const box=$('#shTabs',el);if(!box)return;const open=shOpen,col=S.cols.find(c=>c.id===fCol),mt=MEAL_TYPES.find(m=>m[0]===fType);
     const T=[['meals','⚡','easy meals',mt?mt[1]+' '+mt[2]:'',()=>{fType=''}],...(cuis.length?[['world','✈','around the world',fCui?(CUI_IC[fCui]||'🍽')+' '+fCui:'',()=>{fCui=''}]]:[]),
@@ -92,7 +93,7 @@ function home(el){
       $$('[data-lv]',mn).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});drawBoard()});onLeave(()=>removeEventListener('pointerdown',shut))}
   bindColTabs(el);
   $('#favOnly').onclick=e=>{favOnly=!favOnly;const b=e.currentTarget;b.classList.toggle('on',favOnly);b.setAttribute('aria-pressed',favOnly);b.innerHTML=`<b class="hrt">${favOnly?'♥':'♡'}</b> favourites`;drawBoard()};
-  drawBoard()}
+  drawBoard();if(typeof drawCooksRow==='function')drawCooksRow()}
 function polaroid(r,i,small){const h=hash(r.id),rot=((h%7)-3)*.9,c=coverOf(r),n=S.cooked[r.id],fav=S.fav.includes(r.id),np=(r.photos||[]).length;
   return`<a class="polaroid card${small?' small':''}" href="#/r/${encodeURIComponent(r.id)}" style="--rot:${rot}deg">
     <span class="tape t-${tapeOf(h)}" style="--tr:${(h%9)-4}deg"></span>
@@ -209,13 +210,13 @@ function photoBox(r,ref,el){const cap=(r.captions||{})[ref]||'',all=r.photos||[]
 function moreMenu(r){const mine=!isBuiltIn(r.id),edited=!!S.edits[r.id];
   const m=modal(`<h2 class="script">${esc(r.name)}</h2><div class="stack">
     <button class="btn" id="mmPlan">📅 Add to my meal plan</button>
-    ${typeof cloudOn==='function'&&cloudOn()?'<button class="btn" id="mmLink">🔗 Share a link to this recipe</button>':''}
+    ${typeof cloudOn==='function'&&cloudOn()?`<button class="btn" id="mmLink">🔗 Share a link to this recipe</button>${typeof Community!=='undefined'&&(mine||edited)?`<button class="btn" id="mmEvery">🌍 ${Community.mine&&Community.mine[r.id]?'Update your shared copy':'Share with everyone in the app'}</button>`:''}`:''}
     <button class="btn" id="mmCopy">⧉ Make a copy to customise</button>
     ${edited?'<button class="btn" id="mmRestore">↺ Restore the original recipe</button>':''}
     <button class="btn" id="mmLook">✿ Reset page decorations</button>
     <button class="btn danger" id="mmDel">🗑 ${mine?'Delete this recipe':'Remove from my journal'}</button></div>
     ${mine?'':'<p class="hint">Removed recipes can be brought back from <b>My kitchen</b>.</p>'}`);
-  $('#mmPlan').onclick=()=>dayPicker(r);$('#mmLink')&&($('#mmLink').onclick=()=>{closeModal();shareLink(r)});
+  $('#mmPlan').onclick=()=>dayPicker(r);$('#mmLink')&&($('#mmLink').onclick=()=>{closeModal();shareLink(r)});$('#mmEvery')&&($('#mmEvery').onclick=()=>{closeModal();shareEveryone(r)});
   $('#mmCopy').onclick=()=>{const R=JSON.parse(JSON.stringify(r));R.id=uid('my_');R.mine=true;R.name=r.name+' (my version)';S.mine.push(R);S.look[R.id]=JSON.parse(JSON.stringify(lookOf(r)));save();closeModal();location.hash='#/r/'+R.id;toast('Copy added to your journal','⧉')};
   $('#mmRestore')&&($('#mmRestore').onclick=async()=>{if(!await ask('Undo all your edits to this recipe?',{ok:'Restore it',ic:'↺'}))return;delete S.edits[r.id];save();closeModal();route()});
   $('#mmLook').onclick=()=>{delete S.look[r.id];save();closeModal();route()};

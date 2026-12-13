@@ -994,6 +994,30 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 .sharedpage .row{justify-content:center}
 @media screen and (max-width:700px){.sharedpage{padding:30px 20px}.sharedpage .shcols{grid-template-columns:1fr}}
 @media print{.cloudchip{display:none}}
+
+/* ---------- recipes from other cooks ---------- */
+.cooksrow{position:relative;margin:18px auto 6px;padding:14px 22px 18px;border-radius:6px}
+.cookshead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cookshead .seeall{color:var(--acc);text-decoration:none;font-size:1.15rem}
+.cookstrip{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;padding:12px 4px 8px;scroll-snap-type:x proximity}
+.cookcard{position:relative;flex:0 0 150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 10px;background:#fffdf8;border-radius:4px;
+  box-shadow:0 2px 6px rgba(91,70,54,.16);transform:rotate(var(--rot));text-decoration:none;color:var(--ink);scroll-snap-align:start;transition:transform .2s}
+.cookcard:hover,.cookcard:focus-visible{transform:rotate(0) translateY(-3px)}
+.cookcard .tape{position:absolute;top:-9px;left:50%;width:58px;height:18px;margin-left:-29px;--tr:-4deg}
+.cookcard .ph{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:var(--acc2);border-radius:3px}
+.cookcard .ph svg{width:82%;height:82%}
+.cookcard b{font:700 1.05rem var(--hand);text-align:center;line-height:1.15;margin-top:6px}
+.cookcard small{font:italic .88rem var(--serif);color:var(--muted)}
+.cookcard em{font:.82rem var(--serif);color:var(--ink2);font-style:normal}
+.cookspage{position:relative;max-width:1100px;margin:26px auto;padding:34px 30px;border-radius:6px;text-align:center}
+.cookspage .sub{color:var(--muted)}
+.cookspage .searchline{max-width:520px;margin:14px auto 22px}
+.cooksgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px 20px;margin-bottom:18px}
+.cookcard.big{flex:none}
+.cookname{margin:0 0 6px}
+.warnline{color:#a0522d}
+@media (max-width:600px){.cooksrow{padding:12px 12px 14px}.cookcard{flex-basis:128px}.cookspage{padding:26px 14px}.cooksgrid{grid-template-columns:repeat(2,1fr);gap:18px 12px}}
+
 /* ---------- easy meals: meal-type stickers ---------- */
 .mealtypes,.mtags,.emt,.gearnav{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
 .mtype{--mt:#fbe9c6;display:inline-flex;align-items:center;gap:7px;font:700 1.25rem var(--hand);color:var(--ink);text-decoration:none;border:0;cursor:pointer;

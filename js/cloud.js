@@ -82,6 +82,20 @@ const Cloud=(()=>{
     deleteShare:async slug=>ok(await client().from('shares').delete().eq('slug',slug).eq('user_id',me())),
     getShare:async slug=>ok(await client().rpc('get_shared_recipe',{p_slug:slug})),
 
+    /* ---------- sharing with everyone in the app ---------- */
+    myName:async()=>ok(await client().from('profiles').select('display_name').eq('user_id',me()).maybeSingle())?.display_name||'',
+    async setName(name){const id=me(),had=ok(await client().from('profiles').select('user_id').eq('user_id',id).maybeSingle());
+      ok(had?await client().from('profiles').update({display_name:name}).eq('user_id',id):await client().from('profiles').insert({user_id:id,display_name:name}))},
+    community:async()=>ok(await client().from('community_recipes')
+      .select('id,user_id,recipe_id,updated_at,name:snapshot->>name,art:snapshot->>art,cat:snapshot->>cat,cuisine:snapshot->>cuisine,time:snapshot->>time,profiles(display_name)')
+      .eq('hidden',false).order('updated_at',{ascending:false}).limit(300)),
+    communityRecipe:async id=>ok(await client().from('community_recipes').select('id,user_id,recipe_id,snapshot,created_at,updated_at,hidden,profiles(display_name)').eq('id',id).maybeSingle()),
+    myCommunity:async()=>ok(await client().from('community_recipes').select('id,recipe_id,updated_at,hidden,name:snapshot->>name').eq('user_id',me()).order('updated_at',{ascending:false})),
+    async publish(recipeId,snapshot){const id=me(),had=ok(await client().from('community_recipes').select('id').eq('user_id',id).eq('recipe_id',recipeId).maybeSingle());
+      if(had){ok(await client().from('community_recipes').update({snapshot}).eq('id',had.id));return had.id}
+      return ok(await client().from('community_recipes').insert({user_id:id,recipe_id:recipeId,snapshot}).select('id').single()).id},
+    unpublish:async id=>ok(await client().from('community_recipes').delete().eq('id',id).eq('user_id',me())),
+
     /* ---------- leaving: photos first (storage can’t be emptied from SQL), then the account ---------- */
     async deleteAccount(){const files=await this.listPhotos();if(files.length)await this.removePhotos(files.map(f=>f.name));
       ok(await client().rpc('delete_my_account'));try{await client().auth.signOut({scope:'local'})}catch(e){}user=null;subs.forEach(f=>f(null,'SIGNED_OUT'))}
