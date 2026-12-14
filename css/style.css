@@ -1033,6 +1033,38 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 .mwnote{margin-top:8px;font-size:1.15rem;color:var(--ink2)}.mwnote a{color:inherit}
 .emt{margin-top:8px}
 
+/* ---------- the kitchen kit guide ---------- */
+.gearback{text-align:center;margin:-18px 0 14px}
+.gearnav{justify-content:center;margin-bottom:26px}
+.gearsec{margin-bottom:46px}
+.gearsec>h2{font-size:2.6rem;text-align:center;margin-bottom:18px}
+.gearcards{align-items:start}
+.note.gear h2{display:flex;gap:10px;align-items:center;line-height:1.1}
+.gic{font-style:normal;font-size:1.6rem}
+.note.gear .what{font-size:1.02rem;line-height:1.5;margin-bottom:8px}
+.note.gear .best{font-size:.98rem;line-height:1.45;margin-bottom:6px}
+.note.gear details{margin-top:10px;border-top:1.5px dashed rgba(91,70,54,.25);padding-top:8px}
+.note.gear summary{font-size:1.25rem;font-weight:700;cursor:pointer;color:var(--ink2)}
+.note.gear details[open] summary{margin-bottom:6px}
+.note.gear ol,.note.gear ul{padding-left:22px;font-size:.98rem;line-height:1.5}
+.note.gear li+li{margin-top:4px}
+.note.gear .tips{list-style:'✿  ';margin-top:8px;color:var(--ink2)}
+.avoid{margin-top:10px;padding:8px 12px;border-radius:6px;background:rgba(214,92,76,.1);border-left:4px solid #d65c4c}
+.avoid b{font:700 1.15rem var(--hand)}.avoid ul{margin-top:2px}
+.kithelp .hand{font-size:1.15rem}
+.mwcalc{flex-wrap:wrap;gap:8px 14px}.mwcalc label{display:flex;align-items:center;gap:6px;font:1.15rem var(--hand)}.mwcalc input{width:78px}
+.kithelp .big{font:700 1.9rem var(--hand);margin:8px 0 10px;color:var(--acc,#a55)}
+.kittable{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+.kittable caption{text-align:left;font-size:1.2rem;font-weight:700}
+.kittable th,.kittable td{padding:5px 6px;border-bottom:1px dashed rgba(91,70,54,.25);text-align:left;vertical-align:top}
+.kittable thead th{font:700 1.05rem var(--hand)}
+.kithelp.paper-kraft{grid-column:span 2}
+@media screen and (max-width:760px){.kithelp.paper-kraft{grid-column:auto}.kittable{font-size:.85rem}}
+.trythis{text-align:center;font-size:1.5rem;margin:30px 0 10px}
+.board.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.kitcard p{font-size:1.25rem}
+@media print{.gearnav,.gearback,.mealtypes{display:none}.note.gear details{display:block}}
+
 /* ---------- the shelf's second row: tabs that open one panel at a time ---------- */
 .shtabs{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:10px 18px;padding:14px 0 6px;border-top:2px dashed rgba(91,70,54,.18);margin-top:6px}
 .shtablist{display:flex;flex-wrap:wrap;gap:10px 12px}
