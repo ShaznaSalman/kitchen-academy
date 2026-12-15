@@ -613,11 +613,21 @@ function shopList(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Sho
     <div class="addrow"><input id="addItem" placeholder="add something…" aria-label="Add an item"><button class="btn primary sm" id="addBtn">add</button></div>
     <ul class="slist" id="slist"></ul>
     <div class="row"><button class="btn sm" id="clrGot">remove ticked</button><button class="btn sm" id="clrAll">clear all</button><button class="btn sm" id="cpy">copy list</button></div></div></div>`;
-  const draw=()=>{$('#slist').innerHTML=S.list.length?S.list.map((it,i)=>`<li class="${it.got?'got':''}"><label><input type="checkbox" data-i="${i}" ${it.got?'checked':''}><span class="bx"></span><span class="t">${esc(it.t)}</span></label>${it.from?`<small>${esc(it.from)}</small>`:''}</li>`).join(''):'<li class="hint">Your list is empty — open a recipe and tap “add what I’m missing”.</li>';
-    $$('#slist input').forEach(c=>c.onchange=()=>{S.list[c.dataset.i].got=c.checked;save();draw()})};draw();
+  /* grouped under the recipe each thing is for; things you typed yourself come first */
+  const groups=()=>{const g=new Map();S.list.forEach((it,i)=>{const k=it.from||'';if(!g.has(k))g.set(k,[]);g.get(k).push(i)});
+    return[...g].sort((a,b)=>(a[0]?1:0)-(b[0]?1:0))};
+  const draw=()=>{const G=groups();$('#slist').innerHTML=S.list.length?G.map(([from,ix],gi)=>{const left=ix.filter(i=>!S.list[i].got).length;
+      return`<li class="sgroup${left?'':' done'}"><span class="gname">${from?(from.startsWith('meal plan')?'📅 ':'🍲 ')+esc(from):'✏️ my own things'}</span>
+        <small>${left?`${left} of ${ix.length} to get`:'all got ✓'}</small><span class="gbtns"><button class="linkbtn" data-gtick="${gi}">${left?'tick all':'untick all'}</button><button class="linkbtn" data-grm="${gi}">remove</button></span></li>`+
+      ix.map(i=>{const it=S.list[i];return`<li class="${it.got?'got':''}"><label><input type="checkbox" data-i="${i}" ${it.got?'checked':''}><span class="bx"></span><span class="t">${esc(it.t)}</span></label></li>`}).join('')}).join('')
+      :'<li class="hint">Your list is empty — open a recipe and tap “add what I’m missing”.</li>';
+    $$('#slist input').forEach(c=>c.onchange=()=>{S.list[c.dataset.i].got=c.checked;save();draw()});
+    $$('[data-gtick]').forEach(b=>b.onclick=()=>{const ix=G[b.dataset.gtick][1],v=ix.some(i=>!S.list[i].got);ix.forEach(i=>S.list[i].got=v);save();draw()});
+    $$('[data-grm]').forEach(b=>b.onclick=async()=>{const[from,ix]=G[b.dataset.grm];if(!await ask(`Take ${from?'everything for '+from:'your own things'} off the list?`,{ok:'Remove',danger:true,ic:'🛒'}))return;
+      const drop=new Set(ix);S.list=S.list.filter((_,i)=>!drop.has(i));save();draw()})};draw();
   $('#addBtn').onclick=()=>{const v=$('#addItem').value.trim();if(v){S.list.push({t:v,from:'',got:false});$('#addItem').value='';save();draw()}};$('#addItem').onkeydown=e=>{if(e.key==='Enter')$('#addBtn').click()};
   $('#clrGot').onclick=()=>{S.list=S.list.filter(i=>!i.got);save();draw()};$('#clrAll').onclick=async()=>{if(S.list.length&&await ask('Clear the whole shopping list?',{ok:'Clear it',danger:true,ic:'🛒'})){S.list=[];save();draw()}};
-  $('#cpy').onclick=()=>{navigator.clipboard?.writeText(S.list.filter(i=>!i.got).map(i=>'• '+i.t).join('\n')).then(()=>toast('List copied','📋'),()=>toast('Couldn’t copy in this browser','⚠️'))}}
+  $('#cpy').onclick=()=>{navigator.clipboard?.writeText(groups().map(([from,ix])=>{const L=ix.filter(i=>!S.list[i].got).map(i=>'• '+S.list[i].t);return L.length?[from||'My own things',...L].join('\n'):''}).filter(Boolean).join('\n\n')).then(()=>toast('List copied','📋'),()=>toast('Couldn’t copy in this browser','⚠️'))}}
 
 /* =========================================================
    MY KITCHEN — progress, stamps, customising and backups

@@ -1085,3 +1085,11 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 @media screen and (max-width:900px){.shtabs{grid-template-columns:1fr}.shpanel{padding-left:0}.shtab>button{font-size:1.1rem;padding:6px 12px}}
 @media (prefers-reduced-motion:reduce){.shpanel{animation:none}}
 
+/* shopping list: one heading per recipe, on the same ruled lines */
+.slist li.sgroup{margin-top:34px;font:700 1.35rem/34px var(--hand);color:var(--ink);border-bottom:2px solid color-mix(in srgb,var(--acc,#b77) 55%,transparent);justify-content:flex-start;gap:14px}
+.slist li.sgroup:first-child{margin-top:0}
+.slist li.sgroup small{font:1.05rem var(--hand);color:var(--ink2)}
+.slist li.sgroup .gbtns{margin-left:auto;display:flex;gap:12px;font:1.05rem var(--hand)}
+.slist li.sgroup.done .gname{text-decoration:line-through;text-decoration-color:rgba(91,70,54,.4)}
+.slist li:not(.sgroup):not(.hint){padding-left:10px}
+
