@@ -1019,3 +1019,93 @@ const GEAR=[
   tips:['The unit converter on the Kitchen tools page switches between cups and grams.'],
   avoid:['Using a mug or tea cup as a measuring cup in baking.']}];
 
+/* =========================================================
+   SOUPS — cream soups, broths and a Sri Lankan stuffed pepper
+   ========================================================= */
+const SOUPS=[
+ {id:'creammushroom',cuisine:'French',tagline:'Silky, earthy and ready in 30 minutes',art:'mushroomsoup',name:'Cream of Mushroom Soup',emoji:'🍄',bg:'#e9dcc8',cat:'Soups',diff:'Easy',time:30,serves:4,tags:['parent','onepot'],
+  skills:['Sweating vegetables'],desc:'Mushrooms cooked down with onion and garlic, blended with stock and finished with cream. Keep a few slices back for the top.',
+  ing:[[30,'g','butter'],[1,'','onion, chopped'],[2,'cloves','garlic'],[400,'g','mushrooms, sliced'],[1,'tsp','dried thyme'],[2,'tbsp','plain flour'],[750,'ml','vegetable or chicken stock'],[150,'ml','cream'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Melt the butter and soften the onion for 5 minutes without letting it colour.',timer:300,w:'Gentle heat draws out sweetness instead of browning.'},
+   {t:'Add the garlic, mushrooms and thyme. Cook for 8 minutes until the mushrooms shrink and their juices cook away.',timer:480},
+   {t:'Stir in the flour for a minute, then pour in the stock a little at a time, stirring.',timer:60,w:'The flour gives the soup body so it isn’t thin.'},
+   {t:'Simmer for 10 minutes, then blend until smooth.',timer:600},
+   {t:'Stir in the cream, warm through without boiling, and season.'}]},
+ {id:'creamtomato',cuisine:'',tagline:'The comforting classic, best with a cheese toastie',art:'tomatosoup',name:'Cream of Tomato Soup',emoji:'🍅',bg:'#f6cdbf',cat:'Soups',diff:'Easy',time:30,serves:4,tags:['student','parent','onepot'],
+  skills:['Balancing acidity'],desc:'Tinned tomatoes, onion and a little sugar simmered and blended with a swirl of cream. Cheap, quick and loved by kids.',
+  ing:[[1,'tbsp','olive oil'],[1,'','onion, chopped'],[1,'','carrot, chopped'],[2,'cloves','garlic'],[2,'tins','chopped tomatoes'],[500,'ml','vegetable stock'],[1,'tsp','sugar'],[100,'ml','cream'],[1,'handful','fresh basil'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Soften the onion and carrot in the oil for 8 minutes, then add the garlic.',timer:480,w:'Carrot adds natural sweetness to soften the tomatoes’ sharpness.'},
+   {t:'Add the tomatoes, stock and sugar and simmer for 15 minutes.',timer:900},
+   {t:'Blend until smooth, then stir in most of the cream.'},
+   {t:'Season, and serve with the rest of the cream swirled on top and torn basil.'}]},
+ {id:'creamchicken',cuisine:'',tagline:'Gentle, creamy and good for poorly days',art:'chickensoup',name:'Cream of Chicken Soup',emoji:'🍲',bg:'#f3e6c8',cat:'Soups',diff:'Easy',time:40,serves:4,tags:['parent'],
+  skills:['Poaching chicken'],desc:'Chicken poached in stock with vegetables, then thickened with a little flour and cream. Use leftover roast chicken to make it even quicker.',
+  ing:[[30,'g','butter'],[1,'','onion, chopped'],[1,'','carrot, diced'],[1,'','leek, sliced'],[3,'tbsp','plain flour'],[1,'l','chicken stock'],[2,'','chicken breasts'],[150,'ml','cream'],[1,'handful','parsley, chopped'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Melt the butter and soften the onion, carrot and leek for 8 minutes.',timer:480},
+   {t:'Stir in the flour, then add the stock slowly, stirring until smooth.'},
+   {t:'Add the whole chicken breasts and simmer gently for 15 minutes until cooked through.',timer:900,w:'Barely bubbling keeps the chicken tender.'},
+   {t:'Lift out the chicken and shred it with two forks. Blend half the soup if you like it smoother.'},
+   {t:'Return the chicken, stir in the cream and parsley, and season.'}]},
+ {id:'broccolicheddar',cuisine:'American',tagline:'Green, cheesy and very filling',art:'broccolisoup',name:'Cream of Broccoli & Cheddar Soup',emoji:'🥦',bg:'#dcead0',cat:'Soups',diff:'Easy',time:30,serves:4,tags:['parent','fit','onepot'],
+  skills:['Melting cheese into soup'],desc:'Broccoli and potato simmered and blended, then stirred with sharp cheddar. Use the stalks too — nothing wasted.',
+  ing:[[1,'tbsp','butter'],[1,'','onion, chopped'],[1,'','potato, diced'],[1,'head','broccoli, chopped (stalk too)'],[750,'ml','vegetable stock'],[200,'ml','milk'],[100,'g','cheddar, grated'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Soften the onion in the butter for 5 minutes.',timer:300},
+   {t:'Add the potato, broccoli and stock and simmer for 12 minutes until tender.',timer:720,w:'The potato makes it creamy without much cream.'},
+   {t:'Blend until smooth and add the milk.'},
+   {t:'Take off the heat and stir in the cheese until melted, then season.',w:'Boiling after the cheese goes in can make it grainy.'}]},
+ {id:'pumpkinsoup',cuisine:'Sri Lankan',tagline:'Golden wattakka soup with coconut milk',art:'pumpkinsoup',name:'Creamy Pumpkin Soup',emoji:'🎃',bg:'#f8d6a8',cat:'Soups',diff:'Easy',time:35,serves:4,tags:['student','parent','onepot','fit'],
+  skills:['Roasting spices'],desc:'Cheap, sweet pumpkin simmered with onion, ginger and a pinch of curry powder, blended with coconut milk. Toasted seeds on top.',
+  ing:[[1,'tbsp','oil'],[1,'','onion, chopped'],[1,'tsp','grated ginger'],[1,'tsp','curry powder'],[800,'g','pumpkin, peeled and cubed'],[750,'ml','vegetable stock'],[200,'ml','coconut milk'],[1,'tbsp','pumpkin seeds'],[1,'pinch','salt']],
+  steps:[
+   {t:'Soften the onion and ginger in the oil for 5 minutes, then stir in the curry powder.',timer:300},
+   {t:'Add the pumpkin and stock and simmer for 15–20 minutes until soft.',timer:1080},
+   {t:'Blend until velvety and stir in most of the coconut milk.',w:'Coconut milk gives creaminess without dairy.'},
+   {t:'Toast the pumpkin seeds in a dry pan, then serve with a swirl of coconut milk and the seeds.'}]},
+ {id:'potatoleek',cuisine:'French',tagline:'Cheap and velvety, with only a few ingredients',art:'leeksoup',name:'Potato & Leek Soup',emoji:'🥔',bg:'#e6ead2',cat:'Soups',diff:'Easy',time:35,serves:4,tags:['student','parent','onepot'],
+  skills:['Washing leeks'],desc:'Leeks and potatoes cooked slowly in butter, then simmered and blended. Leave it chunky or make it smooth.',
+  ing:[[30,'g','butter'],[3,'','leeks, sliced'],[3,'','potatoes, diced'],[1,'l','vegetable stock'],[100,'ml','milk or cream'],[1,'handful','chives'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Wash the sliced leeks well in a bowl of water — grit hides between the layers.'},
+   {t:'Cook the leeks gently in the butter with the lid on for 10 minutes.',timer:600,w:'A lid lets them steam soft and sweet without browning.'},
+   {t:'Add the potatoes and stock and simmer for 15 minutes.',timer:900},
+   {t:'Blend, stir in the milk, season, and top with chives.'}]},
+ {id:'chickennoodle',cuisine:'American',tagline:'The bowl everyone wants when they’re ill',art:'noodlesoup',name:'Chicken Noodle Soup',emoji:'🍜',bg:'#f4ecc8',cat:'Soups',diff:'Easy',time:35,serves:4,tags:['parent','onepot','fit'],
+  skills:['Making a clear broth'],desc:'Chicken, carrot and celery in a clear, golden broth with egg noodles. Light but filling.',
+  ing:[[1,'tbsp','oil'],[1,'','onion, chopped'],[2,'','carrots, sliced'],[1,'stick','celery or leek, sliced'],[2,'cloves','garlic'],[1.5,'l','chicken stock'],[2,'','chicken breasts or 4 thighs'],[100,'g','egg noodles'],[1,'handful','parsley'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Soften the onion, carrot and celery in the oil for 6 minutes, then add the garlic.',timer:360},
+   {t:'Pour in the stock, add the chicken and simmer gently for 15 minutes.',timer:900,w:'A gentle simmer keeps the broth clear rather than cloudy.'},
+   {t:'Lift out the chicken and shred it.'},
+   {t:'Add the noodles and cook for 4 minutes, then return the chicken.',timer:240},
+   {t:'Season and finish with parsley.'}]},
+ {id:'minestrone',cuisine:'Italian',tagline:'A pot of vegetables, beans and pasta',art:'minestrone',name:'Minestrone',emoji:'🥣',bg:'#f0d9c0',cat:'Soups',diff:'Easy',time:40,serves:6,tags:['student','parent','onepot','fit'],
+  skills:['Layering vegetables'],desc:'A hearty Italian soup that uses up whatever vegetables you have, with beans and small pasta. Even better the next day.',
+  ing:[[2,'tbsp','olive oil'],[1,'','onion'],[2,'','carrots'],[1,'stick','celery'],[2,'cloves','garlic'],[1,'tin','chopped tomatoes'],[1.5,'l','vegetable stock'],[1,'tin','kidney or cannellini beans, drained'],[1,'','courgette or a handful of green beans'],[80,'g','small pasta'],[1,'handful','spinach or cabbage'],[1,'handful','grated parmesan']],
+  steps:[
+   {t:'Dice the onion, carrots and celery and soften in the oil for 8 minutes. Add the garlic.',timer:480},
+   {t:'Add the tomatoes and stock and simmer for 10 minutes.',timer:600},
+   {t:'Add the beans, courgette and pasta and simmer for 10 minutes more.',timer:600,w:'Pasta goes in last so it doesn’t turn mushy.'},
+   {t:'Stir in the greens, season, and serve with parmesan.'}]},
+ {id:'cornsoup',cuisine:'Chinese',tagline:'Chicken & sweetcorn soup with silky egg ribbons',art:'cornsoup',name:'Chicken & Sweetcorn Soup',emoji:'🌽',bg:'#f8eab0',cat:'Soups',diff:'Easy',time:20,serves:4,tags:['student','parent','quick','onepot'],
+  skills:['Making egg ribbons'],desc:'The Chinese-restaurant favourite: creamed and whole sweetcorn in chicken stock, thickened and swirled with beaten egg.',
+  ing:[[1,'l','chicken stock'],[1,'tin','creamed sweetcorn (or blended sweetcorn)'],[1,'tin','sweetcorn, drained'],[150,'g','cooked chicken, shredded'],[1,'tsp','grated ginger'],[1,'tbsp','soy sauce'],[2,'tbsp','cornflour mixed with 3 tbsp water'],[2,'','eggs, beaten'],[2,'','spring onions, sliced'],[1,'tsp','sesame oil']],
+  steps:[
+   {t:'Bring the stock, both sweetcorns, chicken, ginger and soy to a simmer.'},
+   {t:'Stir in the cornflour mixture and simmer for 2 minutes until slightly thick.',timer:120,w:'A thicker soup holds the egg in ribbons instead of sinking.'},
+   {t:'Turn off the heat. Pour in the egg in a thin stream while stirring slowly in one direction.'},
+   {t:'Finish with spring onions and a few drops of sesame oil.'}]},
+ {id:'malumiris',cuisine:'Sri Lankan',tagline:'Banana peppers stuffed with spicy fish and potato',art:'malumiris',name:'Malu Miris (Sri Lankan Stuffed Peppers)',emoji:'🌶️',bg:'#e3ecc2',cat:'Snacks',diff:'Medium',time:45,serves:4,tags:['parent'],
+  skills:['Battering and frying'],desc:'Mild banana peppers (malu miris) filled with a spiced tuna and potato mix, dipped in batter and fried until crisp. A favourite short eat.',
+  ing:[[8,'','banana peppers (malu miris)'],[1,'tin','tuna (or mackerel), drained'],[2,'','potatoes, boiled and mashed'],[1,'','small red onion, chopped'],[1,'','green chilli, chopped'],[1,'sprig','curry leaves, chopped'],[1,'tsp','chilli flakes'],[0.5,'','lime, juiced'],[1,'pinch','salt and pepper'],[null,'','Batter',1],[100,'g','plain flour'],[150,'ml','water'],[1,'pinch','turmeric'],[250,'ml','oil for frying']],
+  steps:[
+   {t:'Slit each pepper down one side and scrape out the seeds. Soak in salted water for 10 minutes to calm the heat.',timer:600},
+   {t:'Fry the onion, chilli and curry leaves in a little oil, then mix in the tuna, potato, chilli flakes, lime and seasoning.',timer:300},
+   {t:'Fill the peppers firmly with the mixture.'},
+   {t:'Whisk the flour, water and turmeric into a thick batter and coat each pepper.',w:'A thick batter seals the slit so the filling stays in.'},
+   {t:'Fry in hot oil, turning, until golden, about 4 minutes. Drain on paper.',timer:240}]}];
+RECIPES.push(...SOUPS);
+

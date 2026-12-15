@@ -728,6 +728,38 @@ Object.assign(ART,{
    ...sprinkle(27,14,50,82,100,16,(x,y)=>E(f1(x),f1(y),4.4,3,'#7a2a22')),...sprinkle(31,8,52,82,96,14,(x,y)=>C(f1(x),f1(y),2.6,'#8f3324',0)),
    P('M96 80 q14 -10 26 0 q-12 8 -26 0Z','#fbf8f2'),leaf(122,84,-30,11,'#4f8a3f'),leaf(126,86,30,10,'#5e9a4e'),chiliP(56,76,-30,'#d9473f',.8),steam(84,64),steam(108,58)]}
 });
+/* ---------- soups: each bowl looks different ---------- */
+const soupBowl=(body,band,soup)=>[...plate(100,132,86,16),...bowl(100,88,66,52,body,band),E(100,88,58,12,soup)];
+const swirl=(x,y,col='#fbf6ea')=>L(`M${x-18} ${y} q9 -8 18 0 q9 8 18 0`,col,3);
+Object.assign(ART,{
+ mushroomsoup:{n:'Mushroom soup',food:1,p:()=>[...soupBowl('#f3ede2','#8a6a4a','#c9a882'),swirl(96,88),
+   ...[[72,86],[122,84],[108,92]].flatMap(([x,y])=>[P(`M${x-8} ${y} Q${x} ${y-12} ${x+8} ${y}Z`,'#a07850'),R(x-2,y,4,5,1,'#e8d8bc')]),leaf(86,92,-20,9,'#5e8a4e'),steam(84,64),steam(110,58)]},
+ tomatosoup:{n:'Tomato soup',food:1,p:()=>[...soupBowl('#fbf8f2','#d9473f','#d9532f'),swirl(98,88),leaf(118,84,-30,12,'#3f7f3a'),leaf(122,86,30,11,'#4f8a3f'),
+   R(146,104,40,26,4,'#e9b96a','rotate(-14 166 117)'),R(146,112,40,6,2,'#f6d36a','rotate(-14 166 115)'),steam(86,64),steam(108,58)]},
+ chickensoup:{n:'Chicken soup',food:1,p:()=>[...soupBowl('#e8eef6','#7fa6c9','#f1e2b8'),
+   ...sprinkle(41,7,56,82,80,10,(x,y)=>R(f1(x),f1(y),9,6,2,'#fbf3dc')),...sprinkle(43,6,58,82,80,10,(x,y)=>C(f1(x),f1(y),3,'#e98a3a')),...sprinkle(45,8,56,82,84,10,(x,y)=>C(f1(x),f1(y),1.6,'#5e8a4e',0)),
+   R(150,60,8,60,4,'#d7cfc3','rotate(28 154 90)'),steam(86,64),steam(110,58)]},
+ broccolisoup:{n:'Broccoli soup',food:1,p:()=>[...soupBowl('#f3ede2','#5f9a4a','#9cc27a'),...brocc(84,86,.7),...brocc(110,84,.6),
+   L('M70 92 q6 -4 10 2 M118 90 q6 4 12 -2','#f2c23e',3),C(128,86,2.4,'#f2c23e',0),steam(86,62),steam(110,56)]},
+ pumpkinsoup:{n:'Pumpkin soup',food:1,p:()=>[shadow(100,150,74,9),E(100,112,74,38,'#e98a3a'),P('M54 84 Q52 140 100 146 Q148 140 146 84Z','#e98a3a'),
+   L('M78 88 Q74 120 82 142 M122 88 Q126 120 118 142 M100 90 V146','#c96f2a',2),E(100,84,48,12,'#c96f2a'),E(100,84,42,9,'#f2a23e'),swirl(98,84),
+   ...sprinkle(47,5,84,80,30,6,(x,y)=>E(f1(x),f1(y),3,1.6,'#e9e2c4')),R(96,56,8,16,3,'#6b8a3f','rotate(-12 100 64)'),leaf(110,62,-20,14,'#5e8a4e')]},
+ leeksoup:{n:'Potato & leek soup',food:1,p:()=>[...soupBowl('#3f6f9a','#cfe0ef','#efe9cf'),
+   ...[[76,86],[100,90],[122,84],[90,82]].flatMap(([x,y])=>[C(x,y,6,'#bcdc9a'),C(x,y,3,'#e7f2d6',0)]),...sprinkle(49,8,60,82,80,10,(x,y)=>R(f1(x),f1(y),5,1.4,1,'#4f8a3f')),steam(86,64),steam(110,58)]},
+ noodlesoup:{n:'Chicken noodle soup',food:1,p:()=>[...soupBowl('#f9f4ea','#d9473f','#f4d58a'),
+   ...[0,1,2].map(i=>L(`M${58+i*6} ${86+i*2} q12 -8 24 0 t24 0 t20 0`,'#fbefc0',2.4)),...sprinkle(51,5,60,82,80,10,(x,y)=>C(f1(x),f1(y),3.4,'#e98a3a')),
+   ...sprinkle(53,4,62,82,76,10,(x,y)=>R(f1(x),f1(y),8,5,2,'#fbf3dc')),leaf(118,84,-30,9,'#5e8a4e'),R(120,22,6,76,3,'#e0d7c8','rotate(20 123 60)'),steam(86,64)]},
+ minestrone:{n:'Minestrone',food:1,p:()=>[...soupBowl('#f3ede2','#6f9a5a','#c9643f'),
+   ...sprinkle(55,6,58,82,84,10,(x,y)=>E(f1(x),f1(y),4,2.6,'#8f3a2f')),...sprinkle(57,6,58,82,84,10,(x,y)=>R(f1(x),f1(y),6,4,1,'#f0c86a')),
+   ...sprinkle(59,5,58,82,84,10,(x,y)=>C(f1(x),f1(y),3,'#e98a3a')),...sprinkle(61,5,58,82,84,10,(x,y)=>C(f1(x),f1(y),3,'#7fb05a')),leaf(100,84,-20,11,'#3f7f3a'),steam(86,64),steam(110,58)]},
+ cornsoup:{n:'Sweetcorn soup',food:1,p:()=>[...soupBowl('#f4f1ea','#3f6f9a','#f2d36a'),L('M64 88 q12 -6 22 0 t22 0 t22 0','#fbf6e0',3),
+   ...sprinkle(63,12,58,82,84,10,(x,y)=>C(f1(x),f1(y),2.6,'#e8b830')),...sprinkle(65,7,58,82,84,10,(x,y)=>R(f1(x),f1(y),4,2,1,'#5e9a4e')),
+   P('M140 70 Q152 66 160 74 L150 98 Q144 98 140 94Z','#f4f1ea'),R(146,70,8,14,2,'#e8e2d6'),steam(86,64)]},
+ malumiris:{n:'Malu miris',food:1,p:()=>[...plate(100,112,90,38),
+   ...[[-12,78,92],[4,100,104],[-4,122,90]].flatMap(([rot,x,y])=>[P(`M${x-34} ${y} Q${x-30} ${y-14} ${x} ${y-12} Q${x+30} ${y-12} ${x+36} ${y-2} Q${x+30} ${y+10} ${x} ${y+8} Q${x-28} ${y+10} ${x-34} ${y}Z`,'#e0a64a',1,`rotate(${rot} ${x} ${y})`),
+     ...sprinkle(Math.round(x),4,x-24,y-8,46,12,(a,b)=>C(f1(a),f1(b),1.8,'#c47a2a',0)),R(x+32,y-6,10,6,3,'#6b8a3f',`rotate(${rot} ${x} ${y})`)]),
+   ...bowl(156,120,16,12,'#f3ede2'),E(156,120,13,4,'#d33a2c'),...limeW(46,124,9,0)]}
+});
 const FOOD_ART=Object.keys(ART).filter(k=>ART[k].food);
 const STICKERS=Object.keys(ART).filter(k=>!ART[k].food);
 
