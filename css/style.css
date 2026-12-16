@@ -1065,6 +1065,35 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 .kitcard p{font-size:1.25rem}
 @media print{.gearnav,.gearback,.mealtypes{display:none}.note.gear details{display:block}}
 
+/* ---------- cook on a budget ---------- */
+.costbox{margin:14px 0 4px;padding:8px 14px;border-radius:8px;background:rgba(143,163,124,.14);border:1.5px dashed rgba(91,70,54,.25)}
+.costbox summary{cursor:pointer;font:1.2rem var(--hand)}.costbox summary b{font-size:1.3rem}.costbox summary small{color:var(--ink2)}
+.costtab{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.costtab td{padding:3px 6px;border-bottom:1px dotted rgba(91,70,54,.22);vertical-align:top}.costtab td:last-child{text-align:right;white-space:nowrap}
+.costtab tr.nop td{color:var(--ink2);font-style:italic}.costtab tfoot td{font-weight:700;border:0}
+.budgetform{position:relative;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:center;max-width:980px;margin:0 auto 18px;padding:24px 26px;border-radius:6px;box-shadow:var(--shadow);background-color:#f8f1e2}
+.budgetform label{display:flex;align-items:center;gap:8px;font:700 1.45rem var(--hand)}
+.budgetform input{width:120px;font:700 1.4rem var(--hand);padding:4px 8px;border:0;border-bottom:2px dashed rgba(91,70,54,.4);background:transparent}
+.budgetform #bPeople{width:64px}.budgetform .cur{font-size:1.2rem;color:var(--ink2)}
+.budgetsum{text-align:center;font-size:1.5rem;margin-bottom:18px}
+.budgetgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px 20px;margin-bottom:40px}
+.bcard .polaroid{width:100%}.bcost{font:1.2rem var(--hand);margin:6px 2px}.bcost b{font-size:1.4rem}
+.bcost em{display:inline-block;margin-left:6px;padding:0 8px;border-radius:10px;font-style:normal;font-size:1rem;background:#f6d6cf}.bcost em.left{background:#dfeccf}
+.bcost small{display:block;color:var(--ink2);font-size:.95rem}
+.bcard details summary{cursor:pointer;font-size:1.1rem;color:var(--ink2)}.bcard.over{opacity:.82}
+.overh{grid-column:1/-1;text-align:center;font-size:1.5rem;margin-top:10px}
+.pricesec{max-width:980px;margin:0 auto 40px}.pricelinks{margin:8px 0 12px}.pricelinks a{color:inherit;font-weight:600}
+.pricesec .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.pricesec #pQ{flex:1;min-width:200px}
+.pricetab{width:100%;border-collapse:collapse;font-size:.95rem}
+.pricetab th{text-align:left;font:700 1.1rem var(--hand);border-bottom:2px solid rgba(91,70,54,.25);padding:4px 6px}
+.pricetab td{padding:4px 6px;border-bottom:1px dotted rgba(91,70,54,.22)}.pricetab input{width:100px;padding:3px 6px}
+.marketbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;max-width:980px;margin:-6px auto 12px;font-size:.95rem}
+.marketbar label{display:flex;align-items:center;gap:6px;font:700 1.15rem var(--hand)}.marketbar select{font:inherit;font-size:.95rem;padding:3px 6px;max-width:360px}
+.marketbar .hint{flex-basis:100%;text-align:center;margin:0}
+.costtab td.mk,.pricetab .mk{color:#2f6b3a}.costtab td.mk::before,.pricetab .mk::before{content:"\25CF  ";font-size:.6em;vertical-align:middle}.costtab td.mine{color:#8a4b1f}
+.stale{color:#a0402a;font-style:normal;font-weight:700}
+@media print{.costbox{display:none}}
+
 /* ---------- the shelf's second row: tabs that open one panel at a time ---------- */
 .shtabs{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:10px 18px;padding:14px 0 6px;border-top:2px dashed rgba(91,70,54,.18);margin-top:6px}
 .shtablist{display:flex;flex-wrap:wrap;gap:10px 12px}
@@ -1093,3 +1122,25 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 .slist li.sgroup.done .gname{text-decoration:line-through;text-decoration-color:rgba(91,70,54,.4)}
 .slist li:not(.sgroup):not(.hint){padding-left:10px}
 
+/* budget: a dish's prices open in a popup */
+.bpopbtn{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 14px;border:1.5px dashed rgba(91,70,54,.35);border-radius:999px;background:#fffaf0;font-size:1.1rem;color:var(--ink);cursor:pointer;transition:transform .15s}
+.bpopbtn:hover{transform:translateY(-1px);border-style:solid}
+.mcard.bpopcard{max-width:640px;width:min(640px,94vw);max-height:88vh;overflow:auto}
+.bpophead{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.bpopart{flex:none;width:110px}.bpopart svg{width:100%;height:auto}
+.bpophead h2{margin:0;font-size:2.2rem;line-height:1.1}.bpophead p{margin:4px 0 0;font-size:1.2rem}
+.bpop .left{color:#2f6b3a;font-style:normal}.bpop .overt{color:#a0402a;font-style:normal}
+.bpop .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* budget: the market picker is a luggage tag like "any level" */
+.marketbar .mklbl{font:700 1.3rem var(--hand);color:var(--ink2)}
+.mktpick{z-index:8}.mktpick .tagbtn{font-size:1.2rem}
+.mktpick .lvlmenu{min-width:290px;left:0;transform:rotate(-1deg)}
+.mktpick .lvlmenu button{width:100%;font-size:1.15rem;white-space:nowrap}
+.mktpick .lvlmenu button b{font-size:1rem;letter-spacing:0;min-width:24px}
+
+/* the town picker: a short list, then every town (scrolls), with a box to type a town */
+.mktpick .lvlmenu{max-height:min(420px,70vh);overflow:auto;min-width:300px}
+.mktpick .mksep{margin:8px 12px 2px;font-size:1rem;color:var(--ink2);border-top:1.5px dashed rgba(91,70,54,.25);padding-top:6px}
+.mktpick .mkfind{display:block;width:calc(100% - 24px);margin:4px 12px 6px;padding:4px 8px;font:1.1rem var(--hand);border:0;border-bottom:2px dashed rgba(91,70,54,.35);background:transparent}
+.mktpick .mktowns button[hidden]{display:none}

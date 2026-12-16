@@ -160,6 +160,7 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
       <div class="scaler">makes <button id="sM" aria-label="Fewer servings">−</button><b>${servings}</b><button id="sP" aria-label="More servings">+</button> serving${servings>1?'s':''}${servings!==(r.serves||1)?` <button class="reset" id="sR">reset</button>`:''}<span class="unitpick"><select id="uSys" aria-label="Measurements">${[['','as written'],['metric','metric (g, ml)'],['us','cups & ounces']].map(([v,n])=>`<option value="${v}"${(S.settings.units||'')===v?' selected':''}>${n}</option>`).join('')}</select><button class="reset" id="panBtn" title="Scale for a different pan">📏 ${panNote||'pan size'}</button></span></div>
       <ul class="ing" id="ing">${ingHTML(r)||'<li class="hint">No ingredients written yet.</li>'}</ul>
       <button class="btn sm" id="toList">🛒 add what I’m missing to my list</button>
+      ${typeof costHTML==='function'?costHTML(r,servings/(r.serves||1)*panK,servings):''}
     </section>
     <div class="rings" aria-hidden="true"></div>
     <section class="page right paper-${st.paper}" data-p="R">${cornerHTML(st)}
@@ -592,6 +593,7 @@ function tools(el){el.innerHTML=`<div class="pagehead"><h1 class="script">Kitche
       <div class="conv"><input id="tmName" placeholder="what’s cooking?" aria-label="Timer label"><input type="number" id="tmMin" value="5" min="0" step="any" style="width:80px" aria-label="Minutes"> min <button class="btn primary sm" id="tmAdd">start</button></div>
       <div class="conv"><button class="btn sm" data-qt="Soft egg|360">🥚 soft egg</button><button class="btn sm" data-qt="Pasta|600">🍝 pasta</button><button class="btn sm" data-qt="Tea|180">☕ tea</button></div><p class="hint">Timers keep ticking in the corner while you browse.</p></article>
     <a class="note fridgecard" href="#/fridge" style="--rot:1deg"><span class="tape t-mintstripe" style="--tr:4deg"></span><h2>🧺 What can I cook?</h2><p class="hand">Tick what’s in your fridge and cupboard — I’ll find the recipes you can make with the fewest things missing.</p><span class="btn primary sm">open my fridge →</span></a>
+    <a class="note fridgecard kitcard" href="#/budget" style="--rot:1.2deg"><span class="tape t-dots" style="--tr:3deg"></span><h2>💰 Cook on a budget</h2><p class="hand">Put in your budget and how many people: see what you can cook, with every ingredient priced. Change prices to match your shop.</p></a>
     <a class="note fridgecard kitcard" href="#/gear" style="--rot:-.8deg"><span class="tape t-floral" style="--tr:-3deg"></span><h2>📖 Kitchen kit guide</h2><p class="hand">Solo, grill or convection microwave? Fan, gas or OTG oven? Air fryer, rice cooker, pressure cooker… what yours is and how to use it.</p></a>
     <section class="swapsec wide"><h2 class="script">🔄 Ingredient swaps</h2>
       <input class="lined" id="subQ" placeholder="missing something? e.g. buttermilk" aria-label="Search swaps"><div class="swapgrid" id="subs"></div></section></div>`;
