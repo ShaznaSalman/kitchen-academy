@@ -687,6 +687,7 @@ function me(el,sec){const s=S.settings,favs=allRecipes().filter(r=>S.fav.include
           <div class="seasedit" id="seasEditRow"></div></div>
       </div><p class="hint">Each recipe page can also have its own paper, colours and stickers — open a recipe and tap <b>✿ Decorate</b>.</p></article>
     ${typeof accountCard==='function'?accountCard():''}
+    <article class="note paper-cream wide installnote" id="installCard" hidden></article>
     <article class="note paper-kraft wide"><h2>📦 Keep your journal safe</h2>
       <p class="hint">Your recipes and photos live in this browser on this device. Save a backup file now and then — you can open it on another computer too.</p>
       <div class="row"><button class="btn primary" id="exp">⬇ Save a backup</button><label class="btn">⬆ Open a backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
