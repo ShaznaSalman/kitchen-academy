@@ -14,7 +14,21 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('
 
 /* ---------- looks ---------- */
 function lookOf(r){const L=S.look[r.id]||{};const acc=CAT_LOOK[r.cat]||S.settings.accent;
-  return{style:{paper:S.settings.paper,accent:acc,tape:'gingham',corner:'gingham',font:S.settings.script,...(r.style||{}),...(L.style||{})},deco:L.deco||(r.mine?[]:(DEF_DECO[r.cat]||DEF_DECO.Snacks)).map(d=>({...d}))}}
+  return{style:{paper:S.settings.paper,accent:acc,tape:'gingham',corner:'gingham',font:S.settings.script,...(r.style||{}),...(L.style||{})},deco:L.deco||(r.mine?[]:defDeco(r))}}
+/* a recipe's starting stickers: its category's layout, with the ingredient spots showing
+   drawings of what's actually in it (a yoghurt bowl gets berries and honey, not flour and eggs) */
+const ING_ART=[[/sweet ?corn|corn on|\bcorn\b/,'corn'],[/chick ?peas?/,'chickpeas'],[/\beggs?\b/,'eggs'],[/tomato/,'tomato'],[/garlic/,'garlic'],[/onion|shallot/,'onion'],
+  [/chill?i(?! sauce)|jalape/,'chili'],[/\blemon/,'lemon'],[/\blime/,'lime'],[/carrot/,'carrot'],[/potato/,'potato'],[/broccoli/,'broccoli'],[/\bpeas\b|edamame/,'peas'],
+  [/banana/,'banana'],[/mushroom/,'mushroom'],[/avocado/,'avocado'],[/coconut/,'coconut'],[/honey/,'honey'],[/cinnamon/,'cinnamon'],[/ginger/,'ginger'],[/rosemary/,'rosemary'],
+  [/basil/,'basil'],[/\bmint/,'mint'],[/thyme/,'thyme'],[/coriander|cilantro/,'cilantro'],[/curry leaves/,'curryleaves'],[/strawberr/,'strawberry'],[/blueberr|berries/,'blueberries'],
+  [/cherr/,'cherries'],[/\bapple/,'apple'],[/mango/,'mango'],[/pineapple/,'pineapple'],[/cucumber/,'cucumber'],[/cabbage/,'cabbage'],[/aubergine|eggplant/,'eggplant'],
+  [/(?<!black |salt and |and )\bpeppers?\b(?! ?corn)/,'bellpepper'],[/cardamom/,'cardamom'],[/cumin/,'cumin'],[/turmeric/,'turmeric'],[/saffron/,'saffron'],[/nutmeg/,'nutmeg'],
+  [/(?<!corn ?|gram )flour/,'flour'],[/(?<!coconut |soya |oat |almond )milk/,'milk'],[/(?<!peanut )butter/,'butter'],[/\bolives\b/,'olive'],[/spinach|kale|lettuce|parsley/,'leaves']];
+const DECO_FOOD=new Set(['tomato','garlic','flour','milk','eggs','lemon','chili']);
+function ingArt(r){const out=[];for(const i of r.ing||[]){if(i[3])continue;const n=String(i[2]||'').toLowerCase();
+  for(const[re,k]of ING_ART)if(re.test(n)&&ART[k]&&!out.includes(k)){out.push(k);break}}return out}
+function defDeco(r){const base=(DEF_DECO[r.cat]||DEF_DECO.Snacks).map(d=>({...d})),pick=ingArt(r);let i=0;
+  return base.filter(d=>{if(d.k==='flowers'){d.k='leaves';return true}if(!DECO_FOOD.has(d.k))return true;if(i<pick.length){d.k=pick[i++];return true}return false})}
 function setLook(id,patch){S.look[id]={...(S.look[id]||{}),...patch};save()}
 
 /* ---------- recipes ---------- */
