@@ -1,17 +1,24 @@
 // Writes the content migrations from the app's built-in content (js/data.js):
 //   20261211000000_content.sql       recipes, swaps, lessons, cover themes and their dates
 //   20261213000000_more_content.sql  stamps, cuisines, units, densities, staples, sticker groups, look choices, settings
+//   20261217000000_easy_meals.sql    meal types on recipes, the easy-meal recipes, the kitchen kit guide
+//   20261218000000_soups_budget.sql  soups, and the ingredient price list for Cook on a budget
+//   20261219000000_market_prices.sql today's market prices (the update-prices function keeps them fresh)
 // Each holds the tables, their security rules and the starting rows.
 //   node tools/build-content-migration.mjs
 // Starting rows never overwrite rows that already exist, so it is safe to run the SQL again.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const data = new Function(readFileSync(new URL('js/data.js', root), 'utf8') + ';return{RECIPES,SUBS,LESSONS,SEASONS,SEASON_DATES,BADGES,CUI_IC,UNITS,DENS,STAPLES,STICKER_GROUPS,EMOJI,PAPERS,TABLES,CORNERS,TAPES,ART_STYLES,ACCENTS,TITLE_FONTS,HAND_FONTS,INKS,DUOS,PENS,COL_IC,CAT_LOOK,TABS,PREV_ART,TAPE_CYCLE,DEF_DECO}')();
+const data = new Function(readFileSync(new URL('js/data.js', root), 'utf8') + ';return{RECIPES,SUBS,LESSONS,SEASONS,SEASON_DATES,BADGES,CUI_IC,UNITS,DENS,STAPLES,STICKER_GROUPS,EMOJI,PAPERS,TABLES,CORNERS,TAPES,ART_STYLES,ACCENTS,TITLE_FONTS,HAND_FONTS,INKS,DUOS,PENS,COL_IC,CAT_LOOK,TABS,PREV_ART,TAPE_CYCLE,DEF_DECO,EASY_MEALS,MEAL_TYPES,GEAR,GEAR_GROUPS,SOUPS,PRICES,PRICE_LIST}')();
 const q = s => s == null ? 'null' : "'" + String(s).replace(/'/g, "''") + "'";
 const arr = a => a?.length ? `array[${a.map(q).join(', ')}]::text[]` : `'{}'::text[]`;
 const json = v => q(JSON.stringify(v)) + '::jsonb';
 const rows = (list, f) => list.map(f).join(',\n  ');
+
+// recipes from before meal types; the easy meals are added by their own migration
+const ORIGINAL = data.RECIPES.filter(r => !data.EASY_MEALS.includes(r) && !data.SOUPS.includes(r));
+const recipeRow = (r, sort, extra = []) => `(${[q(r.id), q(r.name), q(r.tagline || ''), q(r.desc || ''), q(r.cat), q(r.cuisine || ''), q(r.diff), r.time, r.serves, q(r.art), q(r.emoji || ''), q(r.bg), arr(r.skills), json(r.ing), json(r.steps), sort, ...extra].join(', ')})`;
 
 const sql = `-- =====================================================================
 -- Kitchen Academy — content the journal's owner can change without code
@@ -134,7 +141,7 @@ select * from (values
 where not exists (select 1 from public.season_dates);
 
 insert into public.library_recipes (id, name, tagline, description, category, cuisine, difficulty, minutes, serves, drawing, emoji, colour, skills, ingredients, steps, sort) values
-  ${rows(data.RECIPES, (r, i) => `(${[q(r.id), q(r.name), q(r.tagline || ''), q(r.desc || ''), q(r.cat), q(r.cuisine || ''), q(r.diff), r.time, r.serves, q(r.art), q(r.emoji || ''), q(r.bg), arr(r.skills), json(r.ing), json(r.steps), (i + 1) * 10].join(', ')})`)}
+  ${rows(ORIGINAL, (r, i) => `(${[q(r.id), q(r.name), q(r.tagline || ''), q(r.desc || ''), q(r.cat), q(r.cuisine || ''), q(r.diff), r.time, r.serves, q(r.art), q(r.emoji || ''), q(r.bg), arr(r.skills), json(r.ing), json(r.steps), (i + 1) * 10].join(', ')})`)}
 on conflict (id) do nothing;
 
 insert into public.swaps (missing, swap, icon, sort)
@@ -318,3 +325,212 @@ on conflict (key) do nothing;
 const out2 = new URL('supabase/migrations/20261213000000_more_content.sql', root);
 writeFileSync(out2, sql2);
 console.log('wrote', out2.pathname, (sql2.length / 1024).toFixed(1) + ' KB');
+
+// ---------------------------------------------------------------------------
+// drawings some easy meals had before they got their own (only replaced if nobody changed them since)
+const OLD_DRAWINGS = { slowcookerstew: 'carrot', lentilbolognese: 'tomato', aglioolio: 'garlic', muffinfrittatas: 'eggs', yoghurtbowl: 'blueberries', salmontray: 'dish', traybake: 'dish', tunapastabake: 'pie', jacketpotato: 'potato', stuffedpeppers: 'bellpepper', beanstoast: 'bread', bananapancakes: 'pancakes', mugmac: 'pasta', hiddenveg: 'pasta', eggfriedrice: 'wok', tofustirfry: 'wok', mugomelette: 'omelette', chickpeacurry: 'curry', ricecookerchicken: 'ricecurry', quesadilla: 'taco', fishfingertacos: 'taco', bakednuggets: 'friedchicken', pbsmoothie: 'milkshake', quinoabowl: 'salad', turkeychilli: 'soup' };
+const kinds = data.GEAR_GROUPS.map(g => g[0]), tagIds = data.MEAL_TYPES.map(t => t[0]);
+const sql3 = `-- =====================================================================
+-- Kitchen Academy — easy meals and the kitchen kit guide
+--
+--   library_recipes.tags  meal types: ${tagIds.join(', ')}
+--                         (the Easy meals buttons on the front page)
+--   library_recipes       ${data.EASY_MEALS.length} new recipes for students, busy parents, microwave cooks and workout days
+--   appliance_guides      the kitchen kit guide: kinds of microwave, oven, hob,
+--                         machine and pan, and how to use each one
+--
+-- Same rules as the other content tables: anyone may READ them, only the
+-- dashboard can change them. Safe to run again: it never overwrites your edits.
+--
+-- Generated by tools/build-content-migration.mjs from js/data.js.
+-- =====================================================================
+
+alter table public.library_recipes add column if not exists tags text[] not null default '{}';
+-- replaced each time, so a re-run picks up new meal types
+alter table public.library_recipes drop constraint if exists library_recipes_tags_check;
+alter table public.library_recipes add constraint library_recipes_tags_check check (cardinality(tags) <= 8 and tags <@ array[${tagIds.map(q).join(', ')}]::text[]);
+comment on column public.library_recipes.tags is 'meal types, any of: ${tagIds.join(', ')}';
+
+insert into public.library_recipes (id, name, tagline, description, category, cuisine, difficulty, minutes, serves, drawing, emoji, colour, skills, ingredients, steps, sort, tags) values
+  ${rows(data.EASY_MEALS, r => recipeRow(r, (data.RECIPES.indexOf(r) + 1) * 10, [arr(r.tags)]))}
+on conflict (id) do nothing;
+
+-- easy meals that first borrowed an ingredient drawing get their own
+update public.library_recipes l set drawing = v.drawing
+from (values
+  ${rows(data.EASY_MEALS.filter(r => OLD_DRAWINGS[r.id]), r => `(${q(r.id)}, ${q(OLD_DRAWINGS[r.id])}, ${q(r.art)})`)}
+) as v (id, old, drawing)
+where l.id = v.id and l.drawing = v.old;
+
+-- meal types for recipes that were already there (only where none are set yet)
+update public.library_recipes l set tags = v.tags
+from (values
+  ${rows(ORIGINAL.filter(r => r.tags), r => `(${q(r.id)}, ${arr(r.tags)})`)}
+) as v (id, tags)
+where l.id = v.id and l.tags = '{}';
+
+create table if not exists public.appliance_guides (
+  id        text primary key check (id ~ '^[a-z0-9_-]{1,40}$'),
+  kind      text not null check (kind in (${kinds.map(q).join(', ')})),
+  icon      text not null default '🍳' check (length(icon) <= 16),
+  name      text not null check (length(name) between 1 and 60),
+  what      text not null default '' check (length(what) <= 600),
+  best_for  text not null default '' check (length(best_for) <= 400),
+  how       text[] not null default '{}' check (cardinality(how) <= 12),
+  tips      text[] not null default '{}' check (cardinality(tips) <= 10),
+  avoid     text[] not null default '{}' check (cardinality(avoid) <= 10),
+  sort      int not null default 0,
+  active    boolean not null default true
+);
+comment on table  public.appliance_guides is 'The kitchen kit guide (Kitchen tools → Kitchen kit guide). kind: ${kinds.join(', ')}.';
+comment on column public.appliance_guides.how   is 'steps for using it, one per line';
+comment on column public.appliance_guides.avoid is 'safety warnings and things not to do';
+
+alter table public.appliance_guides enable row level security;
+drop policy if exists "anyone can read active guides" on public.appliance_guides;
+create policy "anyone can read active guides" on public.appliance_guides for select to anon, authenticated using (active);
+grant select on public.appliance_guides to anon, authenticated;
+revoke insert, update, delete, truncate on public.appliance_guides from anon, authenticated;
+
+insert into public.appliance_guides (id, kind, icon, name, what, best_for, how, tips, avoid, sort) values
+  ${rows(data.GEAR, (g, i) => `(${[q(g.id), q(g.g), q(g.icon), q(g.name), q(g.what), q(g.best), arr(g.how), arr(g.tips), arr(g.avoid), (i + 1) * 10].join(', ')})`)}
+on conflict (id) do nothing;
+`;
+const out3 = new URL('supabase/migrations/20261217000000_easy_meals.sql', root);
+writeFileSync(out3, sql3);
+console.log('wrote', out3.pathname, (sql3.length / 1024).toFixed(1) + ' KB');
+
+// ---------------------------------------------------------------------------
+const sql4 = `-- =====================================================================
+-- Kitchen Academy — soups, and the price list for Cook on a budget
+--
+--   library_recipes    ${data.SOUPS.length} new recipes: cream soups, broths and malu miris
+--   ingredient_prices  what ingredients cost; the app works out each recipe's cost from it
+--   app_settings       'price_list': the currency, when the prices were last checked, and a note
+--
+-- Prices are starter estimates in Sri Lankan rupees. Update them in Supabase →
+-- Table Editor → ingredient_prices, e.g. from the Central Bank's daily price report.
+-- keywords: words that pick an item out of an ingredient line; the longest match wins
+-- (so "coconut milk" beats "milk"). unit: what the price is for (kg, l, each, tin, pack);
+-- piece_grams: how much one piece weighs, for things counted in a recipe (2 onions).
+--
+-- Run it after 20261217000000_easy_meals.sql. Safe to run again: it keeps your edits.
+-- Generated by tools/build-content-migration.mjs from js/data.js.
+-- =====================================================================
+
+insert into public.library_recipes (id, name, tagline, description, category, cuisine, difficulty, minutes, serves, drawing, emoji, colour, skills, ingredients, steps, sort, tags) values
+  ${rows(data.SOUPS, r => recipeRow(r, (data.RECIPES.indexOf(r) + 1) * 10, [arr(r.tags)]))}
+on conflict (id) do nothing;
+
+-- the red lentil soup moves to the new Soups shelf
+update public.library_recipes set category = 'Soups' where id = 'lentilsoup' and category = 'Mains';
+
+create table if not exists public.ingredient_prices (
+  id           text primary key check (id ~ '^[a-z0-9_-]{1,40}$'),
+  name         text not null check (length(name) between 1 and 60),
+  keywords     text[] not null check (cardinality(keywords) between 1 and 40),
+  unit         text not null check (unit in ('kg', 'l', 'each', 'tin', 'pack')),
+  price        numeric not null check (price >= 0 and price < 1000000000),
+  piece_grams  numeric check (piece_grams > 0 and piece_grams <= 100000),
+  sort         int not null default 0,
+  active       boolean not null default true
+);
+comment on table  public.ingredient_prices is 'Ingredient prices for Cook on a budget. Each person can also set their own prices in the app.';
+comment on column public.ingredient_prices.keywords    is 'lower-case words found in ingredient lines, e.g. {onion,onions}; the longest match wins';
+comment on column public.ingredient_prices.unit        is 'what price is for: kg, l, each, tin or pack';
+comment on column public.ingredient_prices.piece_grams is 'grams in one piece, for ingredients counted in recipes (2 onions) or sold by the piece';
+
+alter table public.ingredient_prices enable row level security;
+drop policy if exists "anyone can read active prices" on public.ingredient_prices;
+create policy "anyone can read active prices" on public.ingredient_prices for select to anon, authenticated using (active);
+grant select on public.ingredient_prices to anon, authenticated;
+revoke insert, update, delete, truncate on public.ingredient_prices from anon, authenticated;
+
+insert into public.ingredient_prices (id, name, keywords, unit, price, piece_grams, sort) values
+  ${rows(data.PRICES, (it, i) => `(${[q(it.id), q(it.n), arr(it.k), q(it.u), it.p, it.g ?? 'null', (i + 1) * 10].join(', ')})`)}
+on conflict (id) do nothing;
+
+alter table public.app_settings drop constraint if exists app_settings_key_check;
+alter table public.app_settings add constraint app_settings_key_check check (key in ('preview_drawings', 'tape_cycle', 'default_stickers', 'price_list'));
+insert into public.app_settings (key, value, description) values
+  ('price_list', ${json(data.PRICE_LIST)}, 'Cook on a budget: currency (e.g. Rs), updated (when you last checked the prices) and source (a note shown above the price list)')
+on conflict (key) do nothing;
+`;
+const out4 = new URL('supabase/migrations/20261218000000_soups_budget.sql', root);
+writeFileSync(out4, sql4);
+console.log('wrote', out4.pathname, (sql4.length / 1024).toFixed(1) + ' KB');
+
+// ---------------------------------------------------------------------------
+// today's market prices: the update-prices job fills this table (the Central Bank's report each weekday,
+// HARTI's bulletin each week); the starting rows come from the reports in tests/fixtures, so the app has
+// something before the first run
+const { readReport, toPrices, readHarti, hartiPrices, MARKETS } = await import(new URL('supabase/functions/update-prices/parse.js', root));
+const report = readReport(JSON.parse(readFileSync(new URL('tests/fixtures/cbsl_20261216_fine.json', root), 'utf8')).items);
+const harti = readHarti(JSON.parse(readFileSync(new URL('tests/fixtures/harti_w47_fine.json', root), 'utf8')).pages);
+const seed = [...toPrices(report, data.PRICES).map(x => ({ ...x, src: 'cbsl', d: report.date })), ...hartiPrices(harti, data.PRICES).map(x => ({ ...x, src: 'harti', d: harti.date }))];
+const sql5 = `-- =====================================================================
+-- Kitchen Academy — today's market prices for Cook on a budget
+--
+--   market_prices  retail prices per market from two government reports:
+--     cbsl   the Central Bank of Sri Lanka's Daily Price Report (Pettah, Narahenpita, Dambulla, Negombo)
+--     harti  HARTI's Weekly Food Commodities Bulletin (about 35 markets: Kandy, Kegalle, Badulla, Jaffna…)
+--   ingredient_prices  any price items added since 20261218 (pork, mutton, beetroot, okra)
+--
+-- The update-prices function (supabase/functions/update-prices) reads the reports and writes
+-- them here; see BACKEND.md → "Live market prices" to switch it on. The app uses the market
+-- nearest the cook (or the town they choose) and falls back to ingredient_prices for
+-- everything the reports don't cover.
+-- Starting rows: Central Bank ${report.date} and HARTI week ${harti.week} (to ${harti.date}), ${seed.length} prices.
+--
+-- Run it after 20261218000000_soups_budget.sql. Safe to run again, and safe if you ran an
+-- earlier version of this file: it brings the table up to date and keeps its rows.
+-- Generated by tools/build-content-migration.mjs.
+-- =====================================================================
+
+insert into public.ingredient_prices (id, name, keywords, unit, price, piece_grams, sort) values
+  ${rows(data.PRICES, (it, i) => `(${[q(it.id), q(it.n), arr(it.k), q(it.u), it.p, it.g ?? 'null', (i + 1) * 10].join(', ')})`)}
+on conflict (id) do nothing;
+-- avocados are now priced by weight as well as by the piece
+update public.ingredient_prices set piece_grams = 200 where id = 'avocado' and piece_grams is null;
+
+create table if not exists public.market_prices (
+  price_id     text not null references public.ingredient_prices(id) on delete cascade,
+  market       text not null,
+  source       text not null default 'cbsl',
+  price        numeric not null check (price >= 0 and price < 1000000000),
+  report_item  text check (length(report_item) <= 120),
+  reported_on  date not null,
+  updated_at   timestamptz not null default now()
+);
+-- bring an older copy of the table up to date
+alter table public.market_prices add column if not exists source text not null default 'cbsl';
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'market_prices' and column_name = 'cbsl_item') then
+    alter table public.market_prices rename column cbsl_item to report_item;
+  end if;
+end $$;
+alter table public.market_prices drop constraint if exists market_prices_market_check;
+alter table public.market_prices add constraint market_prices_market_check check (market ~ '^[a-z0-9_-]{1,40}$');
+alter table public.market_prices drop constraint if exists market_prices_source_check;
+alter table public.market_prices add constraint market_prices_source_check check (source in ('cbsl', 'harti'));
+alter table public.market_prices drop constraint if exists market_prices_pkey;
+alter table public.market_prices add constraint market_prices_pkey primary key (price_id, market, source);
+
+comment on table  public.market_prices is 'Retail prices per market from the Central Bank daily price report (cbsl) and the HARTI weekly bulletin (harti), in the units of ingredient_prices. Written by the update-prices function.';
+comment on column public.market_prices.market      is 'market id, e.g. pettah, kandy (the app knows their names and places)';
+comment on column public.market_prices.report_item is 'the report row(s) or column(s) the price came from; several are averaged, e.g. Samba, Nadu → rice';
+comment on column public.market_prices.reported_on is 'the date of the report (for HARTI, the last day of its week)';
+
+alter table public.market_prices enable row level security;
+drop policy if exists "anyone can read market prices" on public.market_prices;
+create policy "anyone can read market prices" on public.market_prices for select to anon, authenticated using (true);
+grant select on public.market_prices to anon, authenticated;
+revoke insert, update, delete, truncate on public.market_prices from anon, authenticated;
+
+insert into public.market_prices (price_id, market, source, price, report_item, reported_on) values
+  ${rows(seed, x => `(${[q(x.price_id), q(x.market), q(x.src), x.price, q(x.source.slice(0, 120)), q(x.d)].join(', ')})`)}
+on conflict (price_id, market, source) do nothing;
+`;
+const out5 = new URL('supabase/migrations/20261219000000_market_prices.sql', root);
+writeFileSync(out5, sql5);
+console.log('wrote', out5.pathname, (sql5.length / 1024).toFixed(1) + ' KB');
