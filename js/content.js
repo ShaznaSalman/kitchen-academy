@@ -15,7 +15,7 @@ const Content=(()=>{
   const CK='kitchenAcademyContent',FRESH=10*60e3,ID=/^[A-Za-z0-9_-]{1,80}$/,DAY=/^\d{4}-\d{2}-\d{2}$/,HEX=/^#[0-9a-f]{3,8}$/i,HEX6=/^#[0-9a-f]{6}$/i,FONT=/^[A-Za-z0-9 ]{2,40}$/;
   const clone=v=>JSON.parse(JSON.stringify(v));
   /* the copy the app ships with, taken before anything changes it */
-  const BUILT=clone({RECIPES,SUBS,LESSONS,SEASONS,SEASON_DATES,BADGES,CUI_IC,UNITS,DENS,STAPLES,STICKER_GROUPS,EMOJI,PAPERS,TABLES,CORNERS,TAPES,ART_STYLES,
+  const BUILT=clone({RECIPES,GEAR,PRICES,PRICE_LIST,SUBS,LESSONS,SEASONS,SEASON_DATES,BADGES,CUI_IC,UNITS,DENS,STAPLES,STICKER_GROUPS,EMOJI,PAPERS,TABLES,CORNERS,TAPES,ART_STYLES,
     ACCENTS,TITLE_FONTS,HAND_FONTS,INKS,DUOS,PENS,COL_IC,CAT_LOOK,TABS,PREV_ART,TAPE_CYCLE,DEF_DECO});
   let lastFetch=0;
   const str=(v,n)=>typeof v==='string'?v.slice(0,n):'',arr=v=>Array.isArray(v)?v:[],
@@ -24,11 +24,23 @@ const Content=(()=>{
 
   /* ---------- table rows → the shapes the app uses (anything odd is dropped) ---------- */
   function recipe(r){if(!r||!ID.test(r.id||'')||!str(r.name,120).trim())return null;
-    return{id:r.id,cuisine:str(r.cuisine,40),tagline:str(r.tagline,200),art:ART[r.drawing]?r.drawing:'flowers',name:str(r.name,120),emoji:str(r.emoji,16),
+    return{id:r.id,cuisine:str(r.cuisine,40),tagline:str(r.tagline,200),art:ART[r.drawing]?r.drawing:(BUILT.RECIPES.find(b=>b.id===r.id&&ART[b.art])?.art||'dish'),name:str(r.name,120),emoji:str(r.emoji,16),
       bg:HEX.test(r.colour||'')?r.colour:'#f3ead6',cat:str(r.category,30),diff:['Easy','Medium','Hard'].includes(r.difficulty)?r.difficulty:'Easy',
       time:int(r.minutes,0,10000,30),serves:int(r.serves,1,100,4),skills:arr(r.skills).map(v=>str(v,60)).filter(Boolean),desc:str(r.description,600),
       ing:arr(r.ingredients).filter(Array.isArray).map(i=>{const o=[num(i[0]),str(i[1],24),str(i[2],240)];if(i[3])o.push(1);return o}).filter(i=>i[2]),
-      steps:arr(r.steps).filter(s=>s&&typeof s.t==='string'&&s.t).map(s=>{const o={t:str(s.t,1200)},t=int(s.timer,1,86400,0);if(typeof s.w==='string')o.w=str(s.w,800);if(t)o.timer=t;return o})}}
+      steps:arr(r.steps).filter(s=>s&&typeof s.t==='string'&&s.t).map(s=>{const o={t:str(s.t,1200)},t=int(s.timer,1,86400,0);if(typeof s.w==='string')o.w=str(s.w,800);if(t)o.timer=t;return o}),
+      ...tagsOf(r.tags)}}
+  /* meal types (student, microwave…): only ones the app knows, each once */
+  const tagsOf=v=>{const t=[...new Set(arr(v).filter(k=>MEAL_TYPES.some(m=>m[0]===k)))];return t.length?{tags:t}:{}};
+  const GROUPS=['microwave','oven','hob','machine','tool'],lines=(v,n)=>arr(v).map(x=>str(x,400).trim()).filter(Boolean).slice(0,n);
+  function price(r){if(!r||!/^[a-z0-9_-]{1,40}$/.test(r.id||'')||!str(r.name,60).trim())return null;
+    const p=fin(r.price,0,1e9),u=['kg','l','each','tin','pack'].includes(r.unit)?r.unit:null,k=[...new Set(arr(r.keywords).map(w=>str(w,40).toLowerCase().trim()).filter(Boolean))].slice(0,40);
+    if(p==null||!u||!k.length)return null;const o={id:r.id,n:str(r.name,60),k,u,p},g=fin(r.piece_grams,.01,1e5);if(g!=null)o.g=g;return o}
+  /* today's market prices (written each weekday by the update-prices job from the Central Bank's report) */
+  function market(r){if(!r||!/^[a-z0-9_-]{1,40}$/.test(r.price_id||'')||!MARKETS[r.market])return null;const p=fin(r.price,0,1e9);
+    if(p==null||!DAY.test(r.reported_on||''))return null;return{id:r.price_id,m:r.market,s:r.source==='harti'?'harti':'cbsl',p,d:r.reported_on,src:str(r.report_item??r.cbsl_item,120)}}
+  function gear(r){if(!r||!/^[a-z0-9_-]{1,40}$/.test(r.id||'')||!GROUPS.includes(r.kind)||!str(r.name,60).trim())return null;
+    return{id:r.id,g:r.kind,icon:str(r.icon,16)||'🍳',name:str(r.name,60),what:str(r.what,600),best:str(r.best_for,400),how:lines(r.how,12),tips:lines(r.tips,10),avoid:lines(r.avoid,10)}}
   const swap=r=>r&&str(r.missing,120)&&str(r.swap,400)?[str(r.missing,120),str(r.swap,400),str(r.icon,16)||'🔄']:null;
   function lesson(r){if(!r||!ID.test(r.id||'')||!str(r.title,80))return null;
     const q=arr(r.quiz).filter(x=>x&&typeof x.q==='string'&&Array.isArray(x.o)&&x.o.length>1).map(x=>{const o=x.o.slice(0,6).map(v=>str(String(v),200));return{q:str(x.q,300),o,a:int(x.a,0,o.length-1,0)}});
@@ -72,11 +84,15 @@ const Content=(()=>{
       case'default_stickers':{if(!v||typeof v!=='object'||Array.isArray(v))return null;const o={};
         for(const[cat,list]of Object.entries(v).slice(0,40)){const L=arr(list).filter(d=>d&&typeof d.k==='string'&&ART[d.k]).slice(0,20).map(d=>({k:d.k,p:d.p==='R'?'R':'L',x:fin(d.x,-50,150)??50,y:fin(d.y,-50,150)??50,s:fin(d.s,.1,5)??1,r:fin(d.r,-360,360)??0}));
           if(L.length&&cat.length<=30)o[cat]=L}
-        return Object.keys(o).length?['DEF_DECO',o]:null}}
+        return Object.keys(o).length?['DEF_DECO',o]:null}
+      case'price_list':{if(!v||typeof v!=='object'||Array.isArray(v))return null;return['PRICE_LIST',{currency:str(v.currency,8)||'Rs',updated:str(v.updated,20),source:str(v.source,300)}]}}
     return null}
 
   function parse(raw){const L=(rows,f)=>arr(rows).map(f).filter(Boolean);
-    return{recipes:L(raw.recipes,recipe),swaps:L(raw.swaps,swap),lessons:L(raw.lessons,lesson),seasons:L(raw.seasons,theme),dates:L(raw.dates,dateRow),
+    const rs=arr(raw.recipes);if(rs.length&&rs.every(r=>r&&'sort' in r&&!('tags' in r))){/* the table is older than meal types: keep the built-in ones until its SQL is run */
+      const tg=Object.fromEntries(BUILT.RECIPES.filter(r=>r.tags).map(r=>[r.id,r.tags]));
+      raw={...raw,recipes:[...rs.map(r=>r&&tg[r.id]?{...r,tags:tg[r.id]}:r),...BUILT.RECIPES.filter(b=>b.tags&&!rs.some(r=>r?.id===b.id)).map(b=>({id:b.id,name:b.name,tagline:b.tagline,description:b.desc,category:b.cat,cuisine:b.cuisine,difficulty:b.diff,minutes:b.time,serves:b.serves,drawing:b.art,emoji:b.emoji,colour:b.bg,skills:b.skills,ingredients:b.ing,steps:b.steps,tags:b.tags}))]}}
+    return{recipes:L(raw.recipes,recipe),gear:L(raw.gear,gear),prices:L(raw.prices,price),markets:L(raw.markets,market),swaps:L(raw.swaps,swap),lessons:L(raw.lessons,lesson),seasons:L(raw.seasons,theme),dates:L(raw.dates,dateRow),
       badges:L(raw.badges,badge),cuisines:L(raw.cuisines,cuisine),units:L(raw.units,unit),densities:L(raw.densities,density),staples:L(raw.staples,staple),
       groups:L(raw.groups,group),options:L(raw.options,option),settings:L(raw.settings,setting)}}
 
@@ -89,6 +105,9 @@ const Content=(()=>{
     for(const f of extra){loaded.add(f);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+'&display=swap';document.head.appendChild(l)}}
   function apply(c){c=c||{};const B=k=>clone(BUILT[k]),has=v=>v&&v.length;
     fill(RECIPES,has(c.recipes)?c.recipes:B('RECIPES'));
+    fill(GEAR,has(c.gear)?c.gear:B('GEAR'));
+    fill(PRICES,has(c.prices)?c.prices:B('PRICES'));
+    fill(MARKET_PRICES,has(c.markets)?c.markets:[]);
     fill(SUBS,has(c.swaps)?c.swaps:B('SUBS'));
     fill(LESSONS,has(c.lessons)?c.lessons:B('LESSONS'));
     swapObj(SEASONS,has(c.seasons)?Object.fromEntries(c.seasons):B('SEASONS'));
@@ -111,7 +130,7 @@ const Content=(()=>{
     {const L=of('category_accent').filter(o=>ACCENTS[o.v]);swapObj(CAT_LOOK,L.length?Object.fromEntries(L.map(o=>[o.id,o.v])):B('CAT_LOOK'))}
     /* single settings */
     const set=Object.fromEntries(arr(c.settings));
-    fill(PREV_ART,set.PREV_ART||B('PREV_ART'));fill(TAPE_CYCLE,set.TAPE_CYCLE||B('TAPE_CYCLE'));swapObj(DEF_DECO,set.DEF_DECO||B('DEF_DECO'));
+    fill(PREV_ART,set.PREV_ART||B('PREV_ART'));fill(TAPE_CYCLE,set.TAPE_CYCLE||B('TAPE_CYCLE'));swapObj(DEF_DECO,set.DEF_DECO||B('DEF_DECO'));swapObj(PRICE_LIST,set.PRICE_LIST||B('PRICE_LIST'));
     loadFonts();
     if(typeof drawTabs==='function'){drawTabs();if(typeof renderHeader==='function')renderHeader()}}
   const window_={PAPERS,TABLES,CORNERS,TAPES,ACCENTS,ART_STYLES,TABS,TITLE_FONTS,HAND_FONTS,INKS,DUOS,PENS,COL_IC};

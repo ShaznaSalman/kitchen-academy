@@ -68,7 +68,7 @@ const Cloud=(()=>{
 
     /* ---------- content the owner edits in the dashboard (anyone may read it) ---------- */
     async content(){/* every content table, in the order the owner set */
-      const T={seasons:['seasons','sort,id'],dates:['season_dates','priority,id'],recipes:['library_recipes','sort,id'],swaps:['swaps','sort,id'],lessons:['lessons','sort,id'],
+      const T={seasons:['seasons','sort,id'],dates:['season_dates','priority,id'],recipes:['library_recipes','sort,id'],gear:['appliance_guides','sort,id'],prices:['ingredient_prices','sort,id'],markets:['market_prices','price_id,market,source'],swaps:['swaps','sort,id'],lessons:['lessons','sort,id'],
         badges:['badges','sort,id'],cuisines:['cuisines','sort,name'],units:['units','sort,id'],densities:['ingredient_densities','sort,ingredient'],staples:['pantry_staples','sort,name'],
         groups:['sticker_groups','sort,id'],options:['style_options','kind,sort,id'],settings:['app_settings','key']};
       const get=([t,o])=>o.split(',').reduce((q,c)=>q.order(c,{ascending:true}),client().from(t).select('*')).then(ok);

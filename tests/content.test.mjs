@@ -12,13 +12,13 @@ for (const f of readdirSync(new URL('supabase/migrations/', root)).sort()) await
 
 const anon = async sql => { await db.exec(`set role anon;`); try { return (await db.query(sql)).rows } finally { await db.exec('reset role;') } };
 const asJson = (t, order) => anon(`select to_jsonb(x) as j from public.${t} x order by ${order}`).then(r => r.map(x => x.j));
-const NAMES = 'RECIPES,SUBS,LESSONS,SEASONS,SEASON_DATES,BADGES,CUI_IC,UNITS,DENS,STAPLES,STICKER_GROUPS,EMOJI,PAPERS,TABLES,CORNERS,TAPES,ART_STYLES,ACCENTS,TITLE_FONTS,HAND_FONTS,INKS,DUOS,PENS,COL_IC,CAT_LOOK,TABS,PREV_ART,TAPE_CYCLE,DEF_DECO';
+const NAMES = 'RECIPES,GEAR,PRICES,PRICE_LIST,SUBS,LESSONS,SEASONS,SEASON_DATES,BADGES,CUI_IC,UNITS,DENS,STAPLES,STICKER_GROUPS,EMOJI,PAPERS,TABLES,CORNERS,TAPES,ART_STYLES,ACCENTS,TITLE_FONTS,HAND_FONTS,INKS,DUOS,PENS,COL_IC,CAT_LOOK,TABS,PREV_ART,TAPE_CYCLE,DEF_DECO';
 const builtIn = () => new Function(read('js/data.js') + `;return{${NAMES}}`)();
 // the app's built-in data plus its content loader, with every drawing name treated as known
 const app = new Function('ART', 'localStorage', read('js/data.js') + ';' + read('js/content.js') + `;return{Content,G:{${NAMES}}}`)(
   new Proxy({}, { get: () => ({}) }), { getItem: () => null, setItem() {} });
 const Content = app.Content;
-const TABLES = { seasons: 'seasons', dates: 'season_dates', recipes: 'library_recipes', swaps: 'swaps', lessons: 'lessons', badges: 'badges', cuisines: 'cuisines', units: 'units',
+const TABLES = { seasons: 'seasons', dates: 'season_dates', recipes: 'library_recipes', gear: 'appliance_guides', prices: 'ingredient_prices', swaps: 'swaps', lessons: 'lessons', badges: 'badges', cuisines: 'cuisines', units: 'units',
   densities: 'ingredient_densities', staples: 'pantry_staples', groups: 'sticker_groups', options: 'style_options', settings: 'app_settings' };
 const ORDER = { seasons: 'sort', dates: 'priority, id', options: 'kind, sort, id', settings: 'key', cuisines: 'sort, name', densities: 'sort', staples: 'sort' };
 const rawAll = async () => Object.fromEntries(await Promise.all(Object.entries(TABLES).map(async ([k, t]) => [k, await asJson(t, ORDER[k] || 'sort, id')])));
@@ -120,4 +120,111 @@ test('odd look choices are cleaned up by the app', () => {
   assert.deepEqual(c.badges, [{ id: 'x', ic: '🏅', t: 'X', d: '', rule: 'cooked', n: 1 }]);
   assert.deepEqual(c.groups, [['festive', 'Festive', ['holly']]]);
   assert.deepEqual(c.settings, [['DEF_DECO', { Mains: [{ k: 'spoon', p: 'L', x: 50, y: 50, s: 1, r: 0 }] }]]);
+});
+
+test('easy meals: meal types survive the trip, the old table still shows them, and the guide round-trips', async () => {
+  const b = builtIn(), c = await fetchAll();
+  const tagged = c.recipes.filter(r => r.tags);
+  assert.ok(tagged.length >= 15 && tagged.some(r => r.tags.includes('microwave')) && tagged.some(r => r.id === 'omelette'));
+  assert.deepEqual(c.gear, b.GEAR);
+  // a table from before meal types (no tags column, no new recipes) still gives the built-in meal types and recipes
+  const raw = await rawAll(), easy = new Set(b.RECIPES.filter(r => r.sort === undefined && ['stunoodles', 'mugcake'].includes(r.id)).map(r => r.id));
+  raw.recipes = raw.recipes.filter(r => !['stunoodles', 'mugcake', 'traybake'].includes(r.id)).map(({ tags, ...r }) => r);
+  const old = Content.parse(raw);
+  assert.deepEqual(old.recipes.map(r => r.id).sort(), b.RECIPES.map(r => r.id).sort());
+  assert.deepEqual(old.recipes.find(r => r.id === 'mugcake'), b.RECIPES.find(r => r.id === 'mugcake'));
+  assert.deepEqual(old.recipes.find(r => r.id === 'omelette').tags, ['student', 'quick']);
+  // once the column exists, the owner's choices win (even no tags, and deleted recipes stay deleted)
+  const now = await rawAll(); now.recipes = now.recipes.filter(r => r.id !== 'mugcake').map(r => r.id === 'omelette' ? { ...r, tags: [] } : r);
+  const n = Content.parse(now);
+  assert.ok(!n.recipes.some(r => r.id === 'mugcake')); assert.equal(n.recipes.find(r => r.id === 'omelette').tags, undefined);
+  void easy;
+});
+
+test('meal types and the guide are checked by the database and cleaned by the app', async () => {
+  for (const sql of [`update public.library_recipes set tags = '{caviar}' where id = 'pasta'`,
+    `insert into public.appliance_guides (id, kind, name) values ('x', 'spaceship', 'Warp oven')`,
+    `insert into public.appliance_guides (id, kind, name) values ('Bad id!', 'oven', 'Oven')`])
+    await assert.rejects(db.exec(sql));
+  for (const role of ['anon', 'authenticated']) {
+    await db.exec(`set role ${role};`);
+    try { await assert.rejects(db.exec(`insert into public.appliance_guides (id, kind, name) values ('x', 'oven', 'x')`)); await assert.rejects(db.exec(`update public.appliance_guides set name = 'hacked'`)); }
+    finally { await db.exec('reset role;'); }
+  }
+  await db.exec(`update public.appliance_guides set active = false where id = 'airfryer'`);
+  assert.ok(!(await fetchAll()).gear.some(g => g.id === 'airfryer'));
+  await db.exec(`update public.appliance_guides set active = true where id = 'airfryer'`);
+  const c = Content.parse({ recipes: [{ id: 'x', name: 'X', tags: ['student', 'student', 'caviar', 7], ingredients: [], steps: [] }],
+    gear: [{ id: 'a', kind: 'oven', name: 'A', how: ['one', '', 5, '  '], tips: 'nope' }, { id: 'b', kind: 'rocket', name: 'B' }, { id: 'c', kind: 'hob' }] });
+  assert.deepEqual(c.recipes[0].tags, ['student']);
+  assert.deepEqual(c.gear, [{ id: 'a', g: 'oven', icon: '🍳', name: 'A', what: '', best: '', how: ['one'], tips: [], avoid: [] }]);
+});
+
+test('running the easy-meals SQL again keeps dashboard edits', async () => {
+  await db.exec(`update public.library_recipes set tags = '{parent}' where id = 'omelette'; update public.appliance_guides set name = 'My microwave' where id = 'solo';`);
+  await db.exec(read('supabase/migrations/20261217000000_easy_meals.sql'));
+  const r = await anon(`select tags from public.library_recipes where id = 'omelette'`), g = await anon(`select name from public.appliance_guides where id = 'solo'`);
+  assert.deepEqual(r[0].tags, ['parent']); assert.equal(g[0].name, 'My microwave');
+  await db.exec(`update public.library_recipes set tags = '{student,quick}' where id = 'omelette'; update public.appliance_guides set name = 'Solo (basic) microwave' where id = 'solo';`);
+});
+
+test('the price list round-trips, is read-only for visitors, and odd rows are cleaned up', async () => {
+  const b = builtIn(), c = await fetchAll();
+  assert.deepEqual(c.prices, b.PRICES);
+  assert.deepEqual(Object.fromEntries(c.settings)['PRICE_LIST'], b.PRICE_LIST);
+  for (const role of ['anon', 'authenticated']) {
+    await db.exec(`set role ${role};`);
+    try { await assert.rejects(db.exec(`update public.ingredient_prices set price = 1`)); await assert.rejects(db.exec(`insert into public.ingredient_prices (id, name, keywords, unit, price) values ('x', 'x', '{x}', 'kg', 1)`)); }
+    finally { await db.exec('reset role;'); }
+  }
+  for (const sql of [`insert into public.ingredient_prices (id, name, keywords, unit, price) values ('x', 'X', '{x}', 'bucket', 1)`,
+    `insert into public.ingredient_prices (id, name, keywords, unit, price) values ('y', 'Y', '{y}', 'kg', -5)`,
+    `insert into public.ingredient_prices (id, name, keywords, unit, price) values ('z', 'Z', '{}', 'kg', 5)`])
+    await assert.rejects(db.exec(sql));
+  const p = Content.parse({ prices: [{ id: 'a', name: 'A', keywords: ['Onion', 'onion', ''], unit: 'kg', price: '300', piece_grams: 120 },
+    { id: 'b', name: 'B', keywords: ['b'], unit: 'bucket', price: 1 }, { id: 'c', name: 'C', keywords: [], unit: 'kg', price: 1 }],
+    settings: [{ key: 'price_list', value: { currency: 'LKR', updated: 2026, source: 'shop' } }] });
+  assert.deepEqual(p.prices, [{ id: 'a', n: 'A', k: ['onion'], u: 'kg', p: 300, g: 120 }]);
+  assert.deepEqual(p.settings, [['PRICE_LIST', { currency: 'LKR', updated: '', source: 'shop' }]]);
+});
+
+test('market prices: the starting rows load, visitors can only read, and odd rows are dropped', async () => {
+  const rows = await asJson('market_prices', 'price_id, market, source');
+  const m = Content.parse({ markets: rows }).markets;
+  assert.ok(m.length >= 500); assert.equal(m.length, rows.length);
+  assert.deepEqual(m.find(x => x.id === 'egg' && x.m === 'pettah'), { id: 'egg', m: 'pettah', s: 'cbsl', p: 42, d: '2026-12-16', src: 'Egg (White)' });
+  assert.deepEqual(m.find(x => x.id === 'egg' && x.m === 'kandy'), { id: 'egg', m: 'kandy', s: 'harti', p: 46.5, d: '2026-11-26', src: 'Eggs (brown), Eggs (white)' });
+  assert.ok(m.some(x => x.id === 'pork'), 'the new price items have market prices');
+  for (const role of ['anon', 'authenticated']) {
+    await db.exec(`set role ${role};`);
+    try { await assert.rejects(db.exec(`update public.market_prices set price = 1`)); await assert.rejects(db.exec(`delete from public.market_prices`)); }
+    finally { await db.exec('reset role;'); }
+  }
+  for (const sql of [`insert into public.market_prices (price_id, market, price, reported_on) values ('egg', 'Mars!', 1, '2026-12-16')`,
+    `insert into public.market_prices (price_id, market, source, price, reported_on) values ('egg', 'kandy', 'shop', 1, '2026-12-16')`,
+    `insert into public.market_prices (price_id, market, price, reported_on) values ('nope', 'pettah', 1, '2026-12-16')`])
+    await assert.rejects(db.exec(sql));
+  const p = Content.parse({ markets: [{ price_id: 'egg', market: 'pettah', price: '40', reported_on: '2026-12-17', report_item: 'Egg' },
+    { price_id: 'egg', market: 'kandy', source: 'harti', price: 45, reported_on: '2026-11-26', cbsl_item: 'Eggs' },
+    { price_id: 'egg', market: 'mars', price: 1, reported_on: '2026-12-17' }, { price_id: 'egg', market: 'pettah', price: -1, reported_on: '2026-12-17' },
+    { price_id: 'egg', market: 'pettah', price: 1, reported_on: 'today' }] }).markets;
+  assert.deepEqual(p, [{ id: 'egg', m: 'pettah', s: 'cbsl', p: 40, d: '2026-12-17', src: 'Egg' }, { id: 'egg', m: 'kandy', s: 'harti', p: 45, d: '2026-11-26', src: 'Eggs' }]);
+});
+
+test('market prices: a table made by the first version of this SQL is brought up to date and keeps its rows', async () => {
+  const old = new PGlite();
+  await old.exec(read('tests/supabase-stub.sql'));
+  for (const f of readdirSync(new URL('supabase/migrations/', root)).sort().filter(f => f < '20261219')) await old.exec(read('supabase/migrations/' + f));
+  await old.exec(`create table public.market_prices (price_id text not null references public.ingredient_prices(id) on delete cascade,
+      market text not null check (market in ('pettah', 'narahenpita', 'dambulla', 'negombo')), price numeric not null, cbsl_item text, reported_on date not null,
+      updated_at timestamptz not null default now(), primary key (price_id, market));
+    insert into public.market_prices (price_id, market, price, cbsl_item, reported_on) values ('egg', 'pettah', 39, 'Egg (White)', '2026-12-10');`);
+  await old.exec(read('supabase/migrations/20261219000000_market_prices.sql'));
+  const r = (await old.query(`select source, price, report_item from public.market_prices where price_id = 'egg' and market = 'pettah'`)).rows;
+  assert.deepEqual(r, [{ source: 'cbsl', price: '39', report_item: 'Egg (White)' }], 'the old row is kept');
+  assert.ok((await old.query(`select count(*)::int as n from public.market_prices where source = 'harti'`)).rows[0].n > 400);
+  await old.exec(`insert into public.market_prices (price_id, market, source, price, reported_on) values ('egg', 'pettah', 'harti', 41, '2026-11-26')`);
+  await old.exec(read('supabase/migrations/20261219000000_market_prices.sql'));
+  assert.ok((await old.query(`select count(*)::int as n from public.ingredient_prices where id in ('pork', 'mutton', 'beetroot', 'okra')`)).rows[0].n === 4);
+  await old.close();
 });
