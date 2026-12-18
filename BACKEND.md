@@ -38,6 +38,15 @@ The backend is [Supabase](https://supabase.com): a Postgres database, login and 
 | `shares` | a frozen copy of one recipe for a share link | link |
 | `photos` bucket | your photos and photo stickers, at `photos/<user id>/<photo id>` | photo |
 
+**Sharing with everyone.** Cooks share their own recipes with everyone in the app:
+
+| Table | What | One row per |
+|---|---|---|
+| `profiles` | each cook's public name, shown as "recipe by …". Only the name: never an email | cook |
+| `community_recipes` | a copy of a recipe a cook shared with everyone (its words and drawing; never photos or the rest of the journal) | shared recipe |
+
+Anyone can read these. A signed-in cook can share, update and stop sharing only their own. **To take a recipe down**, tick `hidden` on its row in `community_recipes`: nobody else sees it any more, and its cook can't untick it (they can still delete it). Deleting an account removes that cook's name and shared recipes.
+
 **Content tables.** You edit these, and everyone reads them:
 
 | Table | What | One row per |
@@ -141,8 +150,12 @@ Things to know:
 2. Paste in all of `supabase/migrations/20261210000000_journal_sync.sql` and click **Run**. It creates the tables, security rules, functions and the private `photos` bucket.
 3. Click **New query** again, then paste and run `supabase/migrations/20261211000000_content.sql`. It creates the five content tables and fills them with the app's current recipes, themes, festival dates, swaps and lessons. If Supabase warns about a table called `cubes`, click **Run without RLS**: it misread the words "cut into cubes" in a swap, and every real table already turns RLS on.
 4. Paste and run `supabase/migrations/20261213000000_more_content.sql`, which adds the rest of the content tables (stamps, units, look choices…). It already includes its own access grants.
-5. Paste and run `supabase/migrations/20261212000000_grants.sql` too. Newer Supabase projects don't let the app reach a new table until it is granted; without this, sign-in sync and the content tables answer "permission denied".
-6. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps`, `lessons`, `badges`, `cuisines`, `units`, `ingredient_densities`, `pantry_staples`, `sticker_groups`, `style_options` and `app_settings`, each with RLS enabled.
+5. Paste and run `supabase/migrations/20261214000000_community.sql`, which adds sharing with everyone (cook names and shared recipes).
+6. Paste and run `supabase/migrations/20261217000000_easy_meals.sql`. It adds meal types to recipes, the easy-meal recipes and the `appliance_guides` table for the kitchen kit guide. You can run it again safely: it keeps your dashboard edits. Until you run it, the app shows its own built-in copy of these.
+7. Paste and run `supabase/migrations/20261218000000_soups_budget.sql`. It adds the soups and the `ingredient_prices` table (and a `price_list` row in `app_settings`) for Cook on a budget. To update prices, edit `ingredient_prices` in the Table Editor and change `updated` in the `price_list` setting.
+8. Paste and run `supabase/migrations/20261219000000_market_prices.sql`. It adds the `market_prices` table, starting with the Central Bank report of 16 Dec 2026. To keep it up to date every weekday, see **Live market prices** below.
+9. Paste and run `supabase/migrations/20261212000000_grants.sql` too. Newer Supabase projects don't let the app reach a new table until it is granted; without this, sign-in sync and the content tables answer "permission denied".
+10. Under **Table Editor**, you should now see `journals`, `recipes`, `shares`, `seasons`, `season_dates`, `library_recipes`, `swaps`, `lessons`, `badges`, `cuisines`, `units`, `ingredient_densities`, `pantry_staples`, `sticker_groups`, `style_options`, `app_settings`, `profiles`, `community_recipes`, `appliance_guides`, `ingredient_prices` and `market_prices`, each with RLS enabled.
 
 *(If you prefer the command line: `npx supabase init`, then `npx supabase link --project-ref <your-ref>`, then `npx supabase db push`.)*
 
@@ -150,8 +163,12 @@ Things to know:
 1. Go to **Authentication → URL Configuration**:
    - **Site URL:** `https://shaznasalman.github.io/kitchen-academy/`
    - **Redirect URLs:** add the same address. If you test locally with a small web server, add its address too, e.g. `http://localhost:5500/**`.
-2. Go to **Authentication → Emails → Templates** and paste `supabase/templates/sign-in-code.html` into both **Magic Link** and **Confirm signup**. This adds the 6-digit code to the email, which the app asks for.
-3. **Email sending:** Supabase's built-in email only delivers to your own team's addresses, and only a few per hour. That's fine for trying it yourself. Before other people use the app, add a free email service under **Project Settings → Authentication → SMTP**, for example Resend or Brevo.
+2. **Email sending (do this first):** Supabase's built-in email only delivers to your own team's addresses, only about 2 per hour, and on the free plan it won't let you edit the email templates. Send through a Gmail account kept just for the app instead:
+   - On that Google account, turn on **2-Step Verification**. Then, at **myaccount.google.com/apppasswords**, create an app password. Never put it in the app or on GitHub.
+   - In Supabase, go to **Authentication → Emails → SMTP Settings** and turn on **Enable custom SMTP**. Enter host `smtp.gmail.com`, port `465`, and the Gmail address as both the sender and the username. Enter the app password as the password, and "Kitchen Academy" as the sender name.
+   - Under **Authentication → Rate Limits**, raise the emails per hour, e.g. to 30. Gmail sends up to about 500 a day; for more, move to Brevo or Resend.
+   - If the Google account's password changes, the app password stops working. Make a new one and paste it in again.
+3. Go to **Authentication → Emails → Templates** and paste `supabase/templates/sign-in-code.html` into both **Magic Link** and **Confirm signup**, with the subject "Your Kitchen Academy sign-in code". This adds the 6-digit code to the email, which the app asks for.
 4. *(Optional)* **Google sign-in:** Authentication → Providers → Google. Follow Supabase's guide to create the Google client, then set `google: true` in `js/config.js`.
 
 ### 4. Connect the app
@@ -180,6 +197,30 @@ The app works on Netlify too, and `netlify.toml` gives it stronger security head
 3. Copy your Netlify address (for example `https://kitchen-academy.netlify.app/`). In Supabase, go to **Authentication → URL Configuration** and add it under **Redirect URLs**. If Netlify becomes your main address, make it the **Site URL** too, and change `siteUrl` in `js/config.js`.
 
 Sign-in links send you back to whichever address you asked from, so GitHub Pages and Netlify can both work at once, as long as both are in Redirect URLs. Each address keeps its own copy of the journal on the device until you sign in.
+
+**Google sign-in on Netlify** needs nothing extra beyond step 3. Google always sends people back to Supabase (`https://<your-ref>.supabase.co/auth/v1/callback`, the one redirect address in your Google client), and Supabase then sends them on to the Netlify or GitHub Pages address they came from, if that address is in Redirect URLs. The Netlify security headers allow this: the trip to Google is an ordinary page change, and the last step talks only to `*.supabase.co`. Don't add the Netlify address to the Google client, and remember `google: true` in `js/config.js`, or the Google button won't show on either site.
+
+## Live market prices
+
+The app can show current market prices from two government reports:
+
+- the **Central Bank of Sri Lanka's Daily Price Report**: each weekday, with retail prices at Pettah, Narahenpita, Dambulla and Negombo (fish)
+- **HARTI's Weekly Food Commodities Bulletin**: once a week, with retail prices at about 35 markets around the island, including Kandy, Kegalle, Badulla, Ratnapura, Kalutara, Puttalam, Batticaloa, Vavuniya and Jaffna. HARTI is the Hector Kobbekaduwa Agrarian Research and Training Institute. Its bulletin comes out a week or two after the week it covers, and a market is sometimes left blank for a week.
+
+A small Supabase function, `supabase/functions/update-prices`, reads the newest report of each kind and saves its prices into `market_prices`. In Cook on a budget, each cook taps **use my location** or picks their town from a list. The app keeps only the town's name on their device, never their position. For each ingredient it uses the nearest market within 80 km that has a price for it. When two markets are about as close (for example Dambulla, which is in both reports), it uses the newer price. If no market is close enough, it uses the average for the whole country.
+
+Together the reports cover about 30 ingredients: rice, vegetables, onions, potatoes, dhal, coconut, coconut oil, sugar, eggs, fruit, fish, chicken, beef, pork and mutton. Every other ingredient keeps its price from `ingredient_prices`, and anyone's own prices always come first. Supermarkets such as Keells and Cargills have no public price feed, and copying their websites would break their terms, so the app only links to them.
+
+To switch it on (about 5 minutes; you need the Supabase CLI, which `npx` downloads for you):
+
+1. Make up a long random secret, for example by running `node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"`. Keep it out of the app and out of GitHub.
+2. `npx supabase login`, then `npx supabase link --project-ref qcayszinoqkbdoqrbedt`
+3. `npx supabase secrets set PRICES_CRON_SECRET=<your secret>`
+4. `npx supabase functions deploy update-prices --no-verify-jwt` (the function checks the secret itself)
+5. Try it: `curl -X POST "https://qcayszinoqkbdoqrbedt.supabase.co/functions/v1/update-prices?source=cbsl" -H "x-cron-secret: <your secret>"`, then the same with `?source=harti`. Each answers with the report date and how many prices it saved, or "already have the newest report".
+6. In the SQL editor, open `supabase/setup/schedule_price_updates.sql`, put the same secret where it says `PASTE-THE-SAME-SECRET-HERE`, and run it. The Central Bank job then runs every weekday at 19:30 Sri Lanka time, and the HARTI job on Tuesdays and Fridays at 20:00. Run the file only once, because the secret is saved in Supabase Vault.
+
+The function works out the item and its unit from each report. For example, bananas sold per kg become a price per banana, samba and nadu rice are averaged into "rice", and HARTI's price ranges ("400− 480") become their middle. It drops Central Bank prices after two weeks and HARTI prices after six, so a market that stops reporting an item drops out. If a report's layout changes, the function reports an error instead of saving wrong prices: a HARTI table whose columns no longer match is skipped. You can then fix the reader in `supabase/functions/update-prices/parse.js`, which `tests/prices-report.test.mjs` checks against real reports.
 
 ## Good to know
 - **Free plan limits:** about 500 MB of database and 1 GB of photo storage. A journal uses very little database space, and photos are shrunk to at most 1500 px before saving.
@@ -210,11 +251,20 @@ npm test        # runs the real migration in an in-memory Postgres (PGlite) and 
 |---|---|
 | `supabase/migrations/…_journal_sync.sql` | tables, row level security, server functions, the photo bucket |
 | `supabase/migrations/…_content.sql` | the content tables and their starting rows (made by `tools/build-content-migration.mjs`) |
+| `supabase/migrations/…_easy_meals.sql` | meal types on recipes, the easy-meal recipes, the kitchen kit guide table |
+| `supabase/migrations/…_soups_budget.sql` | the soups and the ingredient price list |
+| `supabase/migrations/…_market_prices.sql` | the market prices table (Central Bank and HARTI reports), and the price items added since |
+| `supabase/functions/update-prices/` | the price job: reads the Central Bank and HARTI reports (`parse.js`) and saves market prices (`index.ts`) |
+| `supabase/setup/schedule_price_updates.sql` | runs that job on a schedule (pg_cron); run once, with your secret |
+| `js/budget.js` | Cook on a budget: recipe costs, the budget page, market choice and the price list (#/budget) |
+| `js/kit.js` | the easy-meal buttons, the kitchen kit guide (#/gear) and the install card |
+| `sw.js`, `js/pwa.js`, `manifest.webmanifest`, `icons/` | install as an app and work offline. Add any new file the page loads to `SHELL` in `sw.js` and change `VERSION` (a test checks this) |
 | `supabase/templates/sign-in-code.html` | the sign-in email, with the code in it |
 | `js/config.js` | project URL and public key (empty = no cloud) |
 | `netlify.toml` | Netlify settings: no build step, security headers |
 | `js/vendor/supabase-2.120.0.js` | the Supabase client library (MIT licence, copied in) |
 | `js/cloud.js` | every call to the backend |
+| `js/community.js` | sharing with everyone: the "from other cooks" strip, #/cooks, #/c/<id>, cook names |
 | `js/content.js` | loads the content tables, checks them, and keeps a copy on the device |
 | `js/sync.js` | the sync engine |
 | `js/account.js` | sign-in, the sync badge, the account card, share links, the shared-recipe page |
