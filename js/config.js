@@ -10,5 +10,6 @@ const CLOUD_CONFIG={
   url:'https://qcayszinoqkbdoqrbedt.supabase.co',
   anonKey:'sb_publishable_kkf3ERCLFNLcpq-njB390Q_Wumkh-7R',  /* publishable key: safe to be public */
   google:false,    /* true once Google sign-in is switched on in Supabase */
+  contact:'kitchen0academy@gmail.com',  /* an email address to show on the About & privacy page; leave empty to show none */
   siteUrl:'https://shaznasalman.github.io/kitchen-academy/'  /* where share links point */
 };

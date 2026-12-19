@@ -70,7 +70,8 @@ async function communityRecipe(el,id){
     ${r.notes?`<div class="notes"><h3>Notes</h3><p>${esc(r.notes).replace(/\n/g,'<br>')}</p></div>`:''}
     <div class="row">${mineToo
       ?`<a class="btn primary" href="#/r/${encodeURIComponent(row.recipe_id)}">Open it in my journal</a><button class="btn" id="cmUpd">⟳ Update with my latest version</button><button class="btn" id="cmStop">Stop sharing</button>`
-      :`<button class="btn primary" id="cmSave">＋ Save to my journal</button>`}<a class="btn" href="#/cooks">More from other cooks</a></div></article></div>`;
+      :`<button class="btn primary" id="cmSave">＋ Save to my journal</button>`}<a class="btn" href="#/cooks">More from other cooks</a></div>${mineToo?'':'<p class="rpline"><button class="linkbtn" id="cmRep">Report this recipe</button></p>'}</article></div>`;
+  $('#cmRep',el)&&($('#cmRep',el).onclick=()=>reportModal(row.id,r.name));
   $('#cmSave',el)&&($('#cmSave',el).onclick=()=>{const{by:_,...rest}=r,R={...rest,id:uid('my_'),mine:true,photos:[],from:'by '+by};
     S.mine.push(R);save();toast(`“${R.name}” is in your journal`,'♡');location.hash='#/r/'+R.id});
   $('#cmUpd',el)&&($('#cmUpd',el).onclick=()=>{const mineR=getR(row.recipe_id);if(!mineR)return toast('That recipe isn’t in your journal any more','⚠️');shareEveryone(mineR)});
