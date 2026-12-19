@@ -1110,6 +1110,220 @@ const SOUPS=[
 RECIPES.push(...SOUPS);
 
 /* =========================================================
+   LITTLE BITES — mini pancakes with their toppings and variations,
+   and finger foods for parties, lunchboxes and snack plates
+   ========================================================= */
+MEAL_TYPES.push(['party','🍢','Finger foods','small bites for parties, lunchboxes and snack plates']);
+CUI_IC.Dutch='🥞';
+const BITES=[
+ {id:'minipancakes',cuisine:'American',tagline:'One bowl, thirty tiny pancakes, any topping you like',art:'minipancakes',name:'Mini Pancakes',emoji:'🥞',bg:'#fde7c8',cat:'Breakfast',diff:'Easy',time:20,serves:4,tags:['parent','student','party'],
+  skills:['Heat control','Squeezy-bottle batter'],desc:'Coin-sized fluffy pancakes, about 30 from one bowl of batter. This is the plain one to learn first: the toppings below all go with it, and so do the other mini pancake recipes.',
+  ing:[[150,'g','plain flour'],[1.5,'tsp','baking powder'],[1,'tbsp','sugar'],[1,'pinch','salt'],[1,'','egg'],[180,'ml','milk'],[15,'g','butter, melted, plus a little for the pan'],[1,'tsp','vanilla extract'],[null,'','Toppings to choose from',1],[1,'handful','berries, with Greek yoghurt'],[1,'','banana, sliced, with peanut butter'],[2,'tbsp','honey, with butter'],[2,'tbsp','chocolate spread, with strawberries']],
+  steps:[
+   {t:'Whisk the flour, baking powder, sugar and salt in a bowl.'},
+   {t:'Whisk the egg, milk, melted butter and vanilla in a jug, pour into the flour and stir until just mixed. Small lumps are fine.',w:'Stirring too much makes pancakes tough.'},
+   {t:'Pour the batter into a clean squeezy bottle or a jug with a narrow spout and rest it for 5 minutes.',timer:300,w:'A squeezy bottle makes neat, even circles, and children enjoy doing it.'},
+   {t:'Heat a non-stick pan over a medium-low heat and wipe it with a little butter. Squeeze out circles about 4 cm wide, with space between them.'},
+   {t:'Cook for about 1 minute, until bubbles open on top, then flip with a small spatula and cook 30 seconds more.',timer:60,w:'Small pancakes cook fast, so keep the heat gentle or they brown before the middle sets.'},
+   {t:'Keep them warm in a clean tea towel while you cook the rest, then pile on your toppings.'}]},
+ {id:'poffertjes',cuisine:'Dutch',tagline:'Puffy little Dutch pancakes with butter and icing sugar',art:'poffertjes',name:'Poffertjes',emoji:'🥞',bg:'#f7e3bf',cat:'Desserts',diff:'Medium',time:70,serves:4,tags:['party'],
+  skills:['Yeast batter','Turning with a skewer'],desc:'Street-market pancakes from the Netherlands. Yeast makes them light and slightly chewy, and they are always served with too much butter. A paniyaram or appe pan is perfect for these, but a frying pan works.',
+  ing:[[250,'g','plain flour'],[1,'tsp','instant yeast'],[1,'tbsp','sugar'],[0.5,'tsp','salt'],[300,'ml','milk, warm'],[1,'','egg'],[30,'g','butter, for the pan'],[null,'','To serve',1],[30,'g','butter'],[3,'tbsp','icing sugar']],
+  steps:[
+   {t:'Mix the flour, yeast, sugar and salt. Whisk in the warm milk and egg until smooth.',w:'The milk should feel like a warm bath. Hot milk kills the yeast.'},
+   {t:'Cover and leave somewhere warm for 45 minutes, until bubbly.',timer:2700},
+   {t:'Heat a poffertjes or paniyaram pan over a medium heat and brush every hollow with butter. With a frying pan, make small heaped circles.'},
+   {t:'Fill each hollow nearly to the top and cook for 1–2 minutes, until the edges are set and the top is still wet.',timer:90},
+   {t:'Turn each one with a skewer or fork and cook for 1 minute more, until golden all over.',timer:60,w:'Turning while the top is wet lets the batter run down and make a round ball.'},
+   {t:'Serve straight away with butter melting on top and a snowfall of icing sugar.'}]},
+ {id:'blueberryminis',cuisine:'American',tagline:'Bursting berries and a little lemon zest',art:'blueberryminis',name:'Lemon & Blueberry Mini Pancakes',emoji:'🫐',bg:'#e3e2f3',cat:'Breakfast',diff:'Easy',time:25,serves:4,tags:['parent'],
+  skills:['Adding fruit to batter'],desc:'Mini pancakes with two or three blueberries in each and a lemony yoghurt to dip them in. Frozen berries work just as well.',
+  ing:[[150,'g','plain flour'],[1.5,'tsp','baking powder'],[2,'tbsp','sugar'],[1,'','lemon, zest and juice'],[1,'','egg'],[170,'ml','milk'],[15,'g','butter, melted, plus a little for the pan'],[100,'g','blueberries'],[null,'','Lemon yoghurt dip',1],[150,'g','Greek yoghurt'],[1,'tbsp','honey']],
+  steps:[
+   {t:'Whisk the flour, baking powder, sugar and lemon zest. Add the egg, milk and melted butter and stir until just mixed.'},
+   {t:'Drop small spoonfuls into a lightly buttered pan over a medium-low heat and press 2 or 3 blueberries into each.',w:'Adding the berries in the pan gives every pancake some, and stops the batter turning purple.'},
+   {t:'Cook for 1–2 minutes, until bubbles open on top, then flip and cook for 1 minute more.',timer:90},
+   {t:'Stir the honey and 2 teaspoons of the lemon juice into the yoghurt.'},
+   {t:'Serve warm with the dip. Let them cool for a minute first, because the berries inside are very hot.'}]},
+ {id:'chocminis',cuisine:'',tagline:'Dark little pancakes with strawberries and warm sauce',art:'chocminis',name:'Chocolate Mini Pancakes',emoji:'🍫',bg:'#ecd9cb',cat:'Desserts',diff:'Easy',time:25,serves:4,tags:['parent','party'],
+  skills:['Simple chocolate sauce'],desc:'Cocoa pancakes with melting chocolate chips and a two-ingredient sauce. Swap the strawberries for banana or orange if you like.',
+  ing:[[130,'g','plain flour'],[3,'tbsp','cocoa powder'],[1.5,'tsp','baking powder'],[3,'tbsp','sugar'],[1,'','egg'],[200,'ml','milk'],[15,'g','butter, melted, plus a little for the pan'],[50,'g','chocolate chips'],[null,'','Sauce and topping',1],[80,'g','dark chocolate, chopped'],[80,'ml','cream'],[200,'g','strawberries, halved']],
+  steps:[
+   {t:'Sift the flour, cocoa and baking powder together and stir in the sugar.',w:'Cocoa clumps, so sifting saves you from dry pockets.'},
+   {t:'Whisk in the egg, milk and melted butter until just mixed, then fold in the chocolate chips.'},
+   {t:'Cook small spoonfuls in a lightly buttered pan over a low heat for about 1 minute, flip, and cook for 45 seconds more.',timer:60,w:'Dark batter hides browning. Keep the heat low and look for bubbles on top instead.'},
+   {t:'Heat the cream until it steams, take it off the heat, add the chopped chocolate and leave for 1 minute. Stir until glossy.',timer:60},
+   {t:'Stack the pancakes, add the strawberries and pour over the warm sauce.'}]},
+ {id:'pancakecereal',cuisine:'',tagline:'A bowl of tiny pancakes you eat with a spoon',art:'pancakecereal',name:'Pancake Cereal',emoji:'🥣',bg:'#fbe6c0',cat:'Breakfast',diff:'Easy',time:25,serves:2,tags:['parent','student'],
+  skills:['Dotting batter'],desc:'Pancakes the size of a coin, served in a bowl like cereal. It takes a little patience and makes breakfast feel like a treat.',
+  ing:[[100,'g','plain flour'],[1,'tsp','baking powder'],[1,'tbsp','sugar'],[1,'','egg'],[110,'ml','milk'],[10,'g','butter, for the pan'],[null,'','In the bowl',1],[1,'handful','berries'],[2,'tbsp','honey or maple syrup'],[1,'splash','cold milk (optional)']],
+  steps:[
+   {t:'Whisk the flour, baking powder, sugar, egg and milk to a smooth, thick batter. Spoon it into a squeezy bottle, or a freezer bag with a tiny corner cut off.'},
+   {t:'Heat a lightly buttered non-stick pan over a medium-low heat. Dot in as many 2 cm circles as will fit.'},
+   {t:'Cook for about 1 minute. Flip them with a small spatula, or shake the pan to turn most of them, and cook for 30 seconds more.',timer:60,w:'Start turning from the first ones you made, so they all get the same time.'},
+   {t:'Tip into bowls and repeat with the rest of the batter.'},
+   {t:'Top with berries and honey. Add milk only at the last moment, so they stay fluffy.'}]},
+ {id:'treacleminis',cuisine:'Sri Lankan',tagline:'Coconut milk pancakes with kithul treacle',art:'treacleminis',name:'Coconut & Treacle Mini Pancakes',emoji:'🥥',bg:'#f0e0c6',cat:'Breakfast',diff:'Easy',time:25,serves:4,tags:['parent'],
+  skills:['Toasting coconut'],desc:'Soft coconut milk pancakes with a sticky coconut and treacle topping: all the flavours of pani pol in a small, stackable pancake.',
+  ing:[[150,'g','plain flour'],[1.5,'tsp','baking powder'],[1,'pinch','salt'],[1,'','egg'],[180,'ml','coconut milk'],[1,'tsp','coconut oil, for the pan'],[null,'','Coconut and treacle topping',1],[60,'g','grated coconut'],[5,'tbsp','kithul treacle or honey'],[0.25,'tsp','ground cardamom']],
+  steps:[
+   {t:'Whisk the flour, baking powder and salt, then stir in the egg and coconut milk until just mixed. Add a splash of water if it is too thick to pour.'},
+   {t:'For the topping, warm the treacle and cardamom in a small pan. Stir in the coconut and cook for 3–4 minutes, until sticky.',timer:210,w:'A few minutes of gentle heat brings out the oil in the coconut, so it tastes richer.'},
+   {t:'Wipe a pan with coconut oil over a medium-low heat and drop in small spoonfuls of batter.'},
+   {t:'Cook for 1–2 minutes, until bubbles open on top, then flip and cook for 1 minute more.',timer:90},
+   {t:'Spoon the warm coconut over the pancakes and trickle on a little more treacle.'}]},
+ {id:'cornminis',cuisine:'',tagline:'Savoury little pancakes with cheese and sweetcorn',art:'cornminis',name:'Sweetcorn & Cheese Mini Pancakes',emoji:'🌽',bg:'#fbeaae',cat:'Snacks',diff:'Easy',time:25,serves:4,tags:['parent','student','party'],
+  skills:['Savoury batter'],desc:'Golden savoury bites for a lunchbox, a party plate or a quick supper. Good hot or cold. Try grated carrot or chopped ham instead of the spring onion.',
+  ing:[[120,'g','plain flour'],[1,'tsp','baking powder'],[0.5,'tsp','salt'],[2,'','eggs'],[100,'ml','milk'],[1,'tin','sweetcorn, drained'],[60,'g','cheddar, grated'],[2,'','spring onions, sliced'],[1,'tbsp','oil, for the pan'],[null,'','Chilli yoghurt dip',1],[120,'g','yoghurt'],[1,'tbsp','sweet chilli sauce']],
+  steps:[
+   {t:'Whisk the flour, baking powder and salt with the eggs and milk until smooth and thick.'},
+   {t:'Stir in the sweetcorn, cheese and spring onions.',w:'Drain the corn well. Extra water makes the pancakes soggy.'},
+   {t:'Heat a thin layer of oil over a medium heat, drop in dessertspoonfuls and flatten them slightly.'},
+   {t:'Cook for 2–3 minutes a side, until deep golden.',timer:150},
+   {t:'Drain on kitchen paper. Stir the chilli sauce into the yoghurt and serve it alongside.'}]},
+ {id:'toppingboard',cuisine:'',tagline:'Six toppings so everyone can build their own',art:'toppingboard',name:'Mini Pancake Topping Board',emoji:'🍓',bg:'#f9dede',cat:'Breakfast',diff:'Easy',time:30,serves:6,tags:['parent','party'],
+  skills:['Berry compote','Planning a board'],desc:'Make a double batch of mini pancakes and put everything in the middle of the table. Sweet pairs: berry compote and yoghurt, banana and peanut butter, chocolate and orange. Savoury pairs: cream cheese and cucumber, egg and chives.',
+  ing:[[60,'','mini pancakes (a double batch)'],[null,'','Berry compote',1],[250,'g','mixed berries, fresh or frozen'],[2,'tbsp','sugar'],[1,'tbsp','lemon juice'],[null,'','Cinnamon butter',1],[60,'g','butter, soft'],[1,'tbsp','honey'],[0.5,'tsp','ground cinnamon'],[null,'','Chocolate dip',1],[100,'g','dark chocolate, chopped'],[100,'ml','cream'],[null,'','In little bowls',1],[200,'g','Greek yoghurt'],[2,'','bananas, sliced'],[4,'tbsp','peanut butter'],[1,'handful','chopped nuts']],
+  steps:[
+   {t:'Simmer the berries, sugar and lemon juice for 6–8 minutes, until syrupy. Leave to cool; it thickens as it stands.',timer:420},
+   {t:'Beat the soft butter with the honey and cinnamon until fluffy.'},
+   {t:'Heat the cream until steaming, pour it over the chocolate, wait 1 minute, then stir until smooth.',timer:60,w:'Waiting lets the chocolate melt gently, so the dip stays glossy.'},
+   {t:'Slice the bananas last, and toss them in a little lemon juice.',w:'Lemon juice stops cut banana turning brown.'},
+   {t:'Pile the warm pancakes on a board with the toppings in small bowls around them. Keep nuts and peanut butter in their own bowls, with their own spoons, in case of allergies.'}]},
+ {id:'pancakeskewers',cuisine:'',tagline:'Mini pancakes and fruit on a stick',art:'pancakeskewers',name:'Mini Pancake & Fruit Skewers',emoji:'🍡',bg:'#fde0d6',cat:'Snacks',diff:'Easy',time:15,serves:6,tags:['parent','party','quick'],
+  skills:['Assembling ahead'],desc:'A party plate that disappears fast. Make the pancakes the day before and thread them on the morning of the party.',
+  ing:[[24,'','mini pancakes, cooled'],[12,'','strawberries'],[2,'','bananas, thickly sliced'],[1,'handful','grapes, halved lengthways'],[1,'tbsp','lemon juice'],[60,'g','dark chocolate, melted']],
+  steps:[
+   {t:'Toss the banana in the lemon juice so it doesn’t brown.'},
+   {t:'Thread 2 pancakes onto each of 12 short skewers, with fruit in between.',w:'Cold pancakes hold their shape on the stick. Warm ones tear.'},
+   {t:'Drizzle with the melted chocolate and leave for 5 minutes to set.',timer:300},
+   {t:'For small children, take everything off the stick and cut the grapes into quarters lengthways.',w:'Whole grapes are a choking risk for under-fives, and skewers are sharp.'}]},
+ {id:'fishcutlets',cuisine:'Sri Lankan',tagline:'Spiced tuna and potato balls with a crisp crumb',art:'cutlets',name:'Sri Lankan Fish Cutlets',emoji:'🐟',bg:'#f3d9b5',cat:'Snacks',diff:'Medium',time:50,serves:6,tags:['party'],
+  skills:['Crumbing','Deep frying'],desc:'The short eat no Sri Lankan party is without: peppery tinned fish and potato, rolled in breadcrumbs and fried. Makes about 20.',
+  ing:[[400,'g','potatoes, peeled'],[2,'tins','tuna or mackerel, well drained'],[1,'tbsp','oil'],[1,'','onion, finely chopped'],[2,'','green chillies, finely chopped'],[2,'cloves','garlic, crushed'],[8,'','curry leaves, chopped'],[1,'tsp','black pepper'],[0.5,'tsp','salt'],[1,'','lime, juiced'],[null,'','Coating',1],[2,'','eggs, beaten'],[150,'g','breadcrumbs'],[500,'ml','oil, for frying']],
+  steps:[
+   {t:'Boil the potatoes until soft, drain very well and mash. Leave to cool.',timer:900,w:'Dry mash holds together. Wet mash makes cutlets burst in the oil.'},
+   {t:'Fry the onion, chillies, garlic and curry leaves in the oil for 5 minutes. Add the fish, pepper and salt and cook until dry.',timer:300},
+   {t:'Mix the fish into the potato with the lime juice. Taste, then roll into balls the size of a lime.'},
+   {t:'Dip each ball in egg, then roll in breadcrumbs. Chill for 15 minutes.',timer:900,w:'Chilling sets the coating, so it stays on in the pan.'},
+   {t:'Heat the oil to 175 °C, or until a breadcrumb sizzles straight away. Fry in small batches for 3–4 minutes, until deep golden.',timer:210},
+   {t:'Drain on kitchen paper and serve with chilli sauce. Never fill the pan more than a third with oil, and don’t leave it.'}]},
+ {id:'lkrolls',cuisine:'Sri Lankan',tagline:'Peppery filling, soft pancake, crunchy crumbs',art:'lkrolls',name:'Sri Lankan Chinese Rolls',emoji:'🌯',bg:'#f0d3a8',cat:'Snacks',diff:'Hard',time:80,serves:6,tags:['party'],
+  skills:['Thin pancakes','Rolling and crumbing'],desc:'A bakery favourite you can make at home: thin pancakes wrapped round a spicy chicken and potato filling, then crumbed and fried. Use mushrooms or egg in place of chicken if you like. Makes 12.',
+  ing:[[null,'','Pancakes',1],[250,'g','plain flour'],[1,'','egg'],[450,'ml','water'],[0.5,'tsp','salt'],[null,'','Filling',1],[1,'tbsp','oil'],[1,'','onion, finely chopped'],[2,'','green chillies, chopped'],[8,'','curry leaves'],[250,'g','cooked chicken, shredded'],[250,'g','potatoes, boiled and crushed'],[1,'tsp','black pepper'],[1,'tsp','curry powder'],[null,'','Coating',1],[2,'','eggs, beaten'],[150,'g','breadcrumbs'],[500,'ml','oil, for frying']],
+  steps:[
+   {t:'Fry the onion, chillies and curry leaves in the oil until soft. Add the spices, chicken and potato, cook for 3 minutes, season well and cool.',timer:180},
+   {t:'Whisk the flour, egg, water and salt to a thin, smooth batter. Make 12 thin pancakes in a lightly oiled pan, cooking one side only.',w:'The uncooked side goes on the outside later, so it grips the egg and crumbs.'},
+   {t:'Lay a pancake cooked side up, put 2 tablespoons of filling near one edge, fold in the sides and roll up tightly.'},
+   {t:'Dip in egg, roll in breadcrumbs and chill for 15 minutes.',timer:900},
+   {t:'Fry in batches at 175 °C for 3–4 minutes, turning, until golden and crisp.',timer:210},
+   {t:'Drain and serve hot with ketchup or chilli sauce. They freeze well before frying, for up to a month.'}]},
+ {id:'parippuvadai',cuisine:'Sri Lankan',tagline:'Crunchy lentil fritters from the beach cart',art:'vadai',name:'Parippu Vadai (Lentil Fritters)',emoji:'🫘',bg:'#f5dca0',cat:'Snacks',diff:'Easy',time:30,serves:4,tags:['student','party'],
+  skills:['Coarse grinding'],desc:'Soaked split peas ground with onion, chilli and curry leaves, then fried until craggy and crisp. Cheap, vegan and gluten-free. Soak the dhal for 3 hours first. Makes about 16.',
+  ing:[[250,'g','split peas (kadala parippu), soaked for 3 hours'],[1,'','red onion, finely chopped'],[2,'','green chillies, finely chopped'],[10,'','curry leaves, chopped'],[1,'tsp','cumin seeds'],[0.5,'tsp','chilli flakes'],[1,'tsp','salt'],[500,'ml','oil, for frying']],
+  steps:[
+   {t:'Drain the soaked dhal very well. Keep 2 tablespoons whole and grind the rest to a rough paste without adding water.',w:'Rough paste and a few whole peas are what make vadai crunchy.'},
+   {t:'Mix in the whole peas, onion, chillies, curry leaves, cumin, chilli flakes and salt.'},
+   {t:'With damp hands, shape into small flat patties, thinner at the edges.'},
+   {t:'Heat the oil to 170 °C and fry in batches for 4–5 minutes, turning once, until deep golden.',timer:270,w:'If the oil is too hot, the outside browns while the middle stays raw.'},
+   {t:'Drain on kitchen paper. Best hot, with coconut chutney or just a squeeze of lime.'}]},
+ {id:'sausagerolls',cuisine:'',tagline:'Flaky pastry, herby filling, gone in minutes',art:'sausagerolls',name:'Mini Sausage Rolls',emoji:'🥐',bg:'#f1d6ac',cat:'Snacks',diff:'Easy',time:40,serves:8,tags:['parent','party'],
+  skills:['Using ready-made pastry'],desc:'Ready-rolled pastry makes these very easy. Use any sausages you eat: chicken sausages work beautifully. Makes about 24.',
+  ing:[[400,'g','sausages (chicken, beef or vegetarian)'],[1,'','carrot, finely grated'],[1,'tsp','dried mixed herbs'],[0.5,'tsp','black pepper'],[320,'g','puff pastry sheet'],[1,'','egg, beaten'],[1,'tbsp','sesame seeds']],
+  steps:[
+   {t:'Heat the oven to 200 °C (180 °C fan, gas 6) and line a tray with baking paper.'},
+   {t:'Squeeze the sausage meat out of its skins and mix with the carrot, herbs and pepper.'},
+   {t:'Cut the pastry in half lengthways. Lay a long line of filling down each piece, brush one edge with egg, and roll up with the seam underneath.',w:'With the seam underneath, the weight of the roll holds it shut.'},
+   {t:'Chill for 10 minutes, then cut into 3 cm pieces. Brush with egg and sprinkle with sesame seeds.',timer:600,w:'Cold pastry cuts cleanly and puffs up higher.'},
+   {t:'Bake for 20–25 minutes, until deep golden and hot all the way through.',timer:1320},
+   {t:'Cool for 5 minutes before serving.'}]},
+ {id:'mozzasticks',cuisine:'American',tagline:'Crisp outside, stretchy inside',art:'mozzasticks',name:'Mozzarella Sticks',emoji:'🧀',bg:'#fbe3b0',cat:'Snacks',diff:'Medium',time:90,serves:4,tags:['party'],
+  skills:['Double crumbing'],desc:'The secret is the freezer: frozen sticks turn golden before the cheese can escape. You can bake them too.',
+  ing:[[300,'g','mozzarella (the firm block kind)'],[50,'g','plain flour'],[2,'','eggs, beaten'],[120,'g','breadcrumbs'],[1,'tsp','dried oregano'],[0.5,'tsp','garlic powder'],[500,'ml','oil, for frying'],[200,'g','tomato sauce, warm, for dipping']],
+  steps:[
+   {t:'Cut the mozzarella into sticks as thick as your finger and pat dry.'},
+   {t:'Mix the breadcrumbs with the oregano and garlic powder. Coat each stick in flour, then egg, then crumbs, then egg and crumbs again.',w:'Two coats make a shell with no gaps for the cheese to leak through.'},
+   {t:'Freeze on a lined tray for at least 1 hour.',timer:3600},
+   {t:'Fry straight from the freezer at 180 °C, a few at a time, for 1–2 minutes until golden. Take them out as soon as they colour.',timer:75},
+   {t:'To bake instead, spray with oil and cook at 220 °C for 8 minutes.',timer:480},
+   {t:'Rest for 1 minute, then serve with the tomato sauce. The cheese inside is very hot.'}]},
+ {id:'springrolls',cuisine:'Chinese',tagline:'Crackly rolls full of vegetables and noodles',art:'springrolls',name:'Vegetable Spring Rolls',emoji:'🥢',bg:'#f3e0b2',cat:'Snacks',diff:'Medium',time:45,serves:6,tags:['party'],
+  skills:['Rolling tightly','Deep frying'],desc:'Thin, crisp rolls with a light filling of cabbage, carrot and glass noodles. Add cooked prawns or chicken if you like. Makes about 16.',
+  ing:[[50,'g','glass noodles or thin rice noodles'],[1,'tbsp','sesame oil'],[2,'cloves','garlic, crushed'],[1,'tsp','ginger, grated'],[200,'g','cabbage, finely shredded'],[2,'','carrots, cut into matchsticks'],[3,'','spring onions, sliced'],[2,'tbsp','soy sauce'],[16,'','spring roll wrappers'],[1,'tbsp','cornflour, mixed with 2 tbsp water'],[500,'ml','oil, for frying']],
+  steps:[
+   {t:'Soak the noodles in hot water until soft, drain well and snip into short lengths.'},
+   {t:'Stir-fry the garlic, ginger, cabbage and carrots in the sesame oil over a high heat for 3 minutes. Add the spring onions, noodles and soy sauce, then cool completely.',timer:180,w:'A hot, wet filling makes the wrappers soggy, and they split.'},
+   {t:'Put a spoonful of filling near one corner of a wrapper. Fold the corner over, tuck in the sides, roll up tightly and seal with the cornflour paste.'},
+   {t:'Fry in batches at 180 °C for 3–4 minutes, turning, until crisp and golden.',timer:210},
+   {t:'Drain standing up on kitchen paper and serve with sweet chilli sauce.'}]},
+ {id:'bruschetta',cuisine:'Italian',tagline:'Garlicky toast piled with summer tomatoes',art:'bruschetta',name:'Tomato Bruschetta',emoji:'🍅',bg:'#fbd9cf',cat:'Snacks',diff:'Easy',time:15,serves:4,tags:['student','party','quick'],
+  skills:['Salting tomatoes'],desc:'Five good ingredients and no cooking skill needed. Try it with white beans, mushrooms or avocado as well.',
+  ing:[[4,'','ripe tomatoes, diced'],[0.5,'tsp','salt'],[1,'handful','fresh basil, torn'],[2,'tbsp','olive oil'],[8,'slices','baguette or crusty bread'],[1,'clove','garlic, halved'],[1,'pinch','black pepper']],
+  steps:[
+   {t:'Toss the tomatoes with the salt and leave in a sieve for 10 minutes.',timer:600,w:'Salt draws out water, so the toast stays crisp and the tomatoes taste stronger.'},
+   {t:'Mix the tomatoes with the basil and olive oil.'},
+   {t:'Toast the bread on both sides until golden, then rub one side with the cut garlic.',w:'The rough toast works like a grater, so one clove is enough.'},
+   {t:'Spoon on the tomatoes, add black pepper and serve straight away.'}]},
+ {id:'devilledeggs',cuisine:'American',tagline:'Creamy, mustardy and made ahead',art:'devilledeggs',name:'Devilled Eggs',emoji:'🥚',bg:'#fbeeb8',cat:'Snacks',diff:'Easy',time:25,serves:6,tags:['student','party'],
+  skills:['Hard-boiling eggs'],desc:'Halved boiled eggs with a smooth, tangy filling. Cheap, gluten-free and good straight from the fridge. Makes 12.',
+  ing:[[6,'','eggs'],[3,'tbsp','mayonnaise'],[1,'tsp','mustard'],[1,'tsp','lime juice or vinegar'],[1,'pinch','salt'],[0.5,'tsp','paprika or chilli powder'],[1,'tbsp','chives or spring onion, finely chopped']],
+  steps:[
+   {t:'Lower the eggs into boiling water and cook for 10 minutes.',timer:600},
+   {t:'Cool in iced water for 5 minutes, then peel.',timer:300,w:'Cooling fast makes them easier to peel and stops a grey ring around the yolk.'},
+   {t:'Halve lengthways and tip the yolks into a bowl. Mash with the mayonnaise, mustard, lime juice and salt until smooth.'},
+   {t:'Spoon or pipe the filling back into the whites.'},
+   {t:'Dust with paprika and scatter with chives. Keep chilled, and don’t leave them out for more than 2 hours.'}]},
+ {id:'minipizzas',cuisine:'Italian',tagline:'Two-bite pizzas everyone can top themselves',art:'minipizzas',name:'Mini Pizza Bites',emoji:'🍕',bg:'#f8d3c0',cat:'Snacks',diff:'Easy',time:35,serves:6,tags:['parent','party'],
+  skills:['No-yeast dough'],desc:'A quick yoghurt dough with no yeast and no waiting, so children can roll, cut and top their own. Makes about 20.',
+  ing:[[250,'g','plain flour'],[2,'tsp','baking powder'],[0.5,'tsp','salt'],[220,'g','Greek yoghurt'],[6,'tbsp','tomato purée or pizza sauce'],[1,'tsp','dried oregano'],[150,'g','mozzarella, grated'],[null,'','Toppings to choose from',1],[0.5,'','red pepper, finely diced'],[2,'tbsp','sweetcorn'],[6,'','olives, sliced'],[50,'g','cooked chicken, chopped']],
+  steps:[
+   {t:'Heat the oven to 220 °C (200 °C fan, gas 7) and line two trays.'},
+   {t:'Mix the flour, baking powder and salt, stir in the yoghurt and knead for 1 minute to a soft dough. Add a little flour if it sticks.',timer:60,w:'Yoghurt and baking powder make it rise in the oven, so it needs no yeast.'},
+   {t:'Roll out to 5 mm thick and cut rounds with a glass or cutter.'},
+   {t:'Spread with sauce, sprinkle on oregano and mozzarella, and add toppings.',w:'Go easy: too much topping makes small bases soggy.'},
+   {t:'Bake for 10–12 minutes, until the cheese bubbles and the edges are golden.',timer:660}]},
+ {id:'satay',cuisine:'Thai',tagline:'Sticky grilled chicken with peanut sauce',art:'satay',name:'Chicken Satay Skewers',emoji:'🍢',bg:'#f3d4a0',cat:'Snacks',diff:'Easy',time:40,serves:4,tags:['fit','party'],
+  skills:['Marinating','Peanut sauce'],desc:'Turmeric-golden chicken on sticks with a quick coconut and peanut sauce. Tofu or paneer works the same way.',
+  ing:[[500,'g','chicken breast, cut into strips'],[100,'ml','coconut milk'],[1,'tsp','ground turmeric'],[1,'tsp','ground coriander'],[1,'tbsp','soy sauce'],[1,'tbsp','brown sugar'],[null,'','Peanut sauce',1],[100,'g','peanut butter'],[150,'ml','coconut milk'],[1,'tbsp','soy sauce'],[1,'tbsp','lime juice'],[1,'tsp','chilli sauce']],
+  steps:[
+   {t:'Mix the coconut milk, turmeric, coriander, soy sauce and sugar. Stir in the chicken and leave for at least 20 minutes in the fridge. Soak wooden skewers in water.',timer:1200,w:'Soaked skewers don’t burn under the grill.'},
+   {t:'Warm the peanut sauce ingredients together, stirring, until smooth. Thin with a splash of water.'},
+   {t:'Thread the chicken onto the skewers and throw away the leftover marinade.'},
+   {t:'Grill or griddle on high for 3–4 minutes a side, until charred at the edges and cooked through, with no pink inside.',timer:420,w:'If you have a thermometer, the thickest part should reach 75 °C.'},
+   {t:'Serve with the sauce, cucumber and lime. Tell guests it contains peanuts.'}]},
+ {id:'pakora',cuisine:'Indian',tagline:'Crisp onion and veg fritters in spiced batter',art:'pakora',name:'Onion & Vegetable Pakora',emoji:'🧅',bg:'#f6dfa6',cat:'Snacks',diff:'Easy',time:25,serves:4,tags:['student','party'],
+  skills:['Gram flour batter'],desc:'Rainy-day food. Use up whatever vegetables you have: onion, spinach, potato, cauliflower. The pakora are vegan and gluten-free; use a plant yoghurt to keep the dip vegan too.',
+  ing:[[2,'','onions, thinly sliced'],[1,'','potato, cut into thin matchsticks'],[1,'handful','spinach, shredded'],[150,'g','gram flour'],[1,'tsp','salt'],[1,'tsp','cumin seeds'],[0.5,'tsp','ground turmeric'],[1,'tsp','chilli powder'],[80,'ml','cold water'],[500,'ml','oil, for frying'],[null,'','Mint dip',1],[120,'g','yoghurt'],[1,'handful','mint, chopped']],
+  steps:[
+   {t:'Rub the salt into the onions and leave for 5 minutes.',timer:300,w:'The salt softens the onions and draws out juice, so you need less water.'},
+   {t:'Add the potato, spinach, gram flour and spices, then just enough water to make a thick, clinging batter.'},
+   {t:'Heat the oil to 175 °C. Drop in rough tablespoonfuls, a few at a time.'},
+   {t:'Fry for 4–5 minutes, turning, until crisp and golden brown.',timer:270,w:'Messy, uneven shapes are better: the thin edges go crunchy.'},
+   {t:'Drain on kitchen paper. Stir the mint into the yoghurt and serve them together.'}]},
+ {id:'capreseskewers',cuisine:'Italian',tagline:'Tomato, mozzarella and basil on a stick',art:'caprese',name:'Caprese Skewers',emoji:'🍅',bg:'#e3eccf',cat:'Snacks',diff:'Easy',time:10,serves:6,tags:['party','quick'],
+  skills:['No-cook assembling'],desc:'No cooking at all: the easiest plate on the party table. Swap the mozzarella for halloumi or melon for a change.',
+  ing:[[24,'','cherry tomatoes'],[24,'','mini mozzarella balls (or 250 g, cubed)'],[1,'bunch','fresh basil'],[2,'tbsp','olive oil'],[1,'tbsp','balsamic vinegar'],[1,'pinch','salt and pepper']],
+  steps:[
+   {t:'Pat the mozzarella dry.',w:'Dry cheese holds the dressing and doesn’t make a puddle on the plate.'},
+   {t:'Thread a tomato, a folded basil leaf and a mozzarella ball onto each cocktail stick.'},
+   {t:'Arrange on a plate, drizzle with the oil and vinegar and season just before serving.'},
+   {t:'For young children, serve it off the stick with the tomatoes quartered.'}]},
+ {id:'bakedwings',cuisine:'American',tagline:'Crackly skin and sticky honey-chilli glaze, no frying',art:'wings',name:'Baked Honey Chilli Wings',emoji:'🍗',bg:'#f5c9a8',cat:'Snacks',diff:'Easy',time:60,serves:4,tags:['party'],
+  skills:['Crisping with baking powder'],desc:'Oven wings that really crunch, thanks to a pinch of baking powder. Make half with the glaze and half plain for people who don’t like heat.',
+  ing:[[1,'kg','chicken wings'],[1,'tbsp','baking powder'],[1,'tsp','salt'],[1,'tsp','garlic powder'],[0.5,'tsp','black pepper'],[null,'','Glaze',1],[4,'tbsp','honey'],[2,'tbsp','chilli sauce'],[1,'tbsp','soy sauce'],[1,'tbsp','lime juice'],[1,'tbsp','sesame seeds']],
+  steps:[
+   {t:'Heat the oven to 220 °C (200 °C fan, gas 7). Pat the wings very dry. Don’t rinse them: that only splashes germs around the sink.',w:'Dry skin crisps. Wet skin steams.'},
+   {t:'Toss with the baking powder, salt, garlic powder and pepper, and spread out on a rack over a lined tray.',w:'Baking powder, not bicarbonate of soda, helps the skin dry out and bubble.'},
+   {t:'Bake for 40–45 minutes, turning once, until deep golden and cooked through to the bone.',timer:2580},
+   {t:'Simmer the honey, chilli sauce and soy sauce for 3 minutes, until sticky, then stir in the lime juice.',timer:180},
+   {t:'Toss the wings in the glaze, scatter with sesame seeds and serve with plenty of napkins.'}]}
+];
+RECIPES.push(...BITES);
+/* older recipes that are finger foods too */
+const PARTY_IDS=['samosa','falafel','dumplings','muffinfrittatas','malumiris','popcorn','quesadilla','bakednuggets','guac','hummus','fries'];
+PARTY_IDS.forEach(id=>{const r=RECIPES.find(x=>x.id===id);if(r)r.tags=[...(r.tags||[]),'party']});
+
+/* =========================================================
    PRICES — what ingredients cost, for the budget planner.
    u: kg, l, each, tin or pack (the unit the price is for); g: grams in one piece.
    k: words that pick this item out of an ingredient (the longest match wins).
@@ -1258,3 +1472,10 @@ const PRICES=[
  {id:'tea',n:'Tea / coffee',k:['tea','black tea','coffee','strong coffee','matcha'],u:'kg',p:3000},
  {id:'icecream',n:'Ice cream',k:['ice cream','vanilla ice cream'],u:'l',p:1500},
  {id:'frozenchips',n:'Oven chips',k:['oven chips','popcorn kernels'],u:'kg',p:1600}];
+
+/* added with the little bites (kept apart so their migration knows which are new) */
+const NEW_PRICES=[
+ {id:'sausages',n:'Sausages',k:['sausages','sausage','chicken sausages'],u:'kg',p:2200,g:50},
+ {id:'grapes',n:'Grapes',k:['grapes','grape'],u:'kg',p:2400,g:80},
+ {id:'minipancake',n:'Mini pancakes (home-made)',k:['mini pancakes','mini pancake'],u:'each',p:8}];
+PRICES.push(...NEW_PRICES);

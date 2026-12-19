@@ -16,6 +16,11 @@ const arr = a => a?.length ? `array[${a.map(q).join(', ')}]::text[]` : `'{}'::te
 const json = v => q(JSON.stringify(v)) + '::jsonb';
 const rows = (list, f) => list.map(f).join(',\n  ');
 
+// the little bites have their own file (tools/build-bites-migration.mjs): leave them out here
+const later = new Function(readFileSync(new URL('js/data.js', root), 'utf8') + ';return{BITES:BITES.map(r=>r.id),NEW_PRICES:NEW_PRICES.map(p=>p.id)}')();
+data.RECIPES = data.RECIPES.filter(r => !later.BITES.includes(r.id)); data.RECIPES.forEach(r => { if (r.tags) r.tags = r.tags.filter(t => t !== 'party'); if (r.tags && !r.tags.length) delete r.tags });
+data.PRICES = data.PRICES.filter(p => !later.NEW_PRICES.includes(p.id)); delete data.CUI_IC.Dutch; // the easy-meals file does allow the 'party' tag, so it can still be run again after the little bites
+
 // recipes from before meal types; the easy meals are added by their own migration
 const ORIGINAL = data.RECIPES.filter(r => !data.EASY_MEALS.includes(r) && !data.SOUPS.includes(r));
 const recipeRow = (r, sort, extra = []) => `(${[q(r.id), q(r.name), q(r.tagline || ''), q(r.desc || ''), q(r.cat), q(r.cuisine || ''), q(r.diff), r.time, r.serves, q(r.art), q(r.emoji || ''), q(r.bg), arr(r.skills), json(r.ing), json(r.steps), sort, ...extra].join(', ')})`;

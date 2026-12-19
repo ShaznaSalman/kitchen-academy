@@ -228,3 +228,21 @@ test('market prices: a table made by the first version of this SQL is brought up
   assert.ok((await old.query(`select count(*)::int as n from public.ingredient_prices where id in ('pork', 'mutton', 'beetroot', 'okra')`)).rows[0].n === 4);
   await old.close();
 });
+
+test('the little bites: in the database, tagged as finger foods, and edits survive running the SQL again', async () => {
+  const n = async s => (await db.query(s)).rows;
+  assert.equal((await n(`select id from public.library_recipes where id in ('minipancakes','toppingboard','lkrolls','satay')`)).length, 4);
+  assert.ok((await n(`select id from public.library_recipes where 'party' = any (tags)`)).length >= 28);
+  await db.exec(`update public.library_recipes set name = 'My wings' where id = 'bakedwings'`);
+  await db.exec(read('supabase/migrations/20261222000000_little_bites.sql'));
+  assert.equal((await n(`select name from public.library_recipes where id = 'bakedwings'`))[0].name, 'My wings');
+  assert.equal((await n(`select cardinality(array_positions(tags, 'party')) as c from public.library_recipes where id = 'samosa'`))[0].c, 1, 'tagged once');
+  await db.exec(`update public.library_recipes set name = 'Baked Honey Chilli Wings' where id = 'bakedwings'`);
+});
+
+test('before the little bites SQL is run, the app adds its own copies to a full library', () => {
+  const rows = Array.from({ length: 60 }, (_, i) => ({ id: i ? 'r' + i : 'samosa', name: 'R' + i, tags: [], sort: i }));
+  const out = Content.parse({ recipes: rows }).recipes;
+  assert.ok(out.some(r => r.id === 'minipancakes')); assert.deepEqual(out.find(r => r.id === 'samosa').tags, ['party']);
+  assert.equal(Content.parse({ recipes: [...rows, { id: 'satay', name: 'Satay', tags: ['party'], sort: 99 }] }).recipes.some(r => r.id === 'minipancakes'), false, 'once the SQL is run, the database decides');
+});

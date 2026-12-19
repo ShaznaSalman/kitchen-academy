@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Kitchen Academy — easy meals and the kitchen kit guide
 --
---   library_recipes.tags  meal types: student, parent, microwave, onepot, fit, quick
+--   library_recipes.tags  meal types: student, parent, microwave, onepot, fit, quick, party
 --                         (the Easy meals buttons on the front page)
 --   library_recipes       31 new recipes for students, busy parents, microwave cooks and workout days
 --   appliance_guides      the kitchen kit guide: kinds of microwave, oven, hob,
@@ -16,8 +16,8 @@
 alter table public.library_recipes add column if not exists tags text[] not null default '{}';
 -- replaced each time, so a re-run picks up new meal types
 alter table public.library_recipes drop constraint if exists library_recipes_tags_check;
-alter table public.library_recipes add constraint library_recipes_tags_check check (cardinality(tags) <= 8 and tags <@ array['student', 'parent', 'microwave', 'onepot', 'fit', 'quick']::text[]);
-comment on column public.library_recipes.tags is 'meal types, any of: student, parent, microwave, onepot, fit, quick';
+alter table public.library_recipes add constraint library_recipes_tags_check check (cardinality(tags) <= 8 and tags <@ array['student', 'parent', 'microwave', 'onepot', 'fit', 'quick', 'party']::text[]);
+comment on column public.library_recipes.tags is 'meal types, any of: student, parent, microwave, onepot, fit, quick, party';
 
 insert into public.library_recipes (id, name, tagline, description, category, cuisine, difficulty, minutes, serves, drawing, emoji, colour, skills, ingredients, steps, sort, tags) values
   ('stunoodles', 'Upgraded Instant Noodles', 'Instant noodles, but make them dinner', 'A packet of noodles turned into a proper meal with an egg, frozen veg and a spoon of peanut butter. Costs pennies.', 'Mains', 'Japanese', 'Easy', 10, 1, 'noodles', '🍜', '#fbe3c8', array['Poaching an egg']::text[], '[[1,"pack","instant noodles"],[1,"","egg"],[1,"handful","frozen peas or mixed veg"],[1,"tsp","peanut butter"],[1,"tsp","soy sauce"],[1,"","spring onion, sliced (optional)"],[1,"pinch","chilli flakes"]]'::jsonb, '[{"t":"Boil 400 ml of water in a small pan (or boil the kettle and pour it into the pan)."},{"t":"Add the noodles and frozen veg, and crack the egg into the water beside them. Don’t stir for 3 minutes.","timer":180,"w":"Leaving it alone lets the egg set in one piece, like a poached egg."},{"t":"Take the pan off the heat. Stir in half the flavour sachet, the peanut butter and the soy sauce.","w":"Half the sachet is plenty with peanut butter — and much less salt."},{"t":"Tip into a bowl and top with spring onion and chilli flakes."}]'::jsonb, 520, array['student', 'quick', 'onepot']::text[]),
