@@ -8,30 +8,31 @@ const SYNC_TXT={off:['☁','Sign in'],syncing:['☁','Saving…'],ok:['☁','Syn
 
 /* ---------- the little badge in the header ---------- */
 function drawChip(){const c=$('#cloudChip');if(!c)return;const s=Cloud.user?Sync.status:'off',[ic,t]=SYNC_TXT[s]||SYNC_TXT.off;
-  c.className='cloudchip s-'+s;c.innerHTML=`<i>${ic}</i>${t}`;
+  c.className='cloudchip s-'+s;c.innerHTML=`<i>${dz('cloud')}</i><span class="ct">${t}</span>`;c.setAttribute('aria-label',t);
   c.title=!Cloud.user?'Sign in to keep your journal in the cloud':s==='ok'?`Saved to your account ${ago(Sync.last)}`:s==='error'?'Couldn’t reach the cloud — will try again: '+Sync.error:s==='offline'?'You’re offline — changes are kept here and sent when you’re back':'Saving your journal…'}
 function cloudBoot(){if(!cloudOn())return;Content.boot();
   $('.stats .newbtn').insertAdjacentHTML('beforebegin','<button class="cloudchip" id="cloudChip" type="button"></button>');
   $('#cloudChip').onclick=()=>Cloud.user?(location.hash='#/me/account'):signInModal();
   const redraw=()=>{drawChip();const card=$('#acctCard');if(card){card.outerHTML=accountCard();bindAccount()}};
   Sync.on(redraw);Cloud.onUser(redraw);drawChip();Sync.start();
-  if(typeof Community!=='undefined')Cloud.onUser(u=>{if(u)Community.loadMine();else Community.forget()})}
+  if(typeof Community!=='undefined')Cloud.onUser(u=>{if(u)Community.loadMine();else Community.forget()});
+  if(typeof Family!=='undefined')Family.start();if(typeof Admin!=='undefined')Cloud.onUser(()=>setTimeout(drawAdminLink))}
 
 /* ---------- signing in: an emailed code, or Google ---------- */
 function signInModal(then){
   const m=modal(`<h2 class="script">☁ Keep your journal safe</h2>
-    <p class="hint">Sign in to save your recipes, photos and progress to your own private account, and open the same journal on your phone and laptop. No password — we email you a sign-in link.</p>
+    <p class="hint">Sign in to save your recipes, photos and progress to your own private account, and open the same journal on your phone and laptop. No password: we email you a code to type in.</p>
     <form id="siMail" class="siform"><label class="fl">Your email<input type="email" id="siEmail" required autocomplete="email" maxlength="200" placeholder="you@example.com"></label>
-      <button class="btn primary">✉ Email me a sign-in link</button></form>
+      <button class="btn primary">✉ Email me a code</button></form>
     <form id="siCode" class="siform" hidden><p class="hand" id="siSent"></p><label class="fl">The code from the email<input id="siTok" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" required placeholder="123456"></label>
       <div class="row"><button type="button" class="btn" id="siBack">← use another email</button><button class="btn primary">Sign in</button></div></form>
     ${Cloud.google?'<div class="sior"><span>or</span></div><button class="btn" id="siGoogle">Continue with Google</button>':''}
     <p class="sierr" id="siErr" role="alert"></p>
-    <p class="hint small">Only you can see what’s in your account. You can sign out, or delete it and everything in it, at any time from <b>My kitchen</b>.</p>`,'signin');
+    <p class="hint small">Only you can see what’s in your account. You can sign out, or delete it and everything in it, at any time from <b>My kitchen</b>. <a href="#/about">About &amp; privacy</a></p>`,'signin');
   let email='';const err=t=>$('#siErr',m).textContent=t||'',busy=(f,on)=>$$('button',f).forEach(b=>b.disabled=on);
   $('#siEmail',m).focus();
   $('#siMail',m).onsubmit=async e=>{e.preventDefault();err();email=$('#siEmail',m).value.trim().toLowerCase();busy(e.target,true);
-    try{await Cloud.sendCode(email);$('#siMail',m).hidden=true;$('#siCode',m).hidden=false;$('#siSent',m).textContent=`We sent an email to ${email}. Open it on this device and tap the sign-in link — or, if it shows a code, type it below. It can take a minute; check your spam folder too.`;$('#siTok',m).focus()}
+    try{await Cloud.sendCode(email);$('#siMail',m).hidden=true;$('#siCode',m).hidden=false;$('#siSent',m).textContent=`We sent an email to ${email}. Type the code from it below. It can take a minute; check your spam folder too.`;$('#siTok',m).focus()}
     catch(x){err(/rate|security purposes|seconds/i.test(x.message)?'Please wait a minute before asking for another code.':'That didn’t work: '+x.message)}finally{busy(e.target,false)}};
   $('#siBack',m).onclick=()=>{$('#siCode',m).hidden=true;$('#siMail',m).hidden=false;err()};
   $('#siCode',m).onsubmit=async e=>{e.preventDefault();err();busy(e.target,true);
@@ -48,9 +49,10 @@ function accountCard(){
     <div class="row"><button class="btn primary" id="acIn">☁ Sign in or create an account</button></div></article>`;
   const s=Sync.status,line={ok:`✓ Everything is saved — last synced ${ago(Sync.last)}`,syncing:'⟳ Saving your journal…',offline:'You’re offline. Changes are kept on this device and sent when you’re back.',error:`Couldn’t reach the cloud (${Sync.error}). It will keep trying.`,off:'Not syncing'}[s]||'';const b=Sync.before();
   return`<article class="note paper-sky acct wide" id="acctCard"><span class="tape t-denim" style="--tr:2deg"></span><h2>☁ Your account</h2>
-    <p class="hand">Signed in as <b>${esc(u.email||'you')}</b></p><p class="syncline s-${s}">${esc(line)}</p>
+    <p class="hand">Signed in as <b class="email">${esc(u.email||'you')}</b></p><p class="syncline s-${s}">${esc(line)}</p>
     <div class="row"><button class="btn" id="acSync">⟳ Sync now</button><button class="btn" id="acOut">Sign out</button></div>
     ${b?`<p class="hint">When you signed in, this device’s own journal (from ${esc(new Date(b.saved).toLocaleDateString())}) was put aside. <button class="linkbtn" id="acBefore">Bring its recipes back into this journal</button></p>`:''}
+    <h3 class="acsub">👪 Family cookbook</h3><p class="hand"><a href="#/family">${Family.group?esc(Family.group.name)+' · open it':'Start or join one'}</a></p>
     <h3 class="acsub">🌍 Shared with everyone in the app</h3><div id="acCommunity" class="acshares"><p class="hint">loading…</p></div>
     <h3 class="acsub">🔗 Recipes you’ve shared by link</h3><div id="acShares" class="acshares"><p class="hint">loading…</p></div>
     <details class="acdanger"><summary>Sign out options & deleting your account</summary>
@@ -62,7 +64,7 @@ function bindAccount(){const c=$('#acctCard');if(!c||!cloudOn())return;
   $('#acOut',c).onclick=async()=>{if(!await ask('Sign out? Your journal stays on this device, and in your account for next time.',{ok:'Sign out',ic:'☁'}))return;await Sync.signOut(false);toast('Signed out','☁')};
   $('#acOutClear',c).onclick=async()=>{if(!await ask('Sign out and erase the journal from this device? It stays safe in your account.',{ok:'Sign out and clear',danger:true,ic:'🧹'}))return;await Sync.signOut(true)};
   $('#acBefore',c)&&($('#acBefore',c).onclick=()=>{if(Sync.restoreBefore()){toast('Your old recipes are back in the journal','↺');route()}});
-  $('#acDel',c).onclick=async()=>{if(!await ask('Delete your account? Your recipes, photos, progress and share links are erased from the cloud for good. This device keeps its copy until you clear it.',{ok:'Delete my account',danger:true,ic:'⚠️'}))return;
+  $('#acDel',c).onclick=async()=>{if(!await ask('Delete your account? Your recipes, photos, progress and share links are erased from the cloud for good. Recipes you added to a family cookbook stay there for your family, with your name on them, unless you take them out first. This device keeps its copy until you clear it.',{ok:'Delete my account',danger:true,ic:'⚠️'}))return;
     try{await Cloud.deleteAccount();Sync.forget();toast('Your account and everything in it is deleted','🗑');route()}catch(x){toast('Couldn’t delete the account: '+x.message,'⚠️')}};
   drawShares();if(typeof drawMyCommunity==='function')drawMyCommunity()}
 async function drawShares(){const box=$('#acShares');if(!box)return;

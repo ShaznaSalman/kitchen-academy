@@ -3,13 +3,19 @@
    ========================================================= */
 
 /* ---------- little helpers ---------- */
-function toast(msg,icon='♡'){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${icon}</span>${esc(msg)}`;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2400);setTimeout(()=>t.remove(),2900)}
+function toast(msg,icon='♡'){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${icon}</span>${esc(msg)}`;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2400);setTimeout(()=>t.remove(),2900)}
 function petals(n=60){const k=['♥','✿','❀','♡','✦'],c=['#e39aa0','#9bb08a','#f2c46b','#d08b8e','#c7a7d8'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='petal';d.textContent=k[i%k.length];
   d.style.cssText=`left:${Math.random()*100}vw;color:${c[i%c.length]};font-size:${12+Math.random()*16}px;animation-duration:${2.4+Math.random()*2.2}s;animation-delay:${Math.random()*.6}s;--dx:${(Math.random()-.5)*140}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),5600)}}
 let audioCtx;function chime(){try{audioCtx=audioCtx||new AudioContext();[0,.28,.56].forEach((t,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=[1047,1319,1568][i];g.gain.setValueAtTime(.18,audioCtx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+t+.6);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.65)})}catch(e){}}
 function modal(html,cls=''){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div class="mcard paper ${cls}"><span class="tape t-gingham" style="left:50%;--tr:-3deg"></span><button class="mx" aria-label="Close">✕</button>${html}</div>`;
-  document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.closest('.mx'))closeModal()};return m.querySelector('.mcard')}
-function closeModal(){$('#modal')?.remove()}
+  const from=document.activeElement,card=m.querySelector('.mcard');document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.closest('.mx'))closeModal()};
+  card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.tabIndex=-1;const h=card.querySelector('h2');if(h){h.id=h.id||'modalT';card.setAttribute('aria-labelledby',h.id)}
+  m.back=()=>{if(from&&from.isConnected&&from!==document.body)from.focus({preventScroll:true})};
+  m.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.stopPropagation();return closeModal()}if(e.key!=='Tab')return;
+    const f=$$('a[href],button,input,select,textarea,summary,[tabindex="0"]',card).filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=document.activeElement;
+    if(e.shiftKey&&(a===f[0]||a===card)){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}});
+  card.focus({preventScroll:true});return card}
+function closeModal(){const m=$('#modal');if(!m)return;m.remove();m.back&&m.back()}
 const tapeOf=i=>TAPE_CYCLE[Math.abs(i)%TAPE_CYCLE.length];
 const coverOf=r=>(r.photos||[])[0];
 const swash=`<svg class="swash" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16 C60 4 120 22 180 12 S270 6 296 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M230 18 c10 -8 22 -8 30 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
@@ -20,15 +26,21 @@ function applySettings(){const s=S.settings,b=document.body;b.className=b.classN
   b.classList.toggle('notips',!s.tips);$('#brandT').textContent=s.title;$('#brandS').textContent=s.sub}
 function renderHeader(){$('#hCooked').textContent=Object.keys(S.cooked).length;$('#hLessons').textContent=Object.keys(S.lessons).length;$('#hXp').textContent=S.pts;
   const n=S.list.filter(i=>!i.got).length;$('#listN').textContent=n||'';$('#listN').hidden=!n}
-function drawTabs(){$('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="tab tab${i}">${n}${v==='list'?' <b id="listN" class="tabn" hidden></b>':''}</a>`).join('');$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===(location.hash.replace(/^#\/?/,'').split('/')[0])))}
+/* pen doodles for the buttons, drawn in the same ink as the page */
+const DZ={cook:'M7 13c-4-1-4-7 1-7 1-4 7-4 8 0 5 0 5 6 1 7v6H7zM7 16h10',love:'M12 20C3 14 4 5 8.500 5 11 5 12 7.500 12 8.500 12 7.500 13 5 15.500 5 20 5 21 14 12 20z',made:'M4 13l5 6L20 5',family:'M5 5c3-1.500 5-1 7 1 2-2 4-2.500 7-1v13c-3-1.500-5-1-7 1-2-2-4-2.500-7-1zM12 6v13M8.500 12c-2-1.300-1.500-3-.6-3 .4 0 .6.500.6.700 0-.2.2-.7.600-.7.900 0 1.400 1.700-.6 3z',
+  photo:'M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.300 3.300 0 1 0 0-6.600 3.300 3.300 0 0 0 0 6.600z',deco:'M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM12 9.500c-2-3-1-6 0-6s2 3 0 6zM14.400 11.200c2-3 5-3 5.300-2s-2 3-5.300 2zM13.500 14c3.500.600 4.700 3.500 4 4.200s-3.500-.800-4-4.200zM10.500 14c-3.500.600-4.700 3.500-4 4.200s3.500-.800 4-4.200zM9.600 11.200c-2-3-5-3-5.300-2s2 3 5.300 2z',
+  edit:'M4.500 19.500l1-4.500L16 4.500l3.500 3.500L9 18.500zM14 6.500l3.500 3.500',save:'M7 4h10v16l-5-4-5 4z',share:'M12 15V4M8 7.500L12 3.500l4 4M6 11H4.500v9h15v-9H18',print:'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z',more:'M6 12h.01M12 12h.01M18 12h.01',cloud:'M7 18c-5 0-5-6.500-1-7 .5-5.500 8.500-6.500 10-1.500 5 0 5 8.500 0 8.500z',list:'M5 6h2M10 6h9M5 12h2M10 12h9M5 18h2M10 18h9'};
+const dz=k=>`<svg class="dz dz-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${DZ[k]}"/></svg>`;
+const TAB_SHORT={'':['cookbook','Recipes'],plan:['calendar','Planner'],learn:['chalkboard','School'],tools:['crock','Tools'],list:['shopbag','Shop'],me:['apron','Kitchen']};
+function drawTabs(){$('#tabs').innerHTML=TABS.map(([v,n],i)=>`<a href="#/${v}" data-v="${v}" class="tab tab${i}" aria-label="${esc(n)}"><i class="tico" aria-hidden="true">${art((TAB_SHORT[v]||['flowers'])[0])}</i><span class="tlong">${n}</span><span class="tshort">${(TAB_SHORT[v]||[0,n])[1]}</span>${v==='list'?' <b id="listN" class="tabn" hidden></b>':''}</a>`).join('');$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===(location.hash.replace(/^#\/?/,'').split('/')[0])))}
 drawTabs();
 
 /* ---------- router ---------- */
 let leaving=[];const onLeave=f=>leaving.push(f);
 function route(){leaving.forEach(f=>{try{f()}catch(e){}});leaving=[];closeModal();closeCook();document.body.classList.remove('decorating');
   const[v='',a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent),el=$('#app');el.className='';
-  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge,gear:typeof gearPage==='function'?gearPage:home,budget:typeof budgetPage==='function'?budgetPage:home,s:typeof sharedPage==='function'?sharedPage:home,cooks:typeof communityPage==='function'?communityPage:home,c:typeof communityRecipe==='function'?communityRecipe:home}[v]||home)(el,a,b);
-  const tab=['r','new','edit','cooks','c','s'].includes(v)?'':['fridge','gear','budget'].includes(v)?'tools':v;$$('#tabs a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
+  ({'':home,r:recipePage,new:editor,edit:editor,learn,tools,list:shopList,me,plan:planner,fridge,gear:typeof gearPage==='function'?gearPage:home,budget:typeof budgetPage==='function'?budgetPage:home,s:typeof sharedPage==='function'?sharedPage:home,family:typeof familyPage==='function'?familyPage:home,admin:typeof adminPage==='function'?adminPage:home,about:typeof aboutPage==='function'?aboutPage:home,cooks:typeof communityPage==='function'?communityPage:home,c:typeof communityRecipe==='function'?communityRecipe:home}[v]||home)(el,a,b);
+  const tab=['admin','about'].includes(v)?'me':['r','new','edit','cooks','c','s','family'].includes(v)?'':['fridge','gear','budget'].includes(v)?'tools':v;$$('#tabs a').forEach(x=>{const on=x.dataset.v===tab;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   hydrate(el);window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -56,7 +68,7 @@ function home(el){
         <div class="lvlmenu paper" role="listbox" hidden><span class="tape t-gingham"></span>${[['','any level','✿'],...['Easy','Medium','Hard'].map(d=>[d,d.toLowerCase(),LVL_DOTS[d]])].map(([v,n,ic])=>`<button role="option" data-lv="${v}" class="${fDiff===v?'on':''}" aria-selected="${fDiff===v}"><b>${ic}</b>${n}</button>`).join('')}</div></div>
       <span class="pickw"><button class="tagbtn favtag${favOnly?' on':''}" id="favOnly" aria-pressed="${favOnly}"><b class="hrt">${favOnly?'♥':'♡'}</b> favourites</button></span></div></div>
     <div class="shtabs"><p class="shlbl hand"><b>✦</b>find by</p><div class="shtablist" id="shTabs" role="tablist" aria-label="More ways to find a recipe"></div>
-      <a class="fridgelink" href="#/fridge"><span>🧺</span><b>What can I cook?</b><small>tick what’s in your fridge</small></a></div>
+      <a class="fridgelink" href="#/fridge"><span>${art('fridge')}</span><b>What can I cook?</b><small>tick what’s in your fridge</small></a></div>
     <div class="shpanel" id="sp-meals" role="tabpanel" hidden>
       <div class="mealtypes" role="group" aria-label="Easy meals">${MEAL_TYPES.map(([id,ic,n,w])=>`<button class="mtype${fType===id?' on':''}" data-mt="${id}" title="${esc(w)}" aria-pressed="${fType===id}"><i>${ic}</i>${esc(n)}</button>`).join('')}<a class="mtype kitlink" href="#/budget">💰 cook on a budget</a><a class="mtype kitlink" href="#/gear">📖 how to use your microwave, oven &amp; kit</a></div></div>
     ${cuis.length?`<div class="shpanel" id="sp-world" role="tabpanel" hidden>
@@ -67,12 +79,13 @@ function home(el){
       <div class="coltabs" id="colTabs">${colTabsHTML()}</div></div>
     <p class="hand shsum" id="shSum" aria-live="polite"></p>
   </section>
+  <section class="famrow" id="famRow" aria-label="Family cookbook" hidden></section>
   <section class="cooksrow paper" id="cooksRow" aria-label="Recipes from other cooks"></section>
   <div class="board" id="board"></div>`;
   const drawTabs=()=>{const box=$('#shTabs',el);if(!box)return;const open=shOpen,col=S.cols.find(c=>c.id===fCol),mt=MEAL_TYPES.find(m=>m[0]===fType);
-    const T=[['meals','⚡','easy meals',mt?mt[1]+' '+mt[2]:'',()=>{fType=''}],...(cuis.length?[['world','✈','around the world',fCui?(CUI_IC[fCui]||'🍽')+' '+fCui:'',()=>{fCui=''}]]:[]),
-      ['cols','🔖','my collections',col?col.name:'',()=>{fCol=''}]];
-    box.innerHTML=T.map(([id,ic,n,pick])=>`<span class="shtab${open===id?' open':''}${pick?' has':''}"><button role="tab" data-sh="${id}" aria-selected="${open===id}" aria-controls="sp-${id}"><b>${ic}</b>${n}${pick?`<em>${esc(pick)}</em>`:''}<i>${open===id?'▴':'▾'}</i></button>${pick?`<button class="shx" data-shx="${id}" aria-label="Clear ${n}">✕</button>`:''}</span>`).join('');
+    const T=[['meals','speedymug','easy meals',mt?mt[1]+' '+mt[2]:'',()=>{fType=''}],...(cuis.length?[['world','globe','around the world',fCui?(CUI_IC[fCui]||'🍽')+' '+fCui:'',()=>{fCui=''}]]:[]),
+      ['cols','recipebox','my collections',col?col.name:'',()=>{fCol=''}]];
+    box.innerHTML=T.map(([id,ic,n,pick])=>`<span class="shtab${open===id?' open':''}${pick?' has':''}"><button role="tab" data-sh="${id}" aria-selected="${open===id}" aria-controls="sp-${id}"><b>${art(ic)}</b><span>${n}</span>${pick?`<em>${esc(pick)}</em>`:''}<i>${open===id?'▴':'▾'}</i></button>${pick?`<button class="shx" data-shx="${id}" aria-label="Clear ${n}">✕</button>`:''}</span>`).join('');
     $$('.shpanel',el).forEach(p=>p.hidden=p.id!=='sp-'+open);
     $$('[data-sh]',box).forEach(b=>b.onclick=()=>{shOpen=shOpen===b.dataset.sh?'':b.dataset.sh;localStorage.setItem('kitchenShelfTab',shOpen);drawTabs();
       if(shOpen==='world'){const st=$('#stamps',el);st?.onscroll?.()}});
@@ -93,12 +106,12 @@ function home(el){
       $$('[data-lv]',mn).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});drawBoard()});onLeave(()=>removeEventListener('pointerdown',shut))}
   bindColTabs(el);
   $('#favOnly').onclick=e=>{favOnly=!favOnly;const b=e.currentTarget;b.classList.toggle('on',favOnly);b.setAttribute('aria-pressed',favOnly);b.innerHTML=`<b class="hrt">${favOnly?'♥':'♡'}</b> favourites`;drawBoard()};
-  drawBoard();if(typeof drawCooksRow==='function')drawCooksRow()}
+  drawBoard();if(typeof drawCooksRow==='function')drawCooksRow();if(typeof drawFamRow==='function')drawFamRow()}
 function polaroid(r,i,small){const h=hash(r.id),rot=((h%7)-3)*.9,c=coverOf(r),n=S.cooked[r.id],fav=S.fav.includes(r.id),np=(r.photos||[]).length;
   return`<a class="polaroid card${small?' small':''}" href="#/r/${encodeURIComponent(r.id)}" style="--rot:${rot}deg">
     <span class="tape t-${tapeOf(h)}" style="--tr:${(h%9)-4}deg"></span>
-    <div class="ph${c?'':' illus'}">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}${n?`<span class="madestamp">made ×${n}</span>`:''}${np>1&&!small?`<span class="phcount" title="${np} photos">📷 ${np}</span>`:''}</div>
-    ${small?'':`<button class="heart${fav?' on':''}" data-fav="${esc(r.id)}" aria-label="Favourite">${fav?'♥':'♡'}</button><button class="bmk${S.cols.some(c=>c.ids.includes(r.id))?' on':''}" data-bmk="${esc(r.id)}" title="Save to a collection" aria-label="Save ${esc(r.name)} to a collection">🔖</button>`}
+    <div class="ph${c?'':' illus'}">${c?`<img data-ref="${esc(c)}" alt="">`:art(r.art||'dish','',lookOf(r).style.art)}${n?`<span class="madestamp">made ×${n}</span>`:''}${r.fam&&!small?'<span class="famtag washi small t-gingham">family</span>':''}${np>1&&!small?`<span class="phcount" title="${np} photos">📷 ${np}</span>`:''}</div>
+    ${small?'':`<button class="heart${fav?' on':''}" data-fav="${esc(r.id)}" aria-label="${fav?'Remove from':'Add to'} favourites: ${esc(r.name)}" aria-pressed="${fav}">${fav?'♥':'♡'}</button><button class="bmk${S.cols.some(c=>c.ids.includes(r.id))?' on':''}" data-bmk="${esc(r.id)}" title="Save to a collection" aria-label="Save ${esc(r.name)} to a collection">🔖</button>`}
     <b class="cap">${esc(r.name)}</b>${small?'':`<small>${[fmtTime(r.time),r.serves?'serves '+r.serves:'',(r.diff||'').toLowerCase()].filter(Boolean).join(' · ')}</small>`}</a>`}
 let shOpen=localStorage.getItem('kitchenShelfTab')||'',homeTabs=null;
 function drawBoard(){const q=query.toLowerCase().trim();
@@ -126,30 +139,31 @@ function recipePage(el,id){const r=getR(id);if(!r){el.innerHTML=`<div class="pap
     if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();L.deco.splice(selSt,1);selSt=-1;setLook(cur.id,{deco:L.deco});drawStickers()}if(e.key==='Escape')toggleDecorate(false)};
   addEventListener('keydown',key);onLeave(()=>{removeEventListener('keydown',key);$('#tray')?.remove()})}
 function ingHTML(r){const k=servings/(r.serves||1)*panK;return(r.ing||[]).map((i,n)=>{if(i[3])return`<li class="ihead">${esc(i[2])}</li>`;const[q,u]=convQ(i[0]!=null?i[0]*k:null,i[1],i[2]);
-  return`<li data-n="${n}" class="${got.has(n)?'got':''}"><span class="q">${esc([q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))}</span> <span class="nm">${esc(i[2])}</span></li>`}).join('')}
+  return`<li data-n="${n}" class="${got.has(n)?'got':''}" role="checkbox" tabindex="0" aria-checked="${got.has(n)}"><span class="q">${esc([q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))}</span> <span class="nm">${esc(i[2])}</span></li>`}).join('')}
 function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.accent]||ACCENTS.sage,ph=r.photos||[],useArt=!!r.art||!ph.length;
   const heroPh=useArt?null:ph[0],sidePh=useArt?ph[0]:ph[1],gallery=ph.slice(useArt?1:2),fav=S.fav.includes(r.id);
   const pol=(ref,cls,i)=>`<figure class="polaroid photo ${cls}" data-ph="${esc(ref)}" style="--rot:${((hash(ref)%7)-3)*1.2}deg"><span class="tape t-${st.tape}" style="--tr:${(hash(ref)%9)-4}deg"></span><div class="ph"><img data-ref="${esc(ref)}" alt="Photo of ${esc(r.name)}"></div><figcaption class="pcap" contenteditable="plaintext-only" spellcheck="false" data-cap="${esc(ref)}" data-ph-text="✎ write on me" aria-label="Caption for this photo">${esc((r.captions||{})[ref]||'')}</figcaption></figure>`;
   el.innerHTML=`<div class="rtools">
     <a class="back hand" href="#/">← all recipes</a>
     <div class="acts">
-      <button class="btn primary" id="cookBtn">👩‍🍳 Start cooking</button>
-      <button class="btn" id="favBtn" aria-pressed="${fav}">${fav?'♥ Loved':'♡ Love it'}</button>
-      <button class="btn" id="madeBtn">✓ I made this</button>
-      <label class="btn">📷 Add photos<input type="file" id="addPh" accept="image/*" multiple hidden></label>
-      <button class="btn" id="decoBtn">✿ Decorate</button>
-      <a class="btn" href="#/edit/${encodeURIComponent(r.id)}">✎ Edit</a>
-      <button class="btn" id="colBtn" title="Save to a collection">🔖 ${S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Save to collection'}</button>
-      <button class="btn" id="shareBtn" title="Share as a picture or PDF">📤</button>
-      <button class="btn" id="printBtn" title="Print this recipe">🖨</button>
-      <button class="btn" id="moreBtn" title="More">⋯</button>
+      <button class="btn primary" id="cookBtn">${dz('cook')}<span>Start cooking</span></button>
+      <button class="btn" id="favBtn" aria-pressed="${fav}">${dz('love')}<span>${fav?'Loved':'Love it'}</span></button>
+      <button class="btn" id="madeBtn">${dz('made')}<span>I made this</span></button>
+      ${typeof famButton==='function'?famButton(r):''}
+      <label class="btn" id="photoBtn">${dz('photo')}<span>Add photos</span><input type="file" id="addPh" accept="image/*" multiple hidden></label>
+      <button class="btn" id="decoBtn">${dz('deco')}<span>Decorate</span></button>
+      <a class="btn" id="editBtn" href="#/edit/${encodeURIComponent(r.id)}">${dz('edit')}<span>Edit</span></a>
+      <button class="btn" id="colBtn" title="Save to a collection">${dz('save')}<span>${S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Collections'}</span></button>
+      <button class="btn" id="shareBtn" title="Share as a picture or PDF" aria-label="Share as a picture or PDF">${dz('share')}<span class="ponly">Share</span></button>
+      <button class="btn" id="printBtn" title="Print this recipe" aria-label="Print this recipe">${dz('print')}<span class="ponly">Print</span></button>
+      <button class="btn" id="moreBtn" title="More" aria-label="More choices">${dz('more')}<span class="ponly">More</span></button>
     </div></div>
   <article class="book" id="book" style="--acc:${a1};--acc2:${a2};--tfont:'${st.font}'">
     <section class="page left paper-${st.paper}" data-p="L">
       ${cornerHTML(st)}
       <header class="rhead"><div class="ttl">
           <h1 class="rtitle">${esc(r.name)}</h1>${swash}
-          ${r.tagline?`<p class="tagline">${esc(r.tagline)}</p>`:''}${r.from?`<p class="from">from ${esc(r.from)}</p>`:''}
+          ${r.tagline?`<p class="tagline">${esc(r.tagline)}</p>`:''}${r.from?`<p class="from">from ${esc(r.from)}</p>`:''}${typeof famLine==='function'?famLine(r):''}
           <p class="meta">${[r.time?'⏱ '+fmtTime(r.time):'',r.serves?'♨ serves '+r.serves:'',r.diff?'✿ '+r.diff.toLowerCase():'',r.cat?'❀ '+r.cat.toLowerCase():'',r.cuisine?'🌍 '+esc(r.cuisine):''].filter(Boolean).join('<i>·</i>')}</p>
           ${(r.skills||[]).length?`<p class="skills">${r.skills.map((s,i)=>`<span class="washi small t-${tapeOf(i+2)}">${esc(s)}</span>`).join('')}</p>`:''}
           ${mealTagsHTML(r)}
@@ -175,16 +189,17 @@ function drawRecipe(el){const r=cur,{style:st}=lookOf(r),[a1,a2]=ACCENTS[st.acce
   </article>`;
   const book=$('#book');
   $('#sM').onclick=()=>{if(servings>1){servings--;drawRecipe(el)}};$('#sP').onclick=()=>{if(servings<60){servings++;drawRecipe(el)}};$('#sR')&&($('#sR').onclick=()=>{servings=r.serves;drawRecipe(el)});
-  $$('#ing li[data-n]').forEach(li=>li.onclick=()=>{const n=+li.dataset.n;got.has(n)?got.delete(n):got.add(n);li.classList.toggle('got')});
+  $$('#ing li[data-n]').forEach(li=>{li.onclick=()=>{const n=+li.dataset.n;got.has(n)?got.delete(n):got.add(n);li.classList.toggle('got');li.setAttribute('aria-checked',got.has(n))};li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();li.click()}}});
   $('#toList').onclick=()=>{const k=servings/(r.serves||1)*panK;let c=0;(r.ing||[]).forEach((i,n)=>{if(!i[3]&&!got.has(n)){S.list.push({t:[i[0]!=null?fmtQ(i[0]*k):'',i[1],i[2]].filter(Boolean).join(' '),from:r.name,got:false});c++}});save();toast(c?`${c} things added to your shopping list`:'You already have everything!','🛒')};
   $('#favBtn').onclick=()=>{toggleFav(r.id);drawRecipe(el)};$('#madeBtn').onclick=()=>markCooked(r);$('#cookBtn').onclick=()=>openCook(r);
-  $('#printBtn').onclick=printBook;$('#shareBtn').onclick=()=>shareCard(r);$('#colBtn').onclick=()=>colPicker(r,()=>{const b=$('#colBtn');if(b)b.textContent='🔖 '+(S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Save to collection')});bindUnits(el,r);bindDiary(el,r);$('#moreBtn').onclick=()=>moreMenu(r);
+  $('#printBtn').onclick=printBook;$('#shareBtn').onclick=()=>shareCard(r);$('#colBtn').onclick=()=>colPicker(r,()=>{const b=$('#colBtn');if(b)b.querySelector('span').textContent=S.cols.some(c=>c.ids.includes(r.id))?'In a collection':'Collections'});bindUnits(el,r);bindDiary(el,r);$('#moreBtn').onclick=()=>moreMenu(r);
   $('#addPh').onchange=async e=>{const f=[...e.target.files];if(!f.length)return;const R=JSON.parse(JSON.stringify(r));R.photos=R.photos||[];
     const here=location.hash;for(const x of f){try{R.photos.push(await saveImage(x))}catch(err){toast('That file isn’t a picture I can read','⚠️')}}putR(R);if(location.hash!==here)return;cur=R;drawRecipe(el);hydrate(el);toast('Photo added to the page','📷')};
   $$('[data-tm]',book).forEach(b=>b.onclick=()=>addTimer(r.name,+b.dataset.tm));
   $$('[data-ph]',book).forEach(f=>f.onclick=e=>{if(e.target.closest('[data-cap]'))return;if(!decorating)photoBox(r,f.dataset.ph,el)});
   bindCaptions(book);
   $('#decoBtn').onclick=()=>toggleDecorate(!decorating);
+  if(typeof bindFamLine==='function')bindFamLine(r);
   drawStickers();bindStickers(book);if(decorating){document.body.classList.add('decorating');$('#decoBtn').classList.add('on')}}
 /* type a caption right on the polaroid's white strip; it saves when you click away or press Enter */
 function bindCaptions(root){$$('[data-cap]',root).forEach(c=>{if(!c.isContentEditable)c.setAttribute('contenteditable','true');
@@ -208,22 +223,24 @@ function photoBox(r,ref,el){const cap=(r.captions||{})[ref]||'',all=r.photos||[]
     addEventListener('keydown',key)}
   $('#pbCover').onclick=async()=>{saveCap();const R=clone();R.photos=[ref,...R.photos.filter(x=>x!==ref)];if(R.art&&!await ask('Show this photo instead of the drawing at the top of the page?',{ok:'Use the photo',ic:'📷'}))return;R.art=R.art?'':R.art;closeModal();redraw(R)};
   $('#pbDel').onclick=()=>{const R=clone();R.photos=R.photos.filter(x=>x!==ref);if(R.captions)delete R.captions[ref];closeModal();redraw(R);if(!allRecipes().some(x=>(x.photos||[]).includes(ref)))dropImage(ref);toast('Photo removed','🗑')}}
-function moreMenu(r){const mine=!isBuiltIn(r.id),edited=!!S.edits[r.id];
+function moreMenu(r){const fam=famMap().has(r.id)&&!S.edits[r.id],mine=!isBuiltIn(r.id),edited=!!S.edits[r.id];
   const m=modal(`<h2 class="script">${esc(r.name)}</h2><div class="stack">
+    ${cloudOn()&&typeof Family!=='undefined'&&Family.error!=='setup'?(fam?'<button class="btn" id="mmFamOut">👪 Take out of the family cookbook</button>':''):''}
     <button class="btn" id="mmPlan">📅 Add to my meal plan</button>
     ${typeof cloudOn==='function'&&cloudOn()?`<button class="btn" id="mmLink">🔗 Share a link to this recipe</button>${typeof Community!=='undefined'&&(mine||edited)?`<button class="btn" id="mmEvery">🌍 ${Community.mine&&Community.mine[r.id]?'Update your shared copy':'Share with everyone in the app'}</button>`:''}`:''}
     <button class="btn" id="mmCopy">⧉ Make a copy to customise</button>
     ${edited?'<button class="btn" id="mmRestore">↺ Restore the original recipe</button>':''}
     <button class="btn" id="mmLook">✿ Reset page decorations</button>
-    <button class="btn danger" id="mmDel">🗑 ${mine?'Delete this recipe':'Remove from my journal'}</button></div>
+    ${fam&&mine?'':`<button class="btn danger" id="mmDel">🗑 ${mine?'Delete this recipe':'Remove from my journal'}</button>`}</div>
     ${mine?'':'<p class="hint">Removed recipes can be brought back from <b>My kitchen</b>.</p>'}`);
+  $('#mmFamOut')&&($('#mmFamOut').onclick=()=>famTakeOut(r));
   $('#mmPlan').onclick=()=>dayPicker(r);$('#mmLink')&&($('#mmLink').onclick=()=>{closeModal();shareLink(r)});$('#mmEvery')&&($('#mmEvery').onclick=()=>{closeModal();shareEveryone(r)});
-  $('#mmCopy').onclick=()=>{const R=JSON.parse(JSON.stringify(r));R.id=uid('my_');R.mine=true;R.name=r.name+' (my version)';S.mine.push(R);S.look[R.id]=JSON.parse(JSON.stringify(lookOf(r)));save();closeModal();location.hash='#/r/'+R.id;toast('Copy added to your journal','⧉')};
+  $('#mmCopy').onclick=()=>{const R=JSON.parse(JSON.stringify(r));delete R.fam;R.id=uid('my_');R.mine=true;R.name=r.name+' (my version)';S.mine.push(R);S.look[R.id]=JSON.parse(JSON.stringify(lookOf(r)));save();closeModal();location.hash='#/r/'+R.id;toast('Copy added to your journal','⧉')};
   $('#mmRestore')&&($('#mmRestore').onclick=async()=>{if(!await ask('Undo all your edits to this recipe?',{ok:'Restore it',ic:'↺'}))return;delete S.edits[r.id];save();closeModal();route()});
   $('#mmLook').onclick=()=>{delete S.look[r.id];save();closeModal();route()};
-  $('#mmDel').onclick=async()=>{if(!await ask(mine?`Delete “${r.name}” and its photos? This can’t be undone.`:`Remove “${r.name}” from your journal?`,{ok:mine?'Delete':'Remove',danger:true,ic:'🗑'}))return;
+  $('#mmDel')&&($('#mmDel').onclick=async()=>{if(!await ask(mine?`Delete “${r.name}” and its photos? This can’t be undone.`:`Remove “${r.name}” from your journal?`,{ok:mine?'Delete':'Remove',danger:true,ic:'🗑'}))return;
     if(mine){S.mine=S.mine.filter(x=>x.id!==r.id);(r.photos||[]).forEach(dropImage);delete S.look[r.id]}else S.hidden.push(r.id);
-    S.fav=S.fav.filter(x=>x!==r.id);save();closeModal();location.hash='#/';toast(mine?'Recipe deleted':'Recipe removed','🗑')}}
+    S.fav=S.fav.filter(x=>x!==r.id);save();closeModal();location.hash='#/';toast(mine?'Recipe deleted':'Recipe removed','🗑')})}
 function markCooked(r){S.cooked[r.id]=(S.cooked[r.id]||0)+1;S.pts+=20;(S.diary[r.id]=S.diary[r.id]||[]).push({d:today(),s:0,n:''});save();petals();toast(`${r.name} — made! +20 points`,'🎉');checkBadges();refreshDiary(r);
   const here=location.hash;setTimeout(()=>{if(location.hash===here&&!$('#modal'))diaryModal(r,S.diary[r.id].length-1,true)},350)}
 
@@ -233,7 +250,10 @@ function stickerSVG(k,mode){if(k.startsWith('img_')||k.startsWith('http'))return
   if(isEmo(k))return`<svg class="art emo" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="57" font-size="78" text-anchor="middle" dominant-baseline="middle">${esc(k.slice(4))}</text></svg>`;
   if(isTxt(k)){const t=k.slice(4),w=Math.max(70,[...t].length*19+28);return`<svg class="art wtxt" viewBox="0 0 ${w} 62" aria-hidden="true"><text x="${w/2}" y="42" font-size="36" text-anchor="middle" fill="currentColor" textLength="${w-24}" lengthAdjust="spacingAndGlyphs">${esc(t)}</text></svg>`}
   return art(k,'',mode)}
-function drawStickers(){const book=$('#book');if(!book)return;$$('.stk',book).forEach(s=>s.remove());const L=lookOf(cur);
+const onPhone=matchMedia('(max-width:980px)');onPhone.addEventListener('change',()=>{if($('#book')&&!decorating)drawStickers()});
+function drawStickers(){const book=$('#book');if(!book)return;$$('.stk,.stkrow',book).forEach(s=>s.remove());const L=lookOf(cur);
+  if(onPhone.matches&&!decorating){for(const side of['L','R']){const D=L.deco.filter(d=>(d.p==='R')===(side==='R'));if(!D.length)continue;const pg=$(`.page[data-p="${side}"]`,book),at=side==='L'?$('#ing',pg):$('.steps',pg);
+      at.insertAdjacentHTML('afterend',`<div class="stkrow" aria-hidden="true">${D.slice(0,12).map(d=>`<span class="stkin${isPen(d.k)?' stamp':''}${d.o?' cut':''}" style="--r:${Math.max(-18,Math.min(18,d.r||0))}deg;--s:${Math.max(.7,Math.min(1.5,d.s||1))}${d.c?';--stc:'+d.c:''}">${stickerSVG(d.k,L.style.art)}</span>`).join('')}</div>`)}hydrate(book);return}
   L.deco.forEach((d,i)=>{const pg=$(`.page[data-p="${d.p==='R'?'R':'L'}"]`,book);pg.insertAdjacentHTML('beforeend',`<div class="stk${isPen(d.k)?' stamp':''}${d.o?' cut':''}${i===selSt?' sel':''}" data-i="${i}" style="left:${d.x}%;top:${d.y}%;--s:${d.s};--r:${d.r||0}deg${d.c?';--stc:'+d.c:''}">${stickerSVG(d.k,L.style.art)}</div>`)});
   hydrate(book);drawStkBar()}
 function drawStkBar(){$('#stkBar')?.remove();if(!decorating||selSt<0)return;const st=$(`.stk[data-i="${selSt}"]`);if(!st)return;
@@ -360,7 +380,7 @@ addEventListener('afterprint',()=>$$('#book .page').forEach(p=>['--pw','--pz','-
    ========================================================= */
 const cornerHTML=st=>!st.corner||st.corner==='none'||!CORNERS[st.corner]?'':`<span class="corner c-${st.corner}${st.corner==='lace'?' lace':''}" aria-hidden="true"></span>`;
 /* The editor is the notebook spread itself: you write straight onto the pages, and the tray below holds stickers, drawings, photos and page style. */
-function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='#/';return}
+function editor(el,id){const base=id?getR(id):null,famOn=typeof Family!=='undefined'&&!!Family.group,inFam=famOn&&!!id&&Family.has(id)&&!S.edits[id],famBase=famOn&&id?Family.version(id):null;if(id&&!base){location.hash='#/';return}
   const D=base?JSON.parse(JSON.stringify(base)):{id:uid('my_'),mine:true,name:'',tagline:'',from:'',cat:'',diff:'Easy',time:30,serves:4,ing:[],steps:[],skills:[],notes:'',photos:[],art:''};
   D.photos=D.photos||[];D.diff=D.diff||'Easy';const style={...lookOf(D).style},added=[],removed=[];let saved=false,eSel=-1;
   const edDeco=base?lookOf(D).deco.map(d=>({...d,p:d.p==='R'?'R':'L'})):[];
@@ -368,7 +388,7 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
   const cuisines=[...new Set([...Object.keys(CUI_IC),...allRecipes().map(r=>r.cuisine)].filter(Boolean))].sort();
   const back=base?'#/r/'+encodeURIComponent(D.id):'#/',[a1,a2]=ACCENTS[style.accent]||ACCENTS.sage;
   el.innerHTML=`<div class="rtools"><a class="back hand" href="${back}">← ${base?'back to the recipe':'all recipes'}</a>
-    <div class="acts"><span class="edhint hand">✎ ${base?'editing':'a new recipe'} — click anything on the page to write on it</span><a class="btn" href="${back}">Cancel</a><button class="btn primary" id="edSave">✓ Save recipe</button></div></div>
+    <div class="acts"><span class="edhint hand">✎ ${base?'editing':'a new recipe'} — click anything on the page to write on it</span>${famOn?`<label class="edwho hand">for <select id="edWho"><option value="me"${inFam?'':' selected'}>just me</option><option value="fam"${inFam?' selected':''}>my family</option></select></label>`:''}<a class="btn" href="${back}">Cancel</a><button class="btn primary" id="edSave">✓ Save recipe</button></div></div>
   <article class="book edbook" id="ed" style="--acc:${a1};--acc2:${a2};--tfont:'${style.font}'">
     <section class="page left paper-${style.paper}" data-p="L">${cornerHTML(style)}
       <header class="rhead"><div class="ttl">
@@ -409,8 +429,9 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
       <div class="urlrow"><input id="edUrl" placeholder="…or paste a picture link (https://…)" aria-label="Picture link"><button type="button" class="btn sm" id="edUrlAdd">add</button></div></div>
     <div class="tray-body" data-t="sty" id="edSty" hidden>${styleHTML(style)}</div></aside>`);
   const ed=$('#ed'),tray=$('#tray'),pages=()=>$$('.page',ed);
-  const tab=t=>{$$('.tabs2 button',tray).forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tray-body',tray).forEach(b=>b.hidden=b.dataset.t!==t);tray.classList.remove('mini');$('#trayMin').textContent='▾ hide'};
+  const tab=t=>{$$('.tabs2 button',tray).forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tray-body',tray).forEach(b=>b.hidden=b.dataset.t!==t);tray.classList.remove('mini');document.body.classList.remove('traymini');$('#trayMin').textContent='▾ hide'};
   $$('.tabs2 button',tray).forEach(b=>b.onclick=()=>tab(b.dataset.t));
+  if(matchMedia('(max-width:820px)').matches){tray.classList.add('mini');document.body.classList.add('traymini');$('#trayMin').textContent='▴ show'}
   $('#trayMin').onclick=()=>{const m=tray.classList.toggle('mini');$('#trayMin').textContent=m?'▴ show':'▾ hide';document.body.classList.toggle('traymini',m)};
 
   /* ----- growing text boxes ----- */
@@ -522,9 +543,13 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
     {const t=$$('[data-emt].on').map(b=>b.dataset.emt);if(t.length)D.tags=t;else delete D.tags}
     if(!D.art&&!D.photos.length)D.art='dish';
     const deco=edDeco.map(({...d})=>d);
-    const isNew=!base;putR(D);setLook(D.id,{style:{...style},deco});if(deco.length&&isNew)S.decorated=1;saved=true;
+    const isNew=!base,toFam=famOn&&$('#edWho').value==='fam';delete D.fam;
+    if(toFam){Family.put(D,famBase);delete S.edits[D.id]}
+    else if(inFam){if(isBuiltIn(D.id))S.edits[D.id]=D;else{D.id=uid('my_');D.mine=true;S.mine.push(D)}save()}/* keep my own version: the family's stays as it is */
+    else putR(D);
+    setLook(D.id,{style:{...style},deco});if(deco.length&&isNew)S.decorated=1;saved=true;
     removed.forEach(x=>{if(!allRecipes().some(r=>(r.photos||[]).includes(x)))dropImage(x)});
-    if(isNew){S.pts+=10;save();checkBadges();petals(40);toast('Your recipe is in the journal! +10 points','✎')}else toast('Recipe saved','✓');
+    if(isNew){S.pts+=10;save();checkBadges();petals(40);toast('Your recipe is in the journal! +10 points','✎')}else toast(toFam?'Saved for your whole family':'Recipe saved',toFam?'👪':'✓');
     location.hash='#/r/'+encodeURIComponent(D.id)};
   requestAnimationFrame(()=>{$$('textarea.ein',ed).forEach(fit);if(!base)$('#fName').focus()});document.fonts?.ready.then(()=>$$('textarea.ein',ed).forEach(fit));
   onLeave(()=>{removeEventListener('paste',paste);removeEventListener('keydown',key);$('#tray')?.remove();document.body.classList.remove('editing','decorating','traymini');if(!saved)added.forEach(dropImage)})}
@@ -535,13 +560,14 @@ function editor(el,id){const base=id?getR(id):null;if(id&&!base){location.hash='
 let cstep=0,cookR=null;
 function openCook(r){cookR=r;cstep=0;const k=servings/(r.serves||1)*panK;
   document.body.insertAdjacentHTML('beforeend',`<div class="cook" id="cook"><div class="cook-in">
-    <aside class="cook-ing paper paper-ruled"><h3>Ingredients</h3><ul>${(r.ing||[]).map(i=>i[3]?`<li class="ihead">${esc(i[2])}</li>`:`<li><span class="q">${esc((([q,u])=>[q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))(convQ(i[0]!=null?i[0]*k:null,i[1],i[2])))}</span> ${esc(i[2])}</li>`).join('')}</ul></aside>
-    <section class="cook-page paper"><button class="mx" id="cookX" title="Close (Esc)">✕</button>
-      <div class="cookbar"><span class="awake" id="cAwake" hidden>☀ screen stays on</span><button class="cbtn" id="cSm" title="Smaller text">A−</button><button class="cbtn" id="cLg" title="Bigger text">A+</button><button class="cbtn${S.settings.readAloud?' on':''}" id="cSay" title="Read each step aloud">🔊 read aloud</button></div><div class="cdots" id="cDots"></div><p class="cstep" id="cN"></p><p class="ctext" id="cT"></p><div id="cTm"></div><div class="postit" id="cW"></div>
+    <aside class="cook-ing paper paper-ruled"><button class="mx ingx" aria-label="Back to the steps">✕</button><h3>Ingredients</h3><ul>${(r.ing||[]).map(i=>i[3]?`<li class="ihead">${esc(i[2])}</li>`:`<li><span class="q">${esc((([q,u])=>[q!=null?fmtQ(q):'',u].filter(Boolean).join(' '))(convQ(i[0]!=null?i[0]*k:null,i[1],i[2])))}</span> ${esc(i[2])}</li>`).join('')}</ul></aside>
+    <section class="cook-page paper"><button class="mx" id="cookX" title="Close (Esc)" aria-label="Stop cooking">✕</button>
+      <div class="cookbar"><button class="cbtn cing" id="cIng" aria-pressed="false">${dz('list')} ingredients</button><span class="awake" id="cAwake" hidden>☀ screen stays on</span><button class="cbtn" id="cSm" title="Smaller text">A−</button><button class="cbtn" id="cLg" title="Bigger text">A+</button><button class="cbtn${S.settings.readAloud?' on':''}" id="cSay" title="Read each step aloud">🔊 read aloud</button></div><div class="cdots" id="cDots"></div><p class="cstep" id="cN"></p><p class="ctext" id="cT"></p><div id="cTm"></div><div class="postit" id="cW"></div>
       <div class="cnav"><button class="btn" id="cPrev">← back</button><button class="btn primary" id="cNext">next step →</button></div><p class="hint">← → or space for the next step · tap the big text to go on</p></section></div></div>`);
   $('#cook').style.setProperty('--cz',S.settings.cookSize||1);wakeOn();
   $('#cSm').onclick=()=>cookSize(-.12);$('#cLg').onclick=()=>cookSize(.12);
   $('#cSay').onclick=e=>{S.settings.readAloud=!S.settings.readAloud;save();e.currentTarget.classList.toggle('on',S.settings.readAloud);if(S.settings.readAloud)sayStep();else speechSynthesis?.cancel()};
+  $('#cIng').onclick=e=>{const on=$('#cook').classList.toggle('ings');e.currentTarget.setAttribute('aria-pressed',on)};$('#cook .cook-ing').addEventListener('click',e=>{if(e.target.closest('.ingx'))$('#cIng').click()});
   $('#cT').onclick=()=>$('#cNext').click();
   document.body.style.overflow='hidden';$$('#cook .cook-ing li:not(.ihead)').forEach(li=>li.onclick=()=>li.classList.toggle('got'));
   $('#cookX').onclick=closeCook;$('#cPrev').onclick=()=>{if(cstep>0){cstep--;drawStep()}};
@@ -686,24 +712,26 @@ function me(el,sec){const s=S.settings,favs=allRecipes().filter(r=>S.fav.include
           <h4 class="seh2">Your own themes</h4><div class="sw seasons mine">${myThemes().map(t=>`<button class="seasw own${seasonMode()===t.id?' on':''}" data-season="${t.id}"><i>${esc([...(t.greet||'✿')][0])}</i><b>${esc(t.name)}</b><small>${esc(themeWhen(t))}</small></button>`).join('')}<button class="seasw add" id="seasNew"><i>＋</i><b>make your own theme</b><small>birthdays, anniversaries…</small></button></div>
           <div class="seasedit" id="seasEditRow"></div></div>
       </div><p class="hint">Each recipe page can also have its own paper, colours and stickers — open a recipe and tap <b>✿ Decorate</b>.</p></article>
+    <article class="note paper-cream wide accessnote" id="accessCard"><h2>Reading &amp; comfort</h2><div class="acbody">${accessBody()}</div></article>
     ${typeof accountCard==='function'?accountCard():''}
     <article class="note paper-cream wide installnote" id="installCard" hidden></article>
     <article class="note paper-kraft wide"><h2>📦 Keep your journal safe</h2>
       <p class="hint">Your recipes and photos live in this browser on this device. Save a backup file now and then — you can open it on another computer too.</p>
       <div class="row"><button class="btn primary" id="exp">⬇ Save a backup</button><label class="btn">⬆ Open a backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
       ${hidden.length?`<button class="btn" id="unhide">↺ Bring back ${hidden.length} removed recipe${hidden.length>1?'s':''}</button>`:''}<button class="btn danger" id="wipe">Start a fresh journal</button></div></article>
+    <p class="wide mefoot"><a class="btn" id="adminLink" href="#/admin" hidden>📋 Looking after the app</a><a class="btn" href="#/about">About &amp; privacy</a></p>
   </div>`;
   hydrate(el);
   $('#sT').oninput=e=>{s.title=e.target.value||DEF_SET.title;save();applySettings()};$('#sS').oninput=e=>{s.sub=e.target.value;save();applySettings()};
   $$('[data-set]',el).forEach(b=>b.onclick=()=>{s[b.dataset.set]=b.dataset.v;$$(`[data-set="${b.dataset.set}"]`,el).forEach(x=>x.classList.toggle('on',x===b));save();applySettings();
-    if(b.dataset.set==='artStyle'){$('.duorow:not(.inkrow)',el).hidden=b.dataset.v!=='block';$('.inkrow',el).hidden=b.dataset.v!=='blueink';const pv=$('#artPrev');pv.innerHTML=artPreview();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');toast(`Every drawing is now ${(ART_STYLES.find(x=>x[0]===b.dataset.v)||['',''])[1].toLowerCase()} ♡`,'🎨')}});
+    if(b.dataset.set==='artStyle'){const at=$('#tabs [aria-current]')?.dataset.v;drawTabs();renderHeader();$(`#tabs [data-v="${at}"]`)?.setAttribute('aria-current','page');$('.duorow:not(.inkrow)',el).hidden=b.dataset.v!=='block';$('.inkrow',el).hidden=b.dataset.v!=='blueink';const pv=$('#artPrev');pv.innerHTML=artPreview();pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');toast(`Every drawing is now ${(ART_STYLES.find(x=>x[0]===b.dataset.v)||['',''])[1].toLowerCase()} ♡`,'🎨')}});
   bindInk($('.inkrow',el),c=>{s.inkc=c;save();const bb=$('[data-set="artStyle"][data-v="blueink"]',el);bb.firstElementChild.outerHTML=art('strawberry','','blueink');$('#artPrev').innerHTML=artPreview()});
   bindDuo($('.duorow:not(.inkrow)',el),d=>{s.duo=d;save();const bb=$('[data-set="artStyle"][data-v="block"]',el);bb.firstElementChild.outerHTML=art('strawberry','','block');$('#artPrev').innerHTML=artPreview()});
   $('#sTips').onchange=e=>{s.tips=e.target.checked;save();applySettings()};const drawSeasEdit=()=>{const row=$('#seasEditRow',el),v=seasonMode();if(v==='off'){row.innerHTML='';return}const id=v==='auto'?seasonId(new Date()):v,t=seasonTheme(id);
     row.innerHTML=`<button class="btn sm" id="seasEdit">✎ ${t.mine?'Edit':'Customise'} the ${esc(t.name)} theme</button><span class="hint">${t.mine?`shows ${esc(themeWhen(t.base))}`:'change its greeting, drawings, stickers and washi'}</span>`;$('#seasEdit',row).onclick=()=>seasonEditor(id,()=>me(el))};drawSeasEdit();$('#seasNew',el).onclick=()=>seasonEditor('new',()=>me(el));
   $$('[data-season]',el).forEach(b=>b.onclick=()=>{s.season=b.dataset.season;delete s.seasonal;save();$$('[data-season]',el).forEach(x=>x.classList.toggle('on',x===b));
     drawSeasEdit();toast(s.season==='auto'?'The cover will follow the calendar 🗓':s.season==='off'?'Back to the everyday cover':`Cover theme: ${b.querySelector('b').textContent} — have a look on Recipes`,'✿')});
-  if(typeof bindAccount==='function')bindAccount();if(sec==='account')requestAnimationFrame(()=>$('#acctCard')?.scrollIntoView({block:'center'}));
+  if(typeof bindAccount==='function')bindAccount();if(typeof drawAdminLink==='function')drawAdminLink();if(sec==='account')requestAnimationFrame(()=>$('#acctCard')?.scrollIntoView({block:'center'}));
   $('#exp').onclick=exportJournal;$('#imp').onchange=e=>e.target.files[0]&&importJournal(e.target.files[0]);
   $('#unhide')&&($('#unhide').onclick=()=>{S.hidden=[];save();me(el);toast('Recipes are back in your journal','↺')});
   $('#wipe').onclick=async()=>{if(!await ask('Erase all your recipes, photos, progress and settings? Save a backup first if you might want them.',{ok:'Erase everything',danger:true,ic:'⚠️'}))return;
@@ -826,7 +854,7 @@ function planner(el){const plan=S.plan;DAYS.forEach((_,i)=>{plan[i]=(plan[i]||[]
   const dayHTML=i=>`<div class="pday${i===todayI?' today':''}" data-day="${i}"><h3><span>${DAYS[i]}</span>${i===todayI?'<em>today</em>':''}</h3><ul class="pdrop">${plan[i].map((id,j)=>{const r=getR(id);
       return`<li class="pmeal" draggable="true" data-day="${i}" data-j="${j}"><span class="pm-art">${miniArt(r)}</span><a href="#/r/${encodeURIComponent(id)}">${esc(r.name)}</a><button class="pmx" data-x="${i}:${j}" aria-label="Remove ${esc(r.name)}">✕</button></li>`}).join('')}
     <li class="padd"><button class="addday" data-add="${i}">＋ add a dish</button></li></ul></div>`;
-  el.innerHTML=`<div class="pagehead"><h1 class="script">Meal planner</h1><p class="hand sub">drag recipes onto the days — then shop for the whole week in one go</p></div>
+  el.innerHTML=`<div class="pagehead"><h1 class="script">Meal planner</h1><p class="hand sub">put a recipe on each day, then shop for the whole week in one go</p></div>
   <div class="planwrap">
     <aside class="planpick paper"><span class="tape t-kraft" style="left:38%;--tr:-4deg"></span><h3 class="hand">✿ recipe box</h3>
       <input id="ppQ" class="lined" placeholder="find a recipe…" value="${esc(planQ)}" aria-label="Find a recipe"><div class="pplist" id="ppList"></div><p class="hint">Drag a card onto a day — or tap “＋ add a dish”.</p></aside>
@@ -1022,3 +1050,12 @@ function bindUnits(el,r){const sel=$('#uSys',el);if(sel)sel.onchange=()=>{S.sett
 
 /* ---------- start ---------- */
 applySettings();renderHeader();if(typeof cloudBoot==='function')cloudBoot();route();
+
+/* the header: every handwriting has its own width, so measure, and tighten one step at a time until the tabs fit whole */
+function fitHeader(){const t=$('.top');if(!t)return;t.classList.remove('fit1','fit2','fit3','fit4');if(innerWidth<821)return;
+  const tight=()=>$$('#tabs .tab').some(x=>x.scrollWidth>x.clientWidth+1)||t.scrollWidth>t.clientWidth+1;
+  for(let i=1;i<=4&&tight();i++)t.classList.add('fit'+i)}
+addEventListener('resize',fitHeader);new MutationObserver(fitHeader).observe(document.documentElement,{attributes:true,attributeFilter:['style','class']});
+new MutationObserver(fitHeader).observe($('.top'),{childList:true,subtree:true,characterData:true});
+if(document.fonts){document.fonts.ready.then(fitHeader);document.fonts.addEventListener?.('loadingdone',fitHeader)}fitHeader();
+Updates.start();

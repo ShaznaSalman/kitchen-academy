@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='kitchenAcademy';
 /* an empty journal; recipes live in mine (written by you), edits (changed built-ins) and look (decorations) */
-const S_DEF=()=>({fav:[],cooked:{},lessons:{},list:[],pts:0,badges:[],mine:[],edits:{},hidden:[],look:{},stickers:[],settings:{},plan:{},planNote:'',pantry:[],diary:{},cols:[],prices:{}});
+const S_DEF=()=>({fav:[],cooked:{},lessons:{},list:[],pts:0,badges:[],mine:[],edits:{},hidden:[],look:{},stickers:[],settings:{},plan:{},planNote:'',pantry:[],diary:{},cols:[],prices:{},famPhotos:{}});
 const S=Object.assign(S_DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'));
 const DEF_SET={title:'Kitchen Academy',sub:'my little book of recipes',table:'linen',hand:'Caveat',script:'Dancing Script',accent:'sage',paper:'cream',tips:true,artStyle:'painted'};
 S.settings={...DEF_SET,...S.settings};
@@ -17,13 +17,15 @@ function lookOf(r){const L=S.look[r.id]||{};const acc=CAT_LOOK[r.cat]||S.setting
   return{style:{paper:S.settings.paper,accent:acc,tape:'gingham',corner:'gingham',font:S.settings.script,...(r.style||{}),...(L.style||{})},deco:L.deco||(r.mine?[]:defDeco(r))}}
 /* a recipe's starting stickers: its category's layout, with the ingredient spots showing
    drawings of what's actually in it (a yoghurt bowl gets berries and honey, not flour and eggs) */
+/* "but not" checks are done by hand: older iPhones can't read (?<!…) and would show a blank page */
+const butNot=(re,bad)=>({test:n=>re.test(n.replace(bad,' '))});
 const ING_ART=[[/sweet ?corn|corn on|\bcorn\b/,'corn'],[/chick ?peas?/,'chickpeas'],[/\beggs?\b/,'eggs'],[/tomato/,'tomato'],[/garlic/,'garlic'],[/onion|shallot/,'onion'],
   [/chill?i(?! sauce)|jalape/,'chili'],[/\blemon/,'lemon'],[/\blime/,'lime'],[/carrot/,'carrot'],[/potato/,'potato'],[/broccoli/,'broccoli'],[/\bpeas\b|edamame/,'peas'],
   [/banana/,'banana'],[/mushroom/,'mushroom'],[/avocado/,'avocado'],[/coconut/,'coconut'],[/honey/,'honey'],[/cinnamon/,'cinnamon'],[/ginger/,'ginger'],[/rosemary/,'rosemary'],
   [/basil/,'basil'],[/\bmint/,'mint'],[/thyme/,'thyme'],[/coriander|cilantro/,'cilantro'],[/curry leaves/,'curryleaves'],[/strawberr/,'strawberry'],[/blueberr|berries/,'blueberries'],
   [/cherr/,'cherries'],[/\bapple/,'apple'],[/mango/,'mango'],[/pineapple/,'pineapple'],[/cucumber/,'cucumber'],[/cabbage/,'cabbage'],[/aubergine|eggplant/,'eggplant'],
-  [/(?<!black |salt and |and )\bpeppers?\b(?! ?corn)/,'bellpepper'],[/cardamom/,'cardamom'],[/cumin/,'cumin'],[/turmeric/,'turmeric'],[/saffron/,'saffron'],[/nutmeg/,'nutmeg'],
-  [/(?<!corn ?|gram )flour/,'flour'],[/(?<!coconut |soya |oat |almond )milk/,'milk'],[/(?<!peanut )butter/,'butter'],[/\bolives\b/,'olive'],[/spinach|kale|lettuce|parsley/,'leaves']];
+  [butNot(/\bpeppers?\b(?! ?corn)/,/(black|and) peppers?\b/g),'bellpepper'],[/cardamom/,'cardamom'],[/cumin/,'cumin'],[/turmeric/,'turmeric'],[/saffron/,'saffron'],[/nutmeg/,'nutmeg'],
+  [butNot(/flour/,/(corn ?|gram )flour/g),'flour'],[butNot(/milk/,/(coconut|soya|oat|almond) milk/g),'milk'],[butNot(/butter/,/peanut butter/g),'butter'],[/\bolives\b/,'olive'],[/spinach|kale|lettuce|parsley/,'leaves']];
 const DECO_FOOD=new Set(['tomato','garlic','flour','milk','eggs','lemon','chili']);
 function ingArt(r){const out=[];for(const i of r.ing||[]){if(i[3])continue;const n=String(i[2]||'').toLowerCase();
   for(const[re,k]of ING_ART)if(re.test(n)&&ART[k]&&!out.includes(k)){out.push(k);break}}return out}
@@ -32,9 +34,12 @@ function defDeco(r){const base=(DEF_DECO[r.cat]||DEF_DECO.Snacks).map(d=>({...d}
 function setLook(id,patch){S.look[id]={...(S.look[id]||{}),...patch};save()}
 
 /* ---------- recipes ---------- */
-const allRecipes=()=>[...[...S.mine].reverse(),...RECIPES.filter(r=>!S.hidden.includes(r.id)).map(r=>S.edits[r.id]||r)];
+/* yours, then the family's, then the library. A family version stands in for the library's, unless you keep a private one */
+const famMap=()=>typeof Family!=='undefined'&&Family.group?Family.all():new Map();
+const allRecipes=()=>{const F=famMap();return[...S.mine.filter(r=>!F.has(r.id)).reverse(),...[...F.values()].filter(r=>!isBuiltIn(r.id)),...RECIPES.filter(r=>!S.hidden.includes(r.id)).map(r=>S.edits[r.id]||F.get(r.id)||r)]};
 const getR=id=>allRecipes().find(r=>r.id===id);
-function putR(r){const i=S.mine.findIndex(x=>x.id===r.id);if(i>=0)S.mine[i]=r;else if(RECIPES.some(x=>x.id===r.id))S.edits[r.id]=r;else S.mine.push(r);save()}
+function putR(r){if(famMap().has(r.id)&&!S.edits[r.id])return Family.put(r);/* a family recipe: the change is for everyone */
+  const i=S.mine.findIndex(x=>x.id===r.id);if(i>=0)S.mine[i]=r;else if(RECIPES.some(x=>x.id===r.id))S.edits[r.id]=r;else S.mine.push(r);save()}
 const isBuiltIn=id=>RECIPES.some(r=>r.id===id);
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 

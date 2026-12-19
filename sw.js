@@ -4,7 +4,7 @@
    - Google fonts: cached the first time they are used
    - the database and photos (Supabase): always the network; the journal keeps its own copy on this device
 */
-const VERSION = 'ka-2026-12-25';
+const VERSION = 'ka-2027-01-10';
 const FONTS = 'ka-fonts';
 const SHELL = [
   './',
@@ -17,6 +17,7 @@ const SHELL = [
   'js/data.js',
   'js/store.js',
   'js/art.js',
+  'js/icons.js',
   'js/config.js',
   'js/vendor/supabase-2.120.0.js',
   'js/cloud.js',
@@ -24,6 +25,10 @@ const SHELL = [
   'js/sync.js',
   'js/account.js',
   'js/community.js',
+  'js/access.js',
+  'js/family.js',
+  'js/updates.js',
+  'js/admin.js',
   'js/kit.js',
   'js/budget.js',
   'js/pwa.js',

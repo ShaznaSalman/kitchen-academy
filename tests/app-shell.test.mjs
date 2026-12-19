@@ -27,3 +27,8 @@ test('the page’s scripts don’t declare the same top-level name twice (that s
   // parsing them as one script finds clashes like two `const fmtDay` without running anything
   assert.doesNotThrow(() => new Script(files.map(read).join('\n;\n'), { filename: 'all-scripts.js' }));
 });
+
+test('no script uses a look-behind (?<!…): older iPhones can’t read it and would show a blank page', () => {
+  const files = [...read('index.html').matchAll(/<script[^>]+src="(js\/(?!vendor)[^"]+)"/g)].map(m => m[1]);
+  for (const f of files) for (const line of read(f).split('\n')) assert.ok(!/\/[^/]*\(\?<[!=][^/]*\/[a-z]*[,.\])]/.test(line), f + ': ' + line.slice(0, 80));
+});

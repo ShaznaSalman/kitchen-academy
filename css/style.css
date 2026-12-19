@@ -2,7 +2,7 @@
    Kitchen Academy — vintage recipe journal
    ========================================================= */
 :root{
-  --ink:#4a3a2c;--ink2:#7a6552;--muted:#9a8670;
+  --ink:#4a3a2c;--ink2:#7a6552;--muted:#79654f;
   --hand:'Caveat';--script:'Dancing Script';--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --acc:#8fa37c;--acc2:#dfe6d3;
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -11,7 +11,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--serif);font-size:17px;color:var(--ink);min-height:100vh;background-attachment:fixed;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+body{font-family:var(--serif);font-size:1.0625rem;color:var(--ink);min-height:100vh;background-attachment:fixed;-webkit-font-smoothing:antialiased;padding-bottom:40px}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 img{max-width:100%}
@@ -19,7 +19,7 @@ img{max-width:100%}
 .hand{font-family:var(--hand),'Segoe Print','Comic Sans MS',cursive}
 .hint{font:italic 500 .98rem var(--serif);color:var(--muted)}
 [hidden]{display:none!important}
-::placeholder{color:rgba(91,70,54,.38);opacity:1}
+::placeholder{color:rgba(91,70,54,.68);opacity:1}
 
 /* ---------- tables (page backgrounds) ---------- */
 .table-linen{background-color:#e8e0d2;background-image:var(--noise),repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,100,70,.06) 0 1px,transparent 1px 3px)}
@@ -53,8 +53,8 @@ img{max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:6px;font:700 1.22rem/1.1 var(--hand),cursive;padding:7px 15px;background:#fffaf0;color:var(--ink);border:1.5px solid rgba(91,70,54,.32);border-radius:12px 15px 12px 16px;box-shadow:0 2px 0 rgba(91,70,54,.22);cursor:pointer;text-decoration:none;transition:transform .15s,background .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px) rotate(-.6deg);background:#fff}
 .btn:active{transform:translateY(1px);box-shadow:none}
-.btn.primary{background:var(--acc);color:#fff;border-color:color-mix(in srgb,var(--acc) 70%,#000)}
-.btn.primary:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.btn.primary{background:color-mix(in srgb,var(--acc) 68%,#1f2a14);color:#fff;border-color:color-mix(in srgb,var(--acc) 70%,#000)}
+.btn.primary:hover{background:color-mix(in srgb,var(--acc) 58%,#1f2a14)}
 .btn.on{background:var(--acc2);border-color:var(--acc)}
 .btn.danger{color:#b2453a;border-color:rgba(178,69,58,.4)}
 .btn.sm{font-size:1.08rem;padding:4px 11px}
@@ -1144,3 +1144,217 @@ h4.seh2{font:700 1.15rem var(--hand);color:var(--ink2);margin:12px 0 6px}
 .mktpick .mksep{margin:8px 12px 2px;font-size:1rem;color:var(--ink2);border-top:1.5px dashed rgba(91,70,54,.25);padding-top:6px}
 .mktpick .mkfind{display:block;width:calc(100% - 24px);margin:4px 12px 6px;padding:4px 8px;font:1.1rem var(--hand);border:0;border-bottom:2px dashed rgba(91,70,54,.35);background:transparent}
 .mktpick .mktowns button[hidden]{display:none}
+
+/* =========================================================
+   Reading & comfort (js/access.js)
+   ========================================================= */
+html{font-size:calc(100% * var(--fs,1))}
+html.easy{font-size:calc(88% * var(--fs,1));--hand:'Atkinson Hyperlegible'!important;--script:'Atkinson Hyperlegible'!important;--serif:'Atkinson Hyperlegible',Verdana,sans-serif}
+.easy .book,.easy .edbook{--tfont:'Atkinson Hyperlegible'!important}
+html.hc{--ink:#1a120b;--ink2:#33261a;--muted:#473829;--noise:none;--stains:none}
+.hc body .paper,.hc body .page,.hc body .note,.hc body .pagehead{--ink:#1a120b;--lines:none;background-color:#fffdf7;box-shadow:0 0 0 1.5px rgba(60,40,20,.45)}
+.hc .hint,.hc ::placeholder{color:#473829}.hc .btn,.hc .shtab,.hc input,.hc select,.hc textarea{border-color:#5b4636}.hc .btn.primary{background:color-mix(in srgb,var(--acc) 45%,#14200c)}
+.hc .washi,.hc .tab{opacity:1}.hc .big,.hc .kpis b{color:var(--ink)}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.calm :is(.polaroid,.note,.shelf,.washi,.tagbtn,.pagehead,.fridgelink,.mtype,.askbox,.planpick,.cook-ing,.cookcard,.bstamp,.postit,.seasonline){transform:none!important}.calm .sfloat{display:none}
+:focus-visible{outline:3px solid #2f6f8f!important;outline-offset:2px!important;border-radius:6px}
+#app:focus,.mcard:focus{outline:none!important}
+.skip{position:fixed;left:12px;top:-60px;z-index:99;background:#fffaf0;color:var(--ink);padding:10px 18px;border-radius:0 0 10px 10px;font-weight:700}.skip:focus{top:0}
+.aabtn{width:42px;height:38px;border:1.5px solid rgba(91,70,54,.3);border-radius:12px;background:#fffaf0;cursor:pointer;font:700 1rem var(--serif);color:var(--ink);flex:none}.stats .aabtn span{display:inline}.aabtn b{font-size:1.4rem;color:inherit;font-family:inherit}.aabtn:hover{background:#fff}
+.acsize{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0}.acsize p{text-align:center;min-width:96px}.acsize p b{display:block;font:700 1.7rem var(--hand);line-height:1.1}.acsize small{font-size:.95rem;color:var(--ink2)}
+.acsize .btn{width:64px;height:56px;justify-content:center;font-family:var(--serif)}.acsize .btn:disabled{opacity:.4}.aS{font-size:18px}.aL{font-size:32px}
+.acsample{text-align:center;font-size:1.4rem;background:rgba(255,255,255,.55);border-radius:10px;padding:10px 14px;margin:6px 0 12px}
+.acopt{display:flex;align-items:center;gap:14px;padding:10px 4px;cursor:pointer;border-top:1.5px dashed rgba(91,70,54,.22)}.acopt input{width:24px;height:24px;flex:none;accent-color:color-mix(in srgb,var(--acc) 70%,#1f2a14)}.acopt b{display:block;font-size:1.1rem}.acopt small{color:var(--ink2);font-size:1rem}
+.acbody>.linkbtn{margin-top:10px}.accessnote .acbody{max-width:520px}
+.slist{line-height:calc(34px * max(1,var(--fs,1)))}.bigtext .notepad .paper-ruled,.bigtext .np-body{--lines:none;background-image:none}
+.bigtext .btn,.bigtext .shtab>button{white-space:normal}
+.kpis b,.note .big{color:color-mix(in srgb,var(--acc) 68%,#1f2a14)}
+.tico,.tshort,.ponly,.morephone{display:none}
+
+/* =========================================================
+   The family cookbook (js/family.js)
+   ========================================================= */
+.famrow{max-width:1440px;margin:18px auto 0}
+.famnote{max-width:720px;margin:26px auto 0}.famnote p{margin:8px 0}.famtwo{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto}.famerr{text-align:center;margin-top:16px}
+.famhow{padding-left:20px;line-height:1.5}.famhow li{margin:6px 0}.famoff{text-align:center;font-size:1.25rem;margin-bottom:16px}
+.famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:34px 28px}.famby{font-size:.98rem;line-height:1.35;color:var(--ink2);margin-top:12px;padding:0 4px;background:rgba(255,250,240,.6);border-radius:8px}
+.fampeople{list-style:none}.fampeople li{padding:5px 0;font-size:1.1rem}.famcode{font-size:1.1rem}.famcode b{font-size:1.35rem;letter-spacing:.06em;margin:0 8px}
+.famver{border-top:1.5px dashed rgba(91,70,54,.25);padding:10px 0;font-size:1rem;line-height:1.45}.famver summary{cursor:pointer}.famver ol{padding-left:22px;margin:8px 0}
+.edwho{font-size:1.2rem;display:inline-flex;align-items:center;gap:6px}.edwho select{font:700 1.1rem var(--hand);border:1.5px solid rgba(91,70,54,.35);border-radius:10px;background:#fffaf0;padding:5px 8px}
+
+/* ---------- pen doodles on buttons ---------- */
+.dz{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.dz-more{stroke-width:3.4}
+[aria-pressed=true]>.dz-love{fill:#e0868f;stroke:#b04a58}.stats .cloudchip:not(.s-ok):not(.s-syncing) .ct{display:inline}.cloudchip .dz{width:1.35rem;height:1.35rem;display:block}
+#cookBtn{outline:1.5px dashed rgba(255,255,255,.6);outline-offset:-5px;padding-left:20px;padding-right:20px}
+.shtab>button>b{width:30px;height:30px;display:grid;place-items:center}.shtab .art{width:100%;height:100%}.fridgelink>span{width:44px;height:44px;flex:none}.fridgelink .art{width:100%;height:100%}
+
+/* drawings standing in for emoji (js/icons.js) */
+.ei{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.4em;line-height:0}.ei .art{width:100%;height:100%}.ei.pen{width:1.15em;height:1.15em;vertical-align:-.22em}.ei.pen .dz{width:100%;height:100%}
+h2 .ei,h1 .ei{width:1.6em;height:1.6em;vertical-align:-.45em;margin-right:.1em}.stamp-c i .ei{width:46px;height:46px;vertical-align:0}.bstamp span .ei,.ns-ic .ei{width:40px;height:40px;vertical-align:0}.askic .ei{width:2em;height:2em}
+.note>.ic .ei,.lesson .ic .ei{width:46px;height:46px}.mtype i .ei{width:30px;height:30px;vertical-align:-9px}.gic .ei{width:46px;height:46px;vertical-align:-14px}.swapsec .ei{width:44px;height:44px;vertical-align:0}
+
+/* ---------- the family cookbook on the front page ---------- */
+.famcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:22px 40px;text-decoration:none;border-radius:6px;transform:rotate(.25deg);transition:transform .2s}.famcard:hover{transform:rotate(0) translateY(-3px)}
+.famcard>.tape{left:12%;top:-13px;--tr:-4deg}.fampic{width:104px}.fampic .art{width:100%;height:auto;transform:rotate(-6deg)}
+.famtxt{min-width:0}.famtxt small{display:block;font-size:1.2rem;color:var(--ink2)}.famtxt b{display:block;font-size:2.5rem;line-height:1.1;overflow-wrap:anywhere}.famtxt em{display:block;font-style:normal;font-size:1.3rem;line-height:1.2;color:var(--ink2);margin-top:4px}
+.famfan{display:flex;padding:6px 22px}.famfan i{width:92px;padding:6px 6px 18px;background:#fffdf8;box-shadow:0 2px 7px rgba(70,50,30,.25);margin:0 -12px;transform:rotate(calc(var(--i)*8deg)) translateY(calc(var(--i)*var(--i)*5px))}.famfan .art{width:100%;height:76px;background:#f7f0e2}
+.famcount{position:absolute;right:30px;top:-12px;font-size:1.1rem!important;padding:3px 16px!important;opacity:1!important}
+.famtag{position:absolute;left:-7px;bottom:10px;z-index:2;font-size:1.05rem!important;padding:2px 16px!important;opacity:1!important;transform:rotate(-4deg)!important}
+.famline{display:flex;gap:12px;align-items:center;font-size:1rem;line-height:1.4;background:#f6e6c9;border:1.5px dashed rgba(140,100,50,.4);border-radius:4px;padding:8px 14px;margin:12px 0;position:relative;z-index:1;transform:rotate(-.4deg)}.famline .art{width:38px;height:38px;flex:none}.famline .linkbtn{color:inherit}
+
+/* =========================================================
+   Tablets and phones: the same scrapbook, just smaller pages.
+   Everything the laptop shows is here too.
+   ========================================================= */
+.ingx,.cing{display:none}.stkrow{display:none}
+@media screen and (max-width:1100px){.cover-art{opacity:1}.ca1,.ca2,.ca3{display:block}.ca1{width:92px}.ca2{width:78px}.ca3{width:150px}.famfan i{width:78px}.famfan .art{height:62px}}
+/* a tablet held sideways keeps the open book */
+@media screen and (min-width:821px) and (max-width:980px){.book{grid-template-columns:1fr 1fr;gap:28px}.rings{display:block}.page,.page.left,.page.right{padding:44px 30px 60px}.page.left{border-radius:16px 5px 5px 16px}.page.right{border-radius:5px 16px 16px 5px;padding-bottom:140px}.rhead{grid-template-columns:1fr}}
+
+@media screen and (max-width:820px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom));background-attachment:scroll}
+  .top{padding:8px 14px;gap:9px}.brand{min-width:0;flex:1}.brand .script{font-size:1.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:1px}.brand small{font-size:.98rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats{display:flex!important;gap:8px;margin:0}.stats>span{display:none!important}
+  .aabtn{width:44px;height:42px}.newbtn{width:44px;height:42px;justify-content:center;padding:0;font-size:1.5rem}.newbtn .nl{display:none}
+  .cloudchip{min-height:42px;min-width:44px;justify-content:center;padding:3px 11px}.cloudchip.s-ok .ct,.cloudchip.s-syncing .ct{display:none}
+  main{padding:16px 14px 34px;overflow-x:clip}.planwrap,.fridgewrap{grid-template-columns:minmax(0,1fr)}
+
+  /* the journal's index tabs, along the bottom edge */
+  #tabs{align-items:flex-end;padding:0 5px;gap:4px;background:none;box-shadow:none;pointer-events:none}
+  #tabs::before{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(38px + env(safe-area-inset-bottom));background-color:#efe3cd;background-image:var(--noise);border-top:2px dashed rgba(120,90,60,.28);box-shadow:0 -6px 16px rgba(70,50,30,.16)}
+  .tab{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;height:calc(68px + env(safe-area-inset-bottom));padding:4px 1px 0;border-radius:14px 14px 0 0;background:var(--tc);background-image:var(--noise);opacity:1;font-size:min(1.12rem,20px);box-shadow:0 -2px 5px rgba(70,50,30,.14),inset 0 1.5px 0 rgba(255,255,255,.75);transition:height .18s}
+  .tab.on{height:calc(80px + env(safe-area-inset-bottom));font-size:min(1.2rem,21px);box-shadow:0 -4px 10px rgba(70,50,30,.24),inset 0 1.5px 0 rgba(255,255,255,.8)}
+  .tico{display:block;width:36px;height:36px;font-style:normal}.tab.on .tico{width:44px;height:44px;margin-top:-1px}.tico .art{width:100%;height:100%;filter:drop-shadow(0 1px 1px rgba(60,40,20,.25))}.tlong{display:none}.tshort{display:block;line-height:1.1;margin-top:1px}
+  .tabn{position:absolute;top:1px;right:6px;min-width:22px;height:22px;border-radius:50%;background:#c0453b;border:2px solid #fffaf0;font:700 .86rem var(--hand);transform:rotate(8deg)}
+
+  /* front page */
+  .cover{padding:34px 128px 26px;margin-top:8px}.cover .ttl{font-size:clamp(2.5rem,8vw,4.2rem)}.cover-art{opacity:1}
+  .shelf{padding:24px 24px 18px;margin-top:26px}.shrow,.shrow+.shrow{display:block;padding:0}.shelf .shlbl{text-align:center;margin-bottom:12px;font-size:1.5rem}.shlbl b{display:inline;margin-right:8px}
+  .shelf .cats{justify-content:center;gap:14px 12px;padding:0 0 6px}.cats .washi{min-height:40px;font-size:1.3rem;padding:4px 18px}
+  .tagrack{display:flex;flex-direction:row;justify-content:center;gap:26px;padding:20px 0 8px;border:0}.tagrack .pickw{margin-left:14px}.tagbtn{min-height:42px;white-space:nowrap}
+  .shtabs{display:block;margin-top:20px;padding:20px 0 0}.shtablist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .shtab{position:relative;border-radius:4px;background:#fffdf8;border:0;box-shadow:0 1px 2px rgba(80,55,35,.14),0 5px 12px rgba(80,55,35,.16)}.shtab:nth-child(1){transform:rotate(-1.3deg)}.shtab:nth-child(3){transform:rotate(1.3deg)}
+  .shtab>button:first-child{flex-direction:column;justify-content:flex-start;gap:3px;width:100%;padding:9px 6px 8px;font-size:1.2rem;line-height:1.05;text-align:center}.shtab>button>b{width:58px;height:58px}.shtab em{font-size:1rem;line-height:1.15}.shtab i{line-height:1}
+  .shtab .shx{position:absolute;right:-7px;top:-9px;width:32px;height:32px;padding:0;border-radius:50%;background:#fffaf0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .shpanel{padding:20px 0 4px}.mealtypes{justify-content:center}.shtabs .fridgelink{margin:20px auto 0;width:max-content;max-width:100%;padding:8px 24px 8px 14px}
+  .shsum{padding-top:18px;text-align:center}.famrow{margin-top:30px}.famcard{padding:20px 24px;gap:18px}.fampic{width:84px}.famtxt b{font-size:2.1rem}.famfan i{width:70px}.famfan .art{height:56px}
+  .board,.famgrid,.budgetgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:34px 22px!important}.board{padding:38px 4px 12px}.polaroid .bmk{opacity:1}
+
+  /* a recipe: one page above the other, held by the spiral */
+  .rtools{gap:14px}.back{font-size:1.35rem;padding:6px 14px}
+  .rtools:has(#cookBtn) .acts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 4px;width:100%}
+  .rtools:has(#cookBtn) .acts>.btn{flex-direction:column;justify-content:flex-start;gap:4px;min-width:0;padding:0;border:0;background:none;box-shadow:none;font-size:1.1rem;line-height:1.02;text-align:center;white-space:normal;color:var(--ink)}
+  .acts>.btn>.dz{box-sizing:border-box;width:54px;height:54px;padding:13px;border-radius:50%;background:var(--sk,#fffaf0);border:3px solid #fffdf8;box-shadow:0 1px 2px rgba(70,50,30,.25),0 4px 9px rgba(70,50,30,.2);stroke-width:1.8}.acts>.btn:nth-child(odd)>.dz{transform:rotate(-5deg)}.acts>.btn:nth-child(even)>.dz{transform:rotate(4deg)}.acts>.btn.on>.dz{background:var(--acc)}.acts>.btn>.dz-more{stroke-width:3.6}
+  #favBtn{--sk:#f9dcdc}#madeBtn{--sk:#dfe8d2}#famBtn{--sk:#f8dccb}#photoBtn{--sk:#dde8f0}#decoBtn{--sk:#efe0f0}#editBtn{--sk:#f7ebc4}#colBtn{--sk:#f6d9c4}#shareBtn{--sk:#d9ebe6}#printBtn{--sk:#e8e1f1}#moreBtn{--sk:#f1e4cc}
+  .rtools:has(#cookBtn) .acts>#cookBtn{grid-column:1/-1;flex-direction:row;justify-content:center;align-items:center;gap:12px;min-height:56px;font-size:1.65rem;color:#fff;background:color-mix(in srgb,var(--acc) 68%,#1f2a14);border-radius:14px 18px 13px 19px;box-shadow:0 3px 0 rgba(60,50,30,.3),0 8px 16px rgba(70,50,30,.2);transform:rotate(-.4deg)}.acts>#cookBtn>.dz{width:34px;height:34px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+  .ponly{display:inline}.stack .btn{min-height:46px;white-space:normal}
+  .book{gap:0;margin-top:18px}.page,.page.left,.page.right{padding:42px 40px 64px}.page.left,.page.right{border-radius:14px}.page.right{padding-top:70px;padding-bottom:140px}
+  .rings{display:block;position:relative;inset:auto;width:auto;height:76px;margin:-22px 26px -30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='76'%3E%3Ccircle cx='24' cy='13' r='4.4' fill='%233b2f25' fill-opacity='.5'/%3E%3Ccircle cx='24' cy='63' r='4.400' fill='%233b2f25' fill-opacity='.5'/%3E%3Cpath d='M24 13 C6 13 6 63 24 63' fill='none' stroke='%23857868' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M21 15 C10 17 10 59 21 61' fill='none' stroke='%23efe9e2' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 76px}
+  .corner:not(.c-photo){width:110px;height:110px}.ing{max-width:100%}.ing li{padding-top:6px;padding-bottom:6px}.ing li::before{top:8px}
+  .scaler{position:relative;z-index:1}.scaler button{width:42px;height:42px}.scaler .reset{height:auto;min-height:40px}.unitpick{margin:6px 0 10px}.unitpick select{min-height:40px}.chip{min-height:38px}.steps li>div{min-width:0}
+  .stkrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin:18px 0 14px}.stkin{width:calc(62px*var(--s));transform:rotate(var(--r));line-height:0}.stkin .art,.stkin img{width:100%;height:auto}.stkin.stamp{color:var(--stc,var(--acc));width:calc(96px*var(--s))}
+
+  /* cooking mode fills the screen */
+  .cook{padding:0;display:block}.cook-in{height:100%;max-height:none;display:block}.cook-page{height:100dvh;border-radius:0;padding:86px 30px calc(22px + env(safe-area-inset-bottom));justify-content:flex-start}
+  .cookbar{left:14px;right:66px;top:14px}.cookbar .awake{display:none}.cbtn{min-height:42px;white-space:nowrap;padding-left:12px;padding-right:12px}.cing{display:inline-flex;align-items:center;gap:6px}.mx{width:44px;height:44px}
+  .cdots{flex-wrap:wrap}.cook .cnav{margin-top:auto;padding-top:20px;display:flex;gap:10px}.cook .cnav .btn{flex:1;justify-content:center;min-height:58px;font-size:1.4rem}.cook .cnav .btn:not(.primary){flex:.5}.cook-page>.hint{display:none}
+  .cook.ings .cook-ing{display:block;position:absolute;z-index:6;inset:12px;transform:none;padding:34px 20px 24px 58px}.ingx{display:block}
+
+  /* writing a recipe */
+  .rtools:has(#edSave){position:sticky;top:60px;z-index:30;background:#efe3cd;margin:-16px -14px 14px;padding:8px 14px;box-shadow:0 3px 8px rgba(70,50,30,.14)}.rtools:has(#edSave) .back,.edhint{display:none}.rtools:has(#edSave) .acts{width:100%;align-items:center}.rtools:has(#edSave) .btn{min-height:42px}#edSave{margin-left:auto}
+  .edbook .ein{font-size:max(1.2rem,16px)}.rmstep{right:-12px;opacity:.8;width:36px;height:36px}.esteps li{padding-right:20px}.ehint{font-size:1rem}
+  .tray{bottom:calc(66px + env(safe-area-inset-bottom));max-height:46vh;padding:8px 14px 18px}.tray-head .hint{display:none}.tray-head{margin-bottom:8px;flex-wrap:nowrap;gap:6px}.tabs2{flex:1;gap:0;min-width:0}.tabs2 button{flex:1;padding:6px 4px;font-size:1.1rem;min-height:42px}.edtray.mini{padding-bottom:10px}.edtray.mini .tray-head{margin:0}body.editing.traymini{padding-bottom:170px}
+
+  /* the other pages */
+  .pagehead{margin:14px auto 30px;padding:18px 26px 14px}.pagehead h1{font-size:2.6rem}.pagehead .sub{font-size:1.3rem;line-height:1.25}
+  .note{padding:30px 24px 24px}.mekit{grid-template-columns:1fr;gap:34px}.cards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 24px}
+  .kpis{grid-template-columns:repeat(4,1fr)}.bstamp{opacity:.62}.bstamp{padding:6%;overflow:visible}.bstamp small{font-size:.74rem}.bstamp b{font-size:.95rem;overflow-wrap:normal}
+  .planwrap{gap:26px;margin-top:8px}.planpick{order:2;transform:none}.planbook .page,.planbook .page.left,.planbook .page.right{padding:32px 24px}.planbook .page.right{padding-top:56px}.pday{padding:6px 4px 8px;margin-bottom:8px}.magnets{max-height:340px}
+  .btn{min-height:42px}.btn.sm{min-height:38px}.linkbtn{padding:6px 0}.modal{padding:14px}.mcard{max-height:90dvh}
+  .dock{bottom:calc(94px + env(safe-area-inset-bottom))}.toast{top:74px;width:max-content;max-width:calc(100vw - 24px);font-size:1.25rem}
+  input,select,textarea{font-size:max(1em,16px)}/* iPhones zoom in on smaller writing */
+}
+
+@media screen and (max-width:600px){
+  /* the cover: greeting, name, then the season's drawings in a row of their own */
+  .cover{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:end;justify-items:center;padding:34px 14px 24px}
+  .cover>*{grid-column:1/-1}.cover>.tape{width:92px;height:26px}.cover .seasonline{font-size:1.2rem;grid-row:1}.cover .kicker{grid-row:2;font-size:1.25rem;margin-top:6px}.cover .ttl{grid-row:3;font-size:clamp(2.5rem,13.4vw,3.7rem)}.cover .sub{grid-row:4;font-size:1.45rem}.cover .searchline{grid-row:6}
+  .cover-art{position:static!important;grid-row:5;margin-top:14px}.ca1{grid-column:1;width:88px;transform:rotate(-10deg)}.ca3{grid-column:2;width:136px}.ca2{grid-column:3;width:78px}
+  .cover.season .sfloat{width:32px;inset:auto!important;top:15%!important;left:3%!important}.cover.season .sfloat+.sfloat{left:auto!important;right:3%!important;top:13%!important}.cover.season .sfloat+.sfloat+.sfloat{right:auto!important;left:3%!important;top:41%!important}.cover.season .sfloat+.sfloat+.sfloat+.sfloat{left:auto!important;right:4%!important;top:42%!important}.cover.season .sfloat+.sfloat+.sfloat+.sfloat+.sfloat{display:none}
+  .searchline{width:100%;margin:20px auto 0}.searchline input{min-width:0;font-size:1.4rem}
+  .shelf{padding:26px 16px 20px}.tagrack{gap:20px}.tagbtn{font-size:1.3rem}
+  .famcard{grid-template-columns:74px 1fr;padding:24px 18px 18px;gap:6px 16px}.fampic{width:78px}.famfan{grid-column:1/-1;justify-content:center;padding:10px 0 2px}.famfan i{width:88px;margin:0 -5px}.famfan .art{height:70px}.famtxt b{font-size:2rem}.famcount{right:14px}
+  .board,.famgrid,.budgetgrid{grid-template-columns:1fr 1fr!important;gap:32px 18px!important}.board{padding:36px 4px 12px}.polaroid>.tape{width:74px;height:22px;margin-left:-37px;top:-10px}.polaroid .cap{font-size:1.34rem;margin-top:9px}.polaroid small{font-size:.94rem}.polaroid .heart,.polaroid .bmk{width:36px;height:36px}.polaroid .bmk{top:calc(9% + 40px)}.addcard .ph .hand{font-size:1.15rem;line-height:1.1;padding:0 8px;text-align:center}
+  .board.mini{grid-template-columns:1fr 1fr!important}
+  .page,.page.left,.page.right{padding:34px 20px 50px}.page.right{padding-top:66px;padding-bottom:130px}.corner:not(.c-photo){width:88px;height:88px}.rtitle{font-size:clamp(2.4rem,12vw,3.2rem)!important;margin-top:20px!important}.heroart{max-width:230px;margin:0 auto}.ing{font-size:1.42rem}.unitpick{width:100%}.unitpick select{flex:1;min-width:0}.rings{margin-left:16px;margin-right:16px}
+  .cook-page{padding-left:22px;padding-right:22px}.cook .cbtn#cSay{font-size:0;gap:0}.cook .cbtn#cSay::after{content:'🔊';font-size:18px}
+  .cookspage{padding:30px 16px}.famtwo{grid-template-columns:1fr}.mcard{padding:36px 20px 24px}.cards{grid-template-columns:1fr}.note{--rot:0deg}.note:nth-child(odd){--rot:-.5deg}.note:nth-child(even){--rot:.5deg}.note.wide{--rot:0deg}
+  .stampsnote .stamps,.stamps{grid-template-columns:repeat(3,1fr);gap:8px 4px}.bstamp{aspect-ratio:auto;min-height:112px;border-radius:46% 48% 47% 49%;padding:8px 4px}.bstamp small{font-size:.76rem;line-height:1.05;max-width:84%;-webkit-line-clamp:3}.bstamp span .ei{width:34px;height:34px}.gearnav{justify-content:center}
+}
+
+@media screen and (max-width:820px){.bigtext .board,.bigtext .famgrid,.bigtext .budgetgrid{grid-template-columns:1fr!important}.bigtext .kpis{grid-template-columns:1fr 1fr}.bigtext .cloudchip{font-size:0;gap:0;padding:3px 10px}.bigtext .cloudchip i{font-size:20px}.bigtext .tab{font-size:14px}.bigtext .addcard .ph{aspect-ratio:3}.easy .tab{font-size:12.5px}.easy .tab.on{font-weight:700}}
+@media screen and (min-width:821px){.tab{white-space:nowrap}.bigtext .top{flex-wrap:wrap;position:relative}.bigtext .stats{margin-left:auto}.bigtext .stats>span{display:none}.easy .tab{font-size:1.1rem}}
+@media screen and (min-width:821px) and (max-width:1520px){.top{gap:14px}.tab{padding:8px 12px 6px;font-size:1.22rem}}
+@media screen and (min-width:821px) and (max-width:1439px){.stats>span{display:none}}
+@media screen and (min-width:821px) and (max-width:1240px){.tab{padding:8px 9px 6px;font-size:1.12rem}}
+.linkbtn{color:color-mix(in srgb,var(--acc) 62%,#1f2a14)}
+@media print{html{font-size:100%!important}.famline,.famrow{display:none}}
+
+/* adding to the family cookbook */
+.fambtn{background:#f9e4dc;border-color:#d9a79c}.fambtn:hover{background:#f6d8cd}.fambtn.in{background:#fffaf0}
+.famadd{justify-content:center;margin:0 0 30px}
+.fplist{max-height:46vh;overflow:auto;margin:12px 0;padding:3px}.fprow{display:flex;align-items:center;gap:12px;padding:7px 6px;cursor:pointer;border-bottom:1.5px dashed rgba(91,70,54,.18)}.fprow:hover,.fprow:has(:checked){background:rgba(214,230,240,.55)}
+.fprow input{width:22px;height:22px;flex:none;accent-color:#3d6b85}.fppic{width:46px;height:46px;flex:none;display:grid;place-items:center}.fppic .art{width:100%;height:auto}.fprow b{display:block;font:700 1.25rem/1.1 var(--hand)}.fprow small{color:var(--ink2)}
+/* in-between tablet widths: the laptop's header, a little tighter, and stickers kept clear of the controls */
+@media screen and (min-width:821px) and (max-width:1060px){.top{gap:8px;padding:10px 14px}.brand .script{font-size:1.45rem}.brand small{display:none}#tabs{gap:3px}.tab{padding:7px 8px 5px;font-size:1.03rem}.stats{gap:7px}.cloudchip .ct{display:none!important}.cloudchip{padding:5px 9px}.newbtn .nl{display:none}}
+@media screen and (max-width:980px){.stkrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin:18px 0 14px}.stkin{width:calc(62px*var(--s));transform:rotate(var(--r));line-height:0}.stkin .art,.stkin img{width:100%;height:auto}.stkin.stamp{color:var(--stc,var(--acc));width:calc(96px*var(--s))}}
+@media screen and (max-width:600px){
+  .brand .script{font-size:1.42rem}.cloudchip{padding:3px 9px}.stats{gap:6px}
+  .shtabs .fridgelink{display:grid;grid-template-columns:auto 1fr;gap:0 12px;width:auto;padding:10px 20px}.fridgelink>span{grid-row:1/3;align-self:center}.fridgelink b{align-self:end;white-space:nowrap}
+  /* the price list: each ingredient becomes a small card instead of a wide table */
+  .pricetab,.pricetab tbody{display:block}.pricetab thead{display:none}.pricetab tr{display:grid;grid-template-columns:1.3fr 1fr;gap:2px 12px;padding:12px 2px;border-bottom:1.5px dashed rgba(91,70,54,.22)}.pricetab td{border:0;padding:2px 0;min-width:0}
+  .pricetab td:nth-child(1){font:700 1.3rem/1.15 var(--hand)}.pricetab td:nth-child(2){text-align:right;color:var(--ink2)}.pricetab td:nth-child(n+3){display:flex;align-items:center;gap:8px;grid-column:1/-1}
+  .pricetab td:nth-child(3)::before{content:'list price';color:var(--ink2)}.pricetab td:nth-child(4)::before{content:'market today'!important;color:var(--ink2);font-size:1em!important}.pricetab td:nth-child(5)::before{content:'my price';color:var(--ink2)}.pricetab input{width:120px}
+}
+/* nothing may be wider than the page */
+@media screen and (max-width:820px){
+  .mekit{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.mekit>*,.cards>*,.note,.budgetgrid>*{min-width:0;max-width:100%}
+  main .btn{white-space:normal}.pricesec #pQ{min-width:0;width:100%;flex:1 1 180px}.note p,.note li,.note td,.note h2{overflow-wrap:anywhere}
+  .kittable{table-layout:auto;width:100%}.np-add,.notepad .row,.fadd{flex-wrap:wrap}.notepad input,.fdoor input:not([type=checkbox]){min-width:0}
+}
+@media screen and (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.bigtext .kittable{font-size:.8rem}.bigtext .kittable th,.bigtext .kittable td{padding-left:2px;padding-right:2px}}
+@media screen and (min-width:821px) and (max-width:890px){.brand .script{font-size:1.3rem}.tab{padding:7px 5px 5px;font-size:.98rem}.top{padding:10px 10px;gap:6px}.stats{gap:5px}.aabtn{width:38px}}
+@media screen and (min-width:821px) and (max-width:1000px){.shtabs .fridgelink{width:max-content;margin:8px 0}}
+@media screen and (max-width:820px){.note.pricesec,.bigtext .note{transform:none!important}}
+/* older phones that can't mix colours still get readable buttons and links */
+@supports not (color:color-mix(in srgb,red,blue)){.btn.primary,.rtools .acts>#cookBtn{background:#667d55!important;color:#fff}.linkbtn,.kpis b,.note .big{color:#4f6340}.tagbtn.on,.shtab.open,.washi.on{background-color:#dfe6d3}.acsize .btn{background:#fffaf0}}
+
+/* ---------- messages under the header (js/updates.js) ---------- */
+.newsbar{position:relative;display:flex;align-items:center;gap:16px;max-width:860px;margin:22px auto 4px;padding:14px 56px 14px 22px;border-radius:5px;transform:rotate(-.3deg);z-index:3}.newsbar>.tape{left:8%;top:-13px;--tr:-4deg}.newsbar p{flex:1;min-width:0;font:1.3rem/1.25 var(--hand);overflow-wrap:anywhere}.nbic{width:48px;flex:none}.nbic .art{width:100%;height:auto}
+.nbx{position:absolute;right:8px;top:50%;width:42px;height:42px;margin-top:-21px;border:0;border-radius:50%;background:none;cursor:pointer;font-size:1.05rem;color:var(--ink2)}.nbx:hover{background:rgba(255,255,255,.7)}
+.newsday{font-size:1.35rem;color:var(--ink2);margin:14px 0 4px}.newslist{padding-left:22px;line-height:1.5}.newslist li{margin:6px 0}
+/* ---------- About & privacy, reports ---------- */
+.aboutnote{max-width:760px;margin:0 auto;--rot:0deg}.aboutnote h2{margin-top:22px}.aboutnote>h2:first-of-type{margin-top:0}.aboutnote p,.aboutnote li{line-height:1.55}.aboutnote ul{padding-left:22px}.aboutnote li{margin:6px 0}.aboutnote .row{margin-top:22px}.mefoot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.rpline{margin-top:18px;font-size:1rem}.rpwhy{border:0}.rpwhy .acopt input{width:22px;height:22px}.report textarea,.adform textarea{width:100%;border:1.5px solid rgba(91,70,54,.35);border-radius:10px;background:#fffdf8;padding:9px 12px;font-size:1.05rem}
+/* ---------- the admin panel ---------- */
+.adgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;max-width:1120px;margin:0 auto}.adgrid .note{--rot:0deg;min-width:0}.adgrid .wide{grid-column:1/-1}
+.adtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:16px 0 8px}.adtiles.two{grid-template-columns:1fr 1fr}.adtile{min-width:0}.adtile b{display:block;font:600 2.3rem/1.05 var(--serif);color:var(--ink)}.adtile span{display:block;font-size:1.02rem;line-height:1.2}.adtile small{display:block;font-size:.92rem;color:var(--ink2);margin-top:2px}
+.adh{font-size:1.3rem;margin:24px 0 14px}.adchart{position:relative;padding:8px 0 28px 34px}.adbars{position:relative;display:flex;align-items:flex-end;gap:2px;height:180px}.adbars>div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}.adbars i{display:block;width:100%;max-width:24px;min-height:0;background:#667d55;border-radius:4px 4px 0 0}.adbars .on i{background:#465a38}
+.adgridlines{position:absolute;left:34px;right:0;top:8px;height:180px}.adgridlines i{position:absolute;left:0;right:0;border-top:1px solid rgba(91,70,54,.16)}.adgridlines span{position:absolute;right:calc(100% + 8px);top:-.7em;font:normal .9rem var(--serif);color:var(--ink2)}
+.adaxis{position:absolute;left:34px;right:0;bottom:0;display:flex;justify-content:space-between;font-size:.92rem;color:var(--ink2)}.adtip{position:absolute;top:-22px;transform:translateX(-50%);background:var(--ink);color:#fffaf0;border-radius:6px;padding:4px 12px;font-size:.98rem;white-space:nowrap;pointer-events:none;z-index:2}
+.adtable{margin-top:12px}.adtable summary{cursor:pointer;font-size:1.15rem}.adtable table{max-width:420px}.adkinds{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px;font-size:1.05rem}
+.adhealth,.adlist{list-style:none}.adhealth li{display:flex;gap:14px;align-items:flex-start;padding:9px 0}.adhealth i{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font:700 1.05rem var(--serif);color:#fff;background:#4d6b3c}.adhealth .bad i{background:#a8452f}.adhealth b{display:block}.adhealth small,.adlist small{display:block;color:var(--ink2);font-size:.96rem}
+.adnow{background:#f6e6c9;border-radius:6px;padding:9px 14px;margin:10px 0}.adform{display:grid;gap:12px;justify-items:start;margin-top:10px}.adform .fl{width:100%}.adlist li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 4px;border-bottom:1.5px dashed rgba(91,70,54,.2);flex-wrap:wrap}.adlist li>div:first-child{flex:1;min-width:200px}.adlist .off b{opacity:.6}.adlist .rep{background:rgba(224,134,143,.14)}.adwhy{font-size:1rem;margin-top:4px}
+@media screen and (max-width:820px){.adgrid{grid-template-columns:minmax(0,1fr)}.adtiles{grid-template-columns:repeat(3,1fr)}.newsbar{margin:18px 14px 0;gap:12px;padding-left:14px;flex-wrap:wrap}.newsbar p{flex:1 1 200px}}
+@media screen and (max-width:600px){.adtiles{grid-template-columns:1fr 1fr}.adbars{gap:1px;height:150px}.adgridlines{height:150px}}
+@media print{.newsbar{display:none}}
+/* while the lettering is still loading the names are wider: let the tabs give way instead of the buttons */
+@media screen and (min-width:821px){#tabs{min-width:0;flex:0 1 auto}.tab{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.stats{flex:none}}
+/* steps used by fitHeader() in app.js, gentlest first */
+@media screen and (min-width:821px){.top.fit1{gap:12px}.top.fit1 .tab{padding-left:9px;padding-right:9px}.top.fit2 .stats>span{display:none}.top.fit3 .tab{font-size:1.02rem;padding-left:7px;padding-right:7px}.top.fit3 .brand small,.top.fit3 .cloudchip .ct,.top.fit3 .newbtn .nl{display:none!important}.top.fit3 .brand .script{font-size:1.45rem}
+.top.fit4{flex-wrap:wrap;position:relative}.top.fit4 #tabs{order:3;width:100%;justify-content:center;flex:none}.top.fit4 .stats{margin-left:auto}}
+/* the admin's own button in the header */
+.adchip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 14px 4px 11px;border-radius:12px;background:#f6dfa9;border:1.5px solid #c9a24d;color:var(--ink);font:700 1.15rem var(--hand);text-decoration:none;flex:none}.adchip:hover{background:#f2d48c}.stats .adchip .adl{display:inline}
+@media screen and (max-width:1100px){.stats .adchip .adl{display:none}.adchip{padding:4px 10px}}@media screen and (max-width:820px){.adchip{min-height:42px;min-width:42px;justify-content:center}}
+/* email addresses in plain letters, so a zero never looks like the letter o */
+.email{font-family:Consolas,'DejaVu Sans Mono',Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
