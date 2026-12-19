@@ -53,3 +53,15 @@ Plain HTML, CSS and JavaScript, with no framework and no build step:
 Progress and recipes are stored in `localStorage`; photos are stored in IndexedDB. With the cloud backend switched on, they also sync to your own private Supabase account, so the same journal opens on your phone and laptop. The handwriting fonts come from Google Fonts. Without internet, the browser's own script fonts are used instead.
 
 Run it locally by opening `index.html` in a browser.
+
+## Family cookbook
+
+Open **👪 Start a family cookbook** on the front page, then send the invite code to your family. Anyone in it can add and change recipes, including your family's own version of a library recipe. Each recipe says who added it and who changed it last, and earlier versions can be put back. It needs the setup step in [BACKEND.md](BACKEND.md#the-family-cookbook).
+
+## Reading & comfort
+
+The **AA** button in the header changes the text size (90% to 175%), switches handwriting to a plainer font, makes the contrast stronger and stops tilting and movement. The same choices are in **My kitchen**. They are saved on each device separately.
+
+## Updates, privacy and looking after the app
+
+The app tells people when a new version is ready and what's new in it. **About & privacy** in My kitchen explains what is kept and who can see it. Admins get a page with visitor numbers, reports and messages to everyone. Setup is in [BACKEND.md](BACKEND.md#the-admin-panel).

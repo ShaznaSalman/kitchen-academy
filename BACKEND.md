@@ -269,3 +269,52 @@ npm test        # runs the real migration in an in-memory Postgres (PGlite) and 
 | `js/sync.js` | the sync engine |
 | `js/account.js` | sign-in, the sync badge, the account card, share links, the shared-recipe page |
 | `tests/` | the database tests, and a small stand-in for Supabase's `auth` and `storage` |
+
+## The family cookbook
+
+One-time setup: in Supabase, open **SQL Editor**, paste all of `supabase/migrations/20261220000000_family_cookbook.sql` and run it. It only adds tables and functions whose names start with `family_`, and it is safe to run again.
+
+| Table | Holds |
+| --- | --- |
+| `family_groups` | each family and its invite code |
+| `family_members` | who is in it, the name the others see, and who runs it (one family per account) |
+| `family_recipes` | the shared recipes, with who added each one, who changed it last, and when |
+| `family_history` | the last 10 versions of each recipe |
+
+- When `recipe_id` matches a library recipe, that row is the family's own version of it.
+- Only people in the family can read its rows. Nobody can write to the tables directly: changes go through `family_save` and `family_remove`, which take the person's identity from their sign-in.
+- If two people change the same recipe, the second one is asked which version to keep. The other stays in the history.
+- Photos are not shared. They stay in each person's own private storage.
+- When the last person leaves, the family and its recipes are deleted. Everyone keeps a copy in their own journal.
+
+## The admin panel
+
+One-time setup in Supabase's **SQL Editor**:
+
+1. Paste all of `supabase/migrations/20261221000000_admin.sql` and run it. It is safe to run again.
+2. Sign in to the app once with the account that should be the admin. Then run this with that email address. Don't save your email in this repository, because it is public:
+
+       insert into public.app_admins (user_id) select id from auth.users where email = 'YOUR-EMAIL' on conflict do nothing;
+
+   To remove an admin: `delete from public.app_admins where user_id = (select id from auth.users where email = 'THEIR-EMAIL');`
+3. Open the app, then **My kitchen → Looking after the app** (or add `#/admin` to the address).
+
+The page code is public, like the rest of the app. That's fine: the database checks on every request that the person is in `app_admins`.
+
+**What is counted.** Each device gets a random number and is counted once a day, with whether it's a phone, tablet or computer, whether the app is installed, and whether someone has signed in on it. No names, emails or places are kept with it. People can turn it off on the About & privacy page. Visits from `localhost` aren't counted. The counts are a good guide, not exact: someone with two devices counts twice, and clearing the browser makes a device look new.
+
+## Releasing an update
+
+1. Change `VERSION` in `sw.js` every time. That is how open copies of the app find out there's a newer one and show "A new version is ready".
+2. For something people should know about, add an entry at the top of `NEWS` in `js/updates.js`. People who have used the app before see it once.
+3. Push to GitHub.
+
+For a message without a release, use **Tell everyone something** in the admin panel.
+
+Set `contact` in `js/config.js` to show an email address on the About & privacy page. It will be public.
+
+**This Supabase project is only for Kitchen Academy.** Deleting an account deletes the person’s login and everything tied to it, so other apps should have their own projects.
+
+## Mini pancakes and finger foods
+
+Run `supabase/migrations/20261222000000_little_bites.sql` once (safe to run again). Until then the app shows its own copies of these recipes; afterwards you can edit or hide them in `library_recipes` like the others.
