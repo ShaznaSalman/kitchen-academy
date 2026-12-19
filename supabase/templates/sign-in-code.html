@@ -1,9 +1,15 @@
 <!-- Paste this into Supabase → Authentication → Emails → "Magic Link" AND "Confirm signup".
-     {{ .Token }} is the code people type into the app; the link works too when opened in the same browser. -->
-<div style="font-family:Georgia,serif;max-width:480px;margin:auto;padding:24px;background:#fbf6ec;border-radius:12px;color:#4a3a2e">
-  <h2 style="font-weight:normal;margin:0 0 12px">Your Kitchen Academy sign-in code</h2>
-  <p>Type this code into your recipe journal:</p>
-  <p style="font-size:32px;letter-spacing:8px;font-weight:bold;margin:16px 0">{{ .Token }}</p>
-  <p>Or <a href="{{ .ConfirmationURL }}" style="color:#6f8f5f">tap here to sign in</a> (open it in the same browser you asked from).</p>
-  <p style="color:#9a8a7a;font-size:13px">The code works once and expires soon. If you didn’t ask for it, you can ignore this email — nobody can sign in without it.</p>
+     Subject: 🍳 Your Kitchen Academy code
+     {{ .Token }} is the code people type into the app. There is no link on purpose: it would open outside the
+     installed app, and some email scanners open links first, which uses up the code. -->
+<div style="background:#e8e0d2;padding:28px 12px">
+  <div style="font-family:Georgia,serif;max-width:460px;margin:auto;padding:30px 26px;background:#fbf6ec;border:2px dashed #cdb187;border-radius:14px;color:#4a3a2e;text-align:center">
+    <img src="https://shaznasalman.github.io/kitchen-academy/icons/icon-192.png" width="76" height="76" alt="" style="border-radius:18px">
+    <h2 style="font-weight:normal;font-size:25px;margin:12px 0 4px">Kitchen Academy</h2>
+    <p style="color:#7a6552;margin:0 0 20px">🌿 my little book of recipes 🌿</p>
+    <p style="font-size:17px;margin:0 0 12px">👩‍🍳 Here’s your sign-in code:</p>
+    <p style="font-size:34px;letter-spacing:8px;font-weight:bold;margin:0 0 16px;padding:16px 8px;background:#e6edd9;border-radius:10px">{{ .Token }}</p>
+    <p style="font-size:16px;margin:0 0 22px">Type it into your recipe journal, and happy cooking! 🍲</p>
+    <p style="color:#7a6552;font-size:13px;margin:0">The code works once and expires soon. If you didn’t ask for it, you can ignore this email. Nobody can sign in without it.</p>
+  </div>
 </div>
