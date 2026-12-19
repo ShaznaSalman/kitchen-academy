@@ -96,6 +96,24 @@ const Cloud=(()=>{
       return ok(await client().from('community_recipes').insert({user_id:id,recipe_id:recipeId,snapshot}).select('id').single()).id},
     unpublish:async id=>ok(await client().from('community_recipes').delete().eq('id',id).eq('user_id',me())),
 
+    /* ---------- visits, messages, reports and the admin panel: functions the database checks ---------- */
+    rpc:async(name,args)=>ok(await client().rpc(name,args)),
+    notice:async()=>ok(await client().from('app_notices').select('id,body').order('id',{ascending:false}).limit(1))[0]||null,
+
+    /* ---------- the family cookbook (every change goes through a checked function) ---------- */
+    async famGroup(uid){const m=ok(await client().from('family_members').select('group_id').eq('user_id',uid).maybeSingle());if(!m)return null;
+      const[g,p]=await Promise.all([client().from('family_groups').select('id,name,invite_code').eq('id',m.group_id).single(),client().from('family_members').select('user_id,name,owner').eq('group_id',m.group_id).order('joined_at')]);return{...ok(g),people:ok(p)}},
+    famPull:async(g,rev)=>ok(await client().from('family_recipes').select('*').eq('group_id',g).gt('rev',rev).order('rev').limit(200)),
+    famSave:async(id,data,base)=>ok(await client().rpc('family_save',{p_id:id,p_data:data,p_base:base})),
+    famRemove:async id=>ok(await client().rpc('family_remove',{p_id:id})),
+    famHistory:async(g,id)=>ok(await client().from('family_history').select('version,data,saved_name,saved_at').eq('group_id',g).eq('recipe_id',id).order('version',{ascending:false})),
+    famCreate:async(name,me)=>ok(await client().rpc('family_create',{p_name:name,p_me:me})),
+    famJoin:async(code,me)=>ok(await client().rpc('family_join',{p_code:code,p_me:me})),
+    famLeave:async()=>ok(await client().rpc('family_leave')),
+    famNewCode:async()=>ok(await client().rpc('family_new_code')),
+    famKick:async uid=>ok(await client().rpc('family_remove_person',{p_user:uid})),
+    famListen(g,f){const ch=client().channel('family-'+g).on('postgres_changes',{event:'*',schema:'public',table:'family_recipes',filter:'group_id=eq.'+g},f).subscribe();return()=>client().removeChannel(ch)},
+
     /* ---------- leaving: photos first (storage can’t be emptied from SQL), then the account ---------- */
     async deleteAccount(){const files=await this.listPhotos();if(files.length)await this.removePhotos(files.map(f=>f.name));
       ok(await client().rpc('delete_my_account'));try{await client().auth.signOut({scope:'local'})}catch(e){}user=null;subs.forEach(f=>f(null,'SIGNED_OUT'))}
