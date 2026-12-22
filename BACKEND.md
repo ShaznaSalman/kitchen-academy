@@ -211,14 +211,14 @@ A small Supabase function, `supabase/functions/update-prices`, reads the newest 
 
 Together the reports cover about 30 ingredients: rice, vegetables, onions, potatoes, dhal, coconut, coconut oil, sugar, eggs, fruit, fish, chicken, beef, pork and mutton. Every other ingredient keeps its price from `ingredient_prices`, and anyone's own prices always come first. Supermarkets such as Keells and Cargills have no public price feed, and copying their websites would break their terms, so the app only links to them.
 
-To switch it on (about 5 minutes; you need the Supabase CLI, which `npx` downloads for you):
+To switch it on (about 5 minutes, all on Supabase's website):
 
-1. Make up a long random secret, for example by running `node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"`. Keep it out of the app and out of GitHub.
-2. `npx supabase login`, then `npx supabase link --project-ref qcayszinoqkbdoqrbedt`
-3. `npx supabase secrets set PRICES_CRON_SECRET=<your secret>`
-4. `npx supabase functions deploy update-prices --no-verify-jwt` (the function checks the secret itself)
-5. Try it: `curl -X POST "https://qcayszinoqkbdoqrbedt.supabase.co/functions/v1/update-prices?source=cbsl" -H "x-cron-secret: <your secret>"`, then the same with `?source=harti`. Each answers with the report date and how many prices it saved, or "already have the newest report".
-6. In the SQL editor, open `supabase/setup/schedule_price_updates.sql`, put the same secret where it says `PASTE-THE-SAME-SECRET-HERE`, and run it. The Central Bank job then runs every weekday at 19:30 Sri Lanka time, and the HARTI job on Tuesdays and Fridays at 20:00. Run the file only once, because the secret is saved in Supabase Vault.
+1. **Edge Functions → Deploy a new function → Via Editor.** Name it `update-prices`, delete the example code, paste all of `supabase/setup/update-prices-function.ts`, and deploy.
+2. Open the function's **Details** and turn **off** "Verify JWT" (also called "Enforce JWT verification"). The function does its own check, using a secret the database makes for itself.
+3. **SQL Editor:** paste all of `supabase/setup/schedule_price_updates.sql` and run it. There is nothing to fill in. It sets the timetable (Central Bank every weekday at 19:30 Sri Lanka time, HARTI on Tuesdays and Fridays at 20:00) and runs the first update straight away.
+4. A minute later, run `select status_code, content from net._http_response order by created desc limit 5;`. It should show 200 and how many prices were saved.
+
+If you change the files in `supabase/functions/update-prices`, run `node tools/build-price-function.mjs` and paste the new file into the function's editor.
 
 The function works out the item and its unit from each report. For example, bananas sold per kg become a price per banana, samba and nadu rice are averaged into "rice", and HARTI's price ranges ("400− 480") become their middle. It drops Central Bank prices after two weeks and HARTI prices after six, so a market that stops reporting an item drops out. If a report's layout changes, the function reports an error instead of saving wrong prices: a HARTI table whose columns no longer match is skipped. You can then fix the reader in `supabase/functions/update-prices/parse.js`, which `tests/prices-report.test.mjs` checks against real reports.
 
