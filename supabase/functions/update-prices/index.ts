@@ -2,12 +2,13 @@
 // Reads the newest government price report and saves its retail prices per market into public.market_prices:
 //   ?source=cbsl  (the default) the Central Bank of Sri Lanka's Daily Price Report, 4 markets, each weekday
 //   ?source=harti HARTI's Weekly Food Commodities Bulletin, about 35 markets around the island, once a week
-// A schedule calls it (see supabase/setup/schedule_price_updates.sql); you can also run it by hand.
+// A schedule calls it (see supabase/setup/schedule_price_updates.sql).
 //
-// Deploy:  npx supabase functions deploy update-prices --no-verify-jwt
-// Secret:  npx supabase secrets set PRICES_CRON_SECRET=<a long random string>
-// Calls must send that secret in the "x-cron-secret" header. The function only reads public reports
-// and writes prices, and it does nothing if it already has the newest report.
+// To put it on Supabase, paste supabase/setup/update-prices-function.ts (this file and parse.js in one,
+// made by tools/build-price-function.mjs) into a new Edge Function called update-prices.
+// Only the schedule may call it: each call carries a secret that the database made for itself and keeps in
+// Supabase Vault. The function only reads public reports and writes prices, and it does nothing if it
+// already has the newest report.
 import { getDocumentProxy } from 'npm:unpdf@1';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { readReport, toPrices, reportUrl, readHarti, hartiPrices, hartiLatest } from './parse.js';
@@ -89,9 +90,11 @@ async function updateHarti(db: SupabaseClient) {
 }
 
 Deno.serve(async req => {
-  const secret = Deno.env.get('PRICES_CRON_SECRET');
-  if (!secret || req.headers.get('x-cron-secret') !== secret) return json({ error: 'not allowed' }, 401);
+  const given = req.headers.get('x-cron-secret');
+  if (!given) return json({ error: 'not allowed' }, 401);
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  const { data: allowed } = await db.rpc('price_job_ok', { p_secret: given });
+  if (allowed !== true) return json({ error: 'not allowed' }, 401);
   const source = new URL(req.url).searchParams.get('source') || 'cbsl';
   try {
     if (source === 'harti') return await updateHarti(db);
